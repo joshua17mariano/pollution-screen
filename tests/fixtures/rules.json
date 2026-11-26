@@ -1,0 +1,16 @@
+{
+  "names": [
+    ["THE ACME COS., INC. /DE/", "ACME COMPANIES"],
+    ["Acme Intl. Holdings & Group LLC /TX", "ACME INTERNATIONAL HOLDINGS AND GROUP"],
+    ["A.B.C. Company Limited /NEW/", "A B C"],
+    ["Élan, Inc.", "ÉLAN"],
+    ["The Paper Group", "PAPER GROUP"]
+  ],
+  "missing_parents": ["", "N/A", "NO PARENT COMPANY", "NA", "000"],
+  "forms": [
+    ["453.59237", "Grams", "R", 1.0],
+    ["0", "Pounds", "R", 0.0],
+    ["19", "Pounds", "A", null],
+    ["NA", "Pounds", "R", null]
+  ]
+}

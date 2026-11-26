@@ -224,3 +224,8 @@ __marimo__/
 .env
 data/
 *.duckdb
+
+# Pollution screener build documents and generated databases.
+!/docs/build/
+/data/build/
+/outputs/.staging/
