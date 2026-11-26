@@ -1,0 +1,129 @@
+{
+  "config_sha256": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
+  "csv_tables": {
+    "load_manifest.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
+    "load_reconciliation.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15"
+  },
+  "database_tables": [
+    "echo_cases",
+    "echo_conclusions",
+    "echo_facilities",
+    "echo_milestones",
+    "echo_penalties",
+    "frs_tris",
+    "issuer_pool",
+    "load_manifest",
+    "load_reconciliation",
+    "sec_exchange",
+    "sec_issuers",
+    "sec_names",
+    "sec_revenue_cache_gaps",
+    "sec_revenue_facts",
+    "tri_type1a",
+    "tri_type4"
+  ],
+  "effective_config": {
+    "availability": {
+      "formation_month_day": "11-30",
+      "usable_month_day": "12-01",
+      "year_offset": 1
+    },
+    "groups": {
+      "halves_through": 11,
+      "minimum_issuers": 10,
+      "sic_digits": 2,
+      "terciles_from": 12
+    },
+    "link": {
+      "approved_alias_value": "Y",
+      "expansions": {
+        "COS": "COMPANIES",
+        "INTL": "INTERNATIONAL"
+      },
+      "fill_enabled": true,
+      "fill_field": "PARENT COMPANY NAME",
+      "fill_first_ry": 2021,
+      "hold_out_ambiguous": true,
+      "leading_article": "THE",
+      "legal_suffixes": [
+        "INC",
+        "INCORPORATED",
+        "CORP",
+        "CORPORATION",
+        "CO",
+        "COMPANY",
+        "LTD",
+        "LIMITED",
+        "LLC",
+        "LP",
+        "PLC",
+        "THE"
+      ],
+      "lower_offset": 0,
+      "match": "exact_normalized_current_or_former_sec_name",
+      "placeholders": [
+        "NA",
+        "NONE",
+        "NIL",
+        "UNKNOWN",
+        "NOT APPLICABLE",
+        "NOT AVAILABLE",
+        "NOT REPORTED",
+        "NOT PROVIDED",
+        "NOT REQUIRED",
+        "NOT KNOWN",
+        "NULL",
+        "NO PARENT",
+        "NO US PARENT",
+        "NO U S PARENT",
+        "NO FOREIGN PARENT",
+        "NO DOMESTIC PARENT"
+      ],
+      "state_suffix_pattern": "\\s*/[A-Z]{2,4}/?\\s*$",
+      "submitted_field": "SUBMITTED PARENT COMPANY NAME",
+      "upper_bound": "latest_original_10k_calendar_year"
+    },
+    "raw": {
+      "annual_duration_days": [
+        320,
+        390
+      ],
+      "annual_forms": [
+        "10-K",
+        "10-K/A"
+      ],
+      "exchange_labels": [
+        "NYSE",
+        "Nasdaq",
+        "NYSE American",
+        "CBOE",
+        "TXSE",
+        "NYSE Arca"
+      ],
+      "first_ry": 2010,
+      "last_ry": 2024,
+      "revenue_tags": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet",
+        "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "Revenue",
+        "RevenueNet",
+        "GrossRevenues",
+        "OperatingRevenue",
+        "OperatingRevenues",
+        "RegulatedAndUnregulatedOperatingRevenue",
+        "ElectricUtilityRevenue",
+        "UtilityRevenue",
+        "OilAndGasRevenue"
+      ]
+    },
+    "release": {
+      "form": "R",
+      "grams_per_pound": 453.59237,
+      "include_transfers": false,
+      "keep_zeros": true,
+      "measure": "on_site_total"
+    }
+  }
+}
