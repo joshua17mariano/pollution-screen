@@ -1,9 +1,35 @@
-# Loader reconciliation
+# Loader and link reconciliation
 
 The cached November 2025 EPA extracts produced 1,216,082 Type 1A rows and 33,757 distinct TRIFIDs. All annual Type 1A and Type 4 row counts matched the prior audits. The ICIS case master produced 137,209 rows and the FRS TRIS filter produced 78,990 program-link rows. [Audit and build counts](../../outputs/load_reconciliation.csv) · [Source counts and SHA-256 hashes](../../outputs/load_manifest.csv)
 
-The Type 1A loader preserved three Form R rows with unrecognized unit labels, PBT, TRI and NO. Their numeric conversion is NOT VERIFIED. Raw values remain in `tri_type1a` with `conversion_status = 'unverified unit'` and a null on-site pound value. Form A is excluded from numeric conversion and numeric zeros remain intact.
+The Type 1A loader preserved three Form R rows with unrecognized unit labels, PBT, TRI and NO. Their numeric conversion is NOT VERIFIED. Raw values remain in `tri_type1a` with `conversion_status = 'unverified unit'` and a null on-site pound value. Form A is excluded from numeric conversion and numeric zeros remain intact. Annual on-site pound totals agreed with Phase 2e to within 0.0001 lb in a manual floating-point comparison.
 
 There are 4,907 issuer histories. The annual revenue scan loaded 111,227 annual observations for the specified tags, periods and filing forms. Company Facts availability is NOT VERIFIED for 600 pool CIKs with no cached JSON member. Their CIKs are listed in the DuckDB table `sec_revenue_cache_gaps`.
 
 Run `make rebuild` from the checkout with the existing .venv or a Python environment installed from `requirements.txt`. The cached extraction paths are relative to `data/raw_samples/`. The DuckDB database is generated at `data/build/pollution.duckdb`. Raw inputs and the generated database are ignored by Git. `make clean` removes the generated database.
+
+## Issuer master and plant-year links
+
+The issuer master uses the frozen Phase 2d pool in `config/issuer_pool.csv` and dates and names reread from cached SEC submissions. The exchange flag uses the Phase 1b roster and the national exchange labels in the configuration. It describes the snapshot.
+
+The database holds one `plant_company_links` row per TRIFID and RY. `plant_link_candidates` retains candidate aliases, dates, match kind, date-window flags and parent provenance. `ambiguous_plant_links` stores the valid competing CIKs. An ambiguous plant-year has a null resolved CIK in `plant_company_links`. Where multiple distinct normalized source strings appear for a plant-year, the build retains the conflict flags and requires one usable name from the selected source.
+
+### Offset zero, fill disabled
+
+| Population | Measure | Phase 2e | Build before R3 holdout | Build after R3 holdout | Difference from Phase 2e |
+| --- | --- | ---: | ---: | ---: | ---: |
+| All pools | Issuers | 827 | 832 | 816 | -11 |
+| All pools | Issuer-years | 8,136 | 8,192 | 8,083 | -53 |
+| Current pool | Issuers | 561 | 566 | 561 | 0 |
+| Current pool | Issuer-years | 6,392 | 6,448 | 6,398 | +6 |
+
+A diagnostic replay on the loaded tables with COS and INTL token expansion disabled reproduced the Phase 2e totals before R3. The required expansions add 5 issuers and 56 issuer-years before ambiguity is held out. The same net increases appear in the current pool. R3 then removes 16 issuers and 109 issuer-years from the expanded baseline. [Build comparison](../../outputs/link_reconciliation.csv)
+
+| Lower offset | Fill | Issuers | Issuer-years | Linked plant-years | Linked plant-years using fill | Ambiguous plant-years held out |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | Off | 816 | 8,083 | 71,250 | 0 | 469 |
+| 0 | On | 816 | 8,211 | 74,071 | 2,821 | 505 |
+| 1 | Off | 823 | 8,172 | 71,807 | 0 | 582 |
+| 1 | On | 823 | 8,300 | 74,625 | 2,818 | 623 |
+
+`make rebuild` produces the active offset-0, fill-on database and rebuilds the summary for all four configurations. Use `make rebuild ARGS='--lower-offset 1 --no-fill'` to make offset 1 and fill off active. Each DuckDB table comment carries the effective config SHA-256. CSVs have a mapping in `outputs/table_metadata.json`, and each link summary row carries its scenario hash. The load manifest records the ledger file hash. The seed ledger applied zero aliases. [Counts by scenario and pool](../../outputs/link_summary.csv) · [Table metadata](../../outputs/table_metadata.json)

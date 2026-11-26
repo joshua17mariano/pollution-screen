@@ -32,7 +32,7 @@ def meaningful(value: str | None, rules: dict) -> bool:
     raw = re.sub(r"\W+", " ", (value or "").upper()).strip()
     normalized = normalize(value, rules)
     for candidate in (raw, normalized):
-        if candidate in rules["placeholders"] or candidate in ("N A", "N A N"):
+        if candidate in rules["placeholders"] or candidate == "N A":
             return False
         if re.fullmatch(r"0+|NO (?:(?:U S|US|DOMESTIC|FOREIGN) )?PARENT(?: (?:CO|COMPANY|CORPORATION|NAME))?", candidate):
             return False

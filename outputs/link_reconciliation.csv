@@ -1,0 +1,5 @@
+population,measure,audit_count,pre_holdout_count,built_count,difference
+ALL,issuer_years,8136,8192,8083,-53
+ALL,issuers,827,832,816,-11
+current,issuer_years,6392,6448,6398,6
+current,issuers,561,566,561,0

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import duckdb
 
+from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .rules import load_config
 
@@ -24,6 +25,9 @@ def arguments():
     parser.add_argument("--config", type=Path, default=Path("config/pollution.yaml"))
     parser.add_argument("--pool", type=Path, default=Path("config/issuer_pool.csv"))
     parser.add_argument("--baselines", type=Path, default=Path("config/audit_baselines.json"))
+    parser.add_argument("--ledger", type=Path, default=Path("ledger/alias_ledger.csv"))
+    parser.add_argument("--lower-offset", type=int, choices=(0, 1))
+    parser.add_argument("--fill", action=argparse.BooleanOptionalAction, default=None)
     return parser.parse_args()
 
 
@@ -33,10 +37,16 @@ def main() -> None:
         args.database.unlink(missing_ok=True)
         return
     config = load_config(args.config)
+    if args.lower_offset is not None:
+        config["link"]["lower_offset"] = args.lower_offset
+    if args.fill is not None:
+        config["link"]["fill_enabled"] = args.fill
     baselines = json.loads(args.baselines.read_text())
     args.database.parent.mkdir(parents=True, exist_ok=True)
     args.outputs.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.database.parent) as scratch, tempfile.TemporaryDirectory(dir=args.outputs) as output_stage:
+    staging = args.outputs / ".staging"
+    staging.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.database.parent) as scratch, tempfile.TemporaryDirectory(dir=staging) as output_stage:
         path = Path(scratch) / "pollution.duckdb"
         stage = Path(output_stage)
         with duckdb.connect(str(path)) as db:
@@ -44,10 +54,13 @@ def main() -> None:
             Loader(db, args.cache.resolve(), args.pool.resolve(), config, Path.cwd()).load()
             db.execute("CREATE TABLE load_reconciliation(measure VARCHAR, audit_count BIGINT, built_count BIGINT, difference BIGINT)")
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
+            build_links(db, config, args.ledger, baselines)
             metadata = attach_metadata(db, config)
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
                 "load_reconciliation": "measure",
+                "link_summary": "lower_offset, fill_enabled, pool",
+                "link_reconciliation": "population, measure",
             }
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
