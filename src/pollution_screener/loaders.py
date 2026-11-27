@@ -212,6 +212,9 @@ class Loader:
         path = self.cache / "phase1b/companyfacts.zip"
         raw = self.config["raw"]
         minimum, maximum = raw["annual_duration_days"]
+        request_log = self.workspace / "outputs/companyfacts_requests.csv"
+        with request_log.open(newline="") as stream:
+            http_404 = {row["cik"] for row in csv.DictReader(stream) if row["http_status"] == "404"}
         columns = ("cik", "fiscal_year", "period_start", "period_end", "filed", "accession", "taxonomy", "tag", "unit", "value", "form")
         unique = set()
         with zipfile.ZipFile(path) as archive, self.stage(
@@ -220,7 +223,8 @@ class Loader:
             for cik in pool:
                 member = f"CIK{cik}.json"
                 if member not in archive.NameToInfo:
-                    self.missing_facts.append((cik, "NOT VERIFIED", "No Company Facts member in cached ZIP"))
+                    status = "no Company Facts at the SEC (HTTP 404)" if cik in http_404 else "NOT VERIFIED"
+                    self.missing_facts.append((cik, status, "No Company Facts member in cached ZIP"))
                     continue
                 facts = json.loads(archive.read(member))["facts"]
                 for taxonomy, tags in sorted(facts.items()):
@@ -250,6 +254,8 @@ class Loader:
         with self.stage("sec_revenue_cache_gaps", ("cik", "status", "reason")) as out:
             out.writerows(self.missing_facts)
         self.record("sec_revenue_cache_gaps", path, len(self.missing_facts), "missing member scan")
+        self.record("sec_revenue_cache_gaps", request_log,
+                    sum(cik in http_404 for cik, _, _ in self.missing_facts), "cached HTTP 404 evidence")
 
     def load_exchange(self) -> None:
         path = self.cache / "phase1b/exchange.json"

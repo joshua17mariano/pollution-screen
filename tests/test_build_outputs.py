@@ -68,6 +68,16 @@ class CachedBuildTests(unittest.TestCase):
             with self.subTest(report=name), (ROOT / "outputs" / f"{name}.csv").open() as stream:
                 self.assertEqual(sum(1 for _ in csv.DictReader(stream)), count)
 
+    def test_companyfacts_http_404_gaps_match_cached_request_log(self):
+        with (ROOT / "outputs/companyfacts_requests.csv").open(newline="") as stream:
+            expected = {row["cik"] for row in csv.DictReader(stream) if row["http_status"] == "404"}
+        self.assertEqual(len(expected), 14)
+        actual = self.db.sql("""
+            SELECT cik FROM sec_revenue_cache_gaps WHERE status='no Company Facts at the SEC (HTTP 404)'
+        """).fetchall()
+        self.assertEqual({cik for (cik,) in actual}, expected)
+        self.assertEqual(self.scalar("SELECT count(*) FROM sec_revenue_cache_gaps WHERE status='NOT VERIFIED'"), 586)
+
     def test_release_units_and_form_a(self):
         self.assertEqual(self.scalar("SELECT count(*) FROM tri_type1a WHERE form='A' AND onsite_lb IS NOT NULL"), 0)
         self.assertEqual(self.db.sql("""

@@ -4,7 +4,7 @@ The cached November 2025 EPA extracts produced 1,216,082 Type 1A rows and 33,757
 
 The Type 1A loader preserved three Form R rows with unrecognized unit labels, PBT, TRI and NO. Their numeric conversion is NOT VERIFIED. Raw values remain in `tri_type1a` with `conversion_status = 'unverified unit'` and a null on-site pound value. Form A is excluded from numeric conversion and numeric zeros remain intact. Annual on-site pound totals agreed with Phase 2e to within 0.0001 lb in a manual floating-point comparison.
 
-There are 4,907 issuer histories. The annual revenue scan loaded 111,227 annual observations for the specified tags, periods and filing forms. Company Facts availability is NOT VERIFIED for 600 pool CIKs with no cached JSON member. Their CIKs are listed in the DuckDB table `sec_revenue_cache_gaps`.
+There are 4,907 issuer histories. The annual revenue scan loaded 111,227 annual observations for the specified tags, periods and filing forms. The DuckDB table `sec_revenue_cache_gaps` records 14 pool CIKs whose prior Company Facts requests returned HTTP 404. Availability is NOT VERIFIED for the other 586 CIKs without cached members. [Company Facts gaps](companyfacts_gaps.md)
 
 Run `make rebuild` from the checkout with the existing .venv or a Python environment installed from `requirements.txt`. The cached extraction paths are relative to `data/raw_samples/`. The DuckDB database is generated at `data/build/pollution.duckdb`. Raw inputs and the generated database are ignored by Git. `make clean` removes the generated database.
 
