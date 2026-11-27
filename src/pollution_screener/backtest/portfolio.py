@@ -150,9 +150,14 @@ def build_portfolios(formations, prices, scenario, last_month, data_mode):
                 series[name][period] = value
                 monthly_rows.append({**flags, "formation": formation, "month": period, "portfolio": name,
                                      "monthly_return": value, "issuer_count": count})
+    membership = {(r["portfolio"],r["month"]): r["issuer_count"] for r in monthly_rows}
     for label, (long_leg, short_leg) in SPREADS.items():
         common = set(series[long_leg]) & set(series[short_leg])
         series[label] = {period: series[long_leg][period] - series[short_leg][period] for period in sorted(common)}
+        for period,value in series[label].items():
+            monthly_rows.append({**flags,"formation":date(period.year-1,12,31),"month":period,"portfolio":label,
+                                 "monthly_return":value,"long_issuer_count":membership[long_leg,period],
+                                 "short_issuer_count":membership[short_leg,period]})
     return series, coverage, monthly_rows
 
 

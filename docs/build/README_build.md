@@ -56,3 +56,19 @@ The active financial score uses year-over-year growth from a complete pair of an
 The active M2 and M3 definitions and CSVs are unchanged from Phase 3b. The release-unit and one-pound sensitivities live in separate DuckDB schemas named `exclude_gram_records` and `min_pounds_floor`. Both regenerate their panel, group tables and financial scores at the active fill setting. Their effective config hashes are in the metadata sidecar.
 
 Ticker feasibility uses the frozen November 24, 2026 submissions and exchange cache. It measures whether a current symbol could plausibly be passed to a vendor. Availability of vendor history and historical ticker reuse are NOT VERIFIED. [Phase 3c review](review_bundle_3c.md) · [Measurement schemas](data_dictionary.md#phase-3c-measurement-refinements)
+
+## Phase 4a preregistration and offline validation
+
+The local `prereg-lock-2026-11-27` tag anchors `lock.yaml` and `lock_manifest.json`. The real entry point and both loaders check the tag, its ancestry, the lock SHA-256 and locked status before opening market inputs. The security master uses the cached issuer and exchange tables. It can be rebuilt independently of market data.
+
+```sh
+PYTHONPATH=src python -m pollution_screener.backtest.security
+```
+
+Run synthetic validation in a cache-free checkout with the pinned Python environment.
+
+```sh
+PYTHONPATH=src python -m pollution_screener.backtest --synthetic --output /tmp/pollution-synthetic
+```
+
+Synthetic mode checks `data/backtest_cache` and the legacy audit market-cache directories before generating inputs. It labels every output `synthetic`. Local real-mode caches and aggregate run directories are Git-ignored. Yahoo caching is for personal use. The Phase 4a verification used invented market fixtures throughout. Live vendor behavior, ticker ownership over time and real coverage are NOT VERIFIED. [Phase 4a review](review_bundle_4a.md)

@@ -53,19 +53,23 @@ def price_months(raw):
     return dict(sorted(prices.items()))
 
 
-def yahoo_download(ticker):
+def _yahoo_downloader(root):
+    assert_locked(root)
     from importlib.metadata import version
 
     if version("yfinance") != YFINANCE_VERSION:
         raise RuntimeError(f"yfinance must be pinned to {YFINANCE_VERSION}")
     import yfinance
 
-    frame = yfinance.Ticker(ticker).history(period="max", interval="1mo", auto_adjust=False, raise_errors=True)
-    if frame.empty:
-        return b"Date,Adj Close\n"
-    if "Adj Close" not in frame.columns:
-        raise ValueError("Adjusted close is absent from the Yahoo response")
-    return frame.to_csv(index_label="Date").encode("utf-8")
+    def download(ticker):
+        frame = yfinance.Ticker(ticker).history(period="max", interval="1mo", auto_adjust=False, raise_errors=True)
+        if frame.empty:
+            return b"Date,Adj Close\n"
+        if "Adj Close" not in frame.columns:
+            raise ValueError("Adjusted close is absent from the Yahoo response")
+        return frame.to_csv(index_label="Date").encode("utf-8")
+
+    return download
 
 
 def choose_price_series(candidates, by_symbol):
@@ -88,16 +92,24 @@ def choose_price_series(candidates, by_symbol):
     return series, flagged, unverified
 
 
+class PriceDownloadError(RuntimeError):
+    pass
+
+
 def load_real_prices(root, candidates, *, fetch=None):
     assert_locked(root)
     cache = Path(root) / MARKET_CACHE / "yahoo_monthly"
-    downloader = yahoo_download if fetch is None else fetch
+    downloader = _yahoo_downloader(root) if fetch is None else fetch
     symbols = sorted({c.ticker for c in candidates})
     by_symbol = {}
     errors = 0
     for ticker in symbols:
         def pull():
-            return downloader(ticker), {
+            try:
+                downloaded = downloader(ticker)
+            except Exception as error:
+                raise PriceDownloadError(f"Yahoo download failed: {ticker}") from error
+            return downloaded, {
                 "ticker": ticker, "provider": "Yahoo Finance", "yfinance": YFINANCE_VERSION,
                 "interval": "1mo", "auto_adjust": False, "fetched_at": datetime.now(timezone.utc).isoformat(),
             }
@@ -105,7 +117,7 @@ def load_real_prices(root, candidates, *, fetch=None):
         filename = digest(ticker.encode()) + ".csv"
         try:
             raw, meta = cached_blob(cache / filename, pull)
-        except Exception:
+        except PriceDownloadError:
             errors += 1
             continue
         if meta.get("ticker") != ticker or meta.get("yfinance") != YFINANCE_VERSION:
@@ -115,7 +127,7 @@ def load_real_prices(root, candidates, *, fetch=None):
     returned = sum(bool(s) for s in by_symbol.values())
     return series, {
         "requested_symbols": len(symbols), "returned_symbols": returned, "missing_symbols": len(symbols) - returned,
-        "download_or_cache_errors": errors, "priced_issuers": len(series),
+        "download_errors": errors, "priced_issuers": len(series),
         "issuers_flagged_for_reuse_review": len(flagged), "issuers_with_unverified_filing_bounds": len(unverified),
     }
 

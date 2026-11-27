@@ -111,9 +111,12 @@ def validation_rows(lock, factors, tables, formations, prices):
 
     shifted = fit_primary(fixture_formations(Scenario(), shifted=True), prices, factors, lock)["T1"]
     difference = abs(shifted["annual_alpha_pct"]-headline["annual_alpha_pct"])
+    disjoint = (shifted["ci_lower_pct"]>headline["ci_upper_pct"]
+                or headline["ci_lower_pct"]>shifted["ci_upper_pct"])
     checks.append({"check":"one-year forward signal changes T1", "observed_pct":shifted["annual_alpha_pct"],
                    "absolute_change_pct_points":difference,"minimum_change_pct_points":LOOKAHEAD_MINIMUM,
-                   "passed":difference>=LOOKAHEAD_MINIMUM})
+                   "lower_ci_pct":shifted["ci_lower_pct"], "upper_ci_pct":shifted["ci_upper_pct"],
+                   "passed":difference>=LOOKAHEAD_MINIMUM and disjoint})
 
     first = min(formations)
     selected = sorted(assignments(formations[first],Scenario())["S"])

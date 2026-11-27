@@ -6,7 +6,7 @@ from pathlib import Path
 
 import duckdb
 
-from ..rules import load_config
+from ..rules import config_hash, load_config
 from .cache import atomic_write
 from .events import event_study
 from .factors import load_real_factors
@@ -64,9 +64,17 @@ def run_real(root, pollution_db, output):
     lock = assert_locked(root)
     output = validate_output(root, output)
     config = load_config(Path(root) / "config/pollution.yaml")
+    if not config["link"]["fill_enabled"] or config["m3_active"] != "relaxed":
+        raise ValueError("The real entry point expects the fill-on and relaxed-M3 base build")
     scenarios = scenario_grid()
     with duckdb.connect() as db:
         attach_pollution(db, pollution_db)
+        actual = db.sql("""
+            SELECT comment FROM duckdb_tables()
+            WHERE database_name='pollution' AND schema_name='main' AND table_name='issuer_year'
+        """).fetchall()
+        if actual != [("config_sha256=" + config_hash(config),)]:
+            raise ValueError("Pollution database config does not match the active build config")
         build_security_tables(db)
         formation_sets = {s.name: load_formations(db, s, config) for s in scenarios}
         candidates = market_candidates(db, formation_sets.values())
@@ -77,6 +85,7 @@ def run_real(root, pollution_db, output):
         columns = [col[0] for col in result.description]
         t5_counts = [dict(zip(columns, row)) for row in result.fetchall()]
     prices, price_coverage = load_real_prices(root, candidates)
+    write_tables({"prices_coverage": [price_coverage]}, output, "real")
     factors, vintages = load_real_factors(root, price_return_months(prices))
     tables = evaluate(scenarios, formation_sets, prices, factors, lock, "real", events)
     tables["prices_coverage"] = [price_coverage]
