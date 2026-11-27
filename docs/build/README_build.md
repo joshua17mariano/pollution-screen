@@ -72,3 +72,18 @@ PYTHONPATH=src python -m pollution_screener.backtest --synthetic --output /tmp/p
 ```
 
 Synthetic mode checks `data/backtest_cache` and the legacy audit market-cache directories before generating inputs. It labels every output `synthetic`. Local real-mode caches and aggregate run directories are Git-ignored. Yahoo caching is for personal use. The Phase 4a verification used invented market fixtures throughout. Live vendor behavior, ticker ownership over time and real coverage are NOT VERIFIED. [Phase 4a review](review_bundle_4a.md)
+
+## Phase 4b market data gate
+
+The market data gate checks the existing preregistration tag and lock before opening caches or making any request. It uses the private security database for the union of current ticker candidates under both groupings and fill settings. It writes aggregate coverage and data-quality counts.
+
+Run from a personal-use checkout that contains the preregistration tag and has the non-market build cache available. Install the pinned environment, build the offline security database, and run the gate.
+
+```sh
+python -m pip install -r requirements.txt
+PYTHONPATH=src python -m pollution_screener.backtest.security
+python scripts/load_real_market_data.py
+python scripts/load_real_market_data.py --cache-only
+```
+
+The last command verifies and reads existing files without making requests. Yahoo uses batches of up to 20 symbols with at least one second between symbol attempts, a five-second pause between batches and a ten-second pause before the single permitted retry. A proxy denial stops new requests to that provider. The other provider can be processed independently. Price pulls, factor ZIPs and their SHA-256 manifests stay under `data/backtest_cache/`. The gate writes aggregate tables under `outputs/market_data_gate/`. These local folders are Git-ignored. Personal-use Yahoo files stay private. Synthetic mode requires a separate cache-free checkout. [Phase 4b review](review_bundle_4b.md)

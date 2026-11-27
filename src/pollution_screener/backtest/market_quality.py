@@ -22,6 +22,7 @@ class PriceQuality:
     changes_above_80pct: int
     changes_below_minus_80pct: int
     adjusted_differs_from_close: bool
+    extreme_calendar_months: frozenset
 
 
 def number(value):
@@ -54,6 +55,7 @@ def inspect_price_series(raw, as_of_month=None):
     quotes = {p: valid[p] for p in sorted(valid) if source_months[p] == 1}
     high = low = 0
     gap = False
+    extreme_months = set()
     periods = list(quotes)
     for previous, current in zip(periods, periods[1:]):
         if next_month(previous) != current:
@@ -62,10 +64,14 @@ def inspect_price_series(raw, as_of_month=None):
         if as_of_month and current >= as_of_month:
             continue
         # Compare prices directly. No return values are calculated or retained.
-        high += quotes[current] > 1.8 * quotes[previous]
-        low += quotes[current] < .2 * quotes[previous]
+        up = quotes[current] > 1.8 * quotes[previous]
+        down = quotes[current] < .2 * quotes[previous]
+        high += up
+        low += down
+        if up or down:
+            extreme_months.add(current)
     return PriceQuality(quotes, any(n>1 for n in dates.values()), any(n>1 for n in source_months.values()),
-                        nonpositive, gap, high, low, adjusted)
+                        nonpositive, gap, high, low, adjusted, frozenset(extreme_months))
 
 
 def price_quality_counts(inspections):
@@ -82,6 +88,10 @@ def price_quality_counts(inspections):
         "series_with_interior_gap": count("interior_gap"),
         "series_with_changes_beyond_80pct": sum(n>0 for n in extreme) if samples else None,
         "months_with_changes_beyond_80pct": sum(extreme) if samples else None,
+        "calendar_months_with_any_change_beyond_80pct":len(set().union(*(s.extreme_calendar_months for s in samples)))
+            if samples else None,
+        "series_months_with_increase_beyond_80pct":sum(s.changes_above_80pct for s in samples) if samples else None,
+        "series_months_with_decrease_beyond_80pct":sum(s.changes_below_minus_80pct for s in samples) if samples else None,
         "series_with_increase_beyond_80pct": count("changes_above_80pct"),
         "series_with_decrease_beyond_80pct": count("changes_below_minus_80pct"),
         "series_with_adjustment": count("adjusted_differs_from_close"),
@@ -183,6 +193,8 @@ def factor_quality(capture, formations, usable_price_months, price_status):
         "formations_checked":len(formations),
         "last_month_common_to_factors_momentum_and_prices":last,
         "months_jan_2012_to_common_end":month_span(start,last) if last is not None and last>=start else None,
-        "overlap_status":"observed" if last is not None and price_status=="observed" else "NOT VERIFIED",
+        "overlap_status":"observed" if last is not None and (
+            price_status=="observed" or last==max(factor_calendar)
+        ) else "NOT VERIFIED",
     }
     return details, overlap

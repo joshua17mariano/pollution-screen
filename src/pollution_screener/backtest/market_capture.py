@@ -68,6 +68,7 @@ def yahoo_batch_downloader(root):
             return response
 
     client_state = Path(root) / MARKET_CACHE / "yahoo_client_state"
+    guard_private_cache(root, client_state)
     for filename in ("cookies.db", "cookies.db-wal", "cookies.db-shm", "tkr-tz.db", "tkr-tz.db-wal",
                      "tkr-tz.db-shm", "isin-tkr.db", "isin-tkr.db-wal", "isin-tkr.db-shm"):
         guard_private_cache(root, client_state / filename)
