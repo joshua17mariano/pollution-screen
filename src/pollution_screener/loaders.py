@@ -7,10 +7,11 @@ import json
 import re
 import tempfile
 import zipfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import date
 from pathlib import Path
 
+from .financial import OBSERVATION_COLUMNS, OBSERVATION_TYPES, financial_tag_index, observation_rows
 from .rules import config_hash, onsite_pounds
 
 TRI_1A = {
@@ -60,7 +61,7 @@ def sql_string(value: str) -> str:
 
 
 class Loader:
-    def __init__(self, db, cache: Path, pool: Path, config: dict, workspace: Path):
+    def __init__(self, db, cache: Path, pool: Path, config: dict, workspace: Path, *, phase3b: bool = False):
         self.db = db
         self.cache = cache
         self.pool = pool
@@ -69,12 +70,15 @@ class Loader:
         self.hashes: dict[Path, str] = {}
         self.manifest: list[tuple] = []
         self.missing_facts: list[tuple] = []
+        self.phase3b = phase3b
+        self.financial_manifest: list[tuple] = []
 
-    def record(self, table: str, path: Path, rows: int, member: str = "") -> None:
+    def record(self, table: str, path: Path, rows: int, member: str = "", *, financial: bool = False) -> None:
         if path not in self.hashes:
             self.hashes[path] = sha256(path)
         loc = str(path.relative_to(self.workspace)) if path.is_relative_to(self.workspace) else str(path)
-        self.manifest.append((table, loc, member, rows, self.hashes[path]))
+        target = self.financial_manifest if financial else self.manifest
+        target.append((table, loc, member, rows, self.hashes[path]))
 
     @contextmanager
     def stage(self, table: str, columns: tuple, numeric: dict | None = None):
@@ -107,6 +111,9 @@ class Loader:
         columns = ("table_name", "source_file", "source_member", "row_count", "sha256")
         with self.stage("load_manifest", columns, {"row_count": "BIGINT"}) as out:
             out.writerows(sorted(self.manifest))
+        if self.phase3b:
+            with self.stage("b2_source_manifest", columns, {"row_count": "BIGINT"}) as out:
+                out.writerows(sorted(self.financial_manifest))
 
     def load_tri(self) -> None:
         raw = self.config["raw"]
@@ -180,9 +187,14 @@ class Loader:
         self.record("issuer_pool", self.pool, len(pool))
         issuer_fields = ("cik", "pool", "issuer", "sic", "first_filing", "last_filing", "first_10k", "last_10k")
         name_fields = ("cik", "name", "name_kind", "name_from", "name_to")
+        filing_fields = ("cik", "accession", "form", "filed", "report_date", "items")
+        filing_stage = (self.stage("sec_financial_filing_cache", filing_fields,
+                                  {"filed": "DATE", "report_date": "DATE"})
+                        if self.phase3b else nullcontext())
+        filing_count = 0
         with zipfile.ZipFile(path) as archive, self.stage("sec_issuers", issuer_fields) as issuers, self.stage(
             "sec_names", name_fields,
-        ) as names:
+        ) as names, filing_stage as filings_out:
             name_count = 0
             for cik, label in sorted(pool.items()):
                 main = f"CIK{cik}.json"
@@ -197,6 +209,17 @@ class Loader:
                     blocks.append(json.loads(archive.read(page["name"])))
                 rows = sorted((day, form) for block in blocks
                               for day, form in zip(block["filingDate"], block["form"]) if day)
+                if filings_out is not None:
+                    filing_rows = set()
+                    for block in blocks:
+                        keys = ("accessionNumber", "form", "filingDate", "reportDate", "items")
+                        for accession, form, filed, report_date, items in zip(*(block[key] for key in keys)):
+                            item_codes = re.split(r"[,;\s]+", items or "")
+                            if accession and filed and (form in ("10-K", "10-K/A")
+                                                        or (form in ("8-K", "8-K/A") and "1.03" in item_codes)):
+                                filing_rows.add((cik, accession, form, filed, report_date or "", items or ""))
+                    filings_out.writerows(sorted(filing_rows))
+                    filing_count += len(filing_rows)
                 ks = [day for day, form in rows if form == "10-K"]
                 issuers.writerow((cik, label, j["name"], j.get("sic"), rows[0][0] if rows else None,
                                   rows[-1][0] if rows else None, ks[0] if ks else None, ks[-1] if ks else None))
@@ -206,6 +229,16 @@ class Loader:
                 name_count += 1 + len(j["formerNames"])
         self.record("sec_issuers", path, len(pool))
         self.record("sec_names", path, name_count)
+        if self.phase3b:
+            self.db.execute("""
+                CREATE TABLE sec_annual_filings AS
+                SELECT DISTINCT cik,accession,form,filed,report_date FROM sec_financial_filing_cache
+                WHERE form IN ('10-K','10-K/A');
+                CREATE TABLE sec_bankruptcy_items AS
+                SELECT DISTINCT cik,accession,form,filed FROM sec_financial_filing_cache
+                WHERE form IN ('8-K','8-K/A');
+            """)
+            self.record("sec_financial_filing_cache", path, filing_count, financial=True)
         return sorted(pool)
 
     def load_revenue(self, pool: list[str]) -> None:
@@ -217,9 +250,13 @@ class Loader:
             http_404 = {row["cik"] for row in csv.DictReader(stream) if row["http_status"] == "404"}
         columns = ("cik", "fiscal_year", "period_start", "period_end", "filed", "accession", "taxonomy", "tag", "unit", "value", "form")
         unique = set()
+        financial_stage = (self.stage("financial_observations", OBSERVATION_COLUMNS, OBSERVATION_TYPES)
+                           if self.phase3b else nullcontext())
+        tag_index = financial_tag_index(raw)
+        financial_count = 0
         with zipfile.ZipFile(path) as archive, self.stage(
             "sec_revenue_facts", columns, {"fiscal_year": "INTEGER", "value": "DOUBLE"}
-        ) as out:
+        ) as out, financial_stage as finance_out:
             for cik in pool:
                 member = f"CIK{cik}.json"
                 if member not in archive.NameToInfo:
@@ -227,6 +264,10 @@ class Loader:
                     self.missing_facts.append((cik, status, "No Company Facts member in cached ZIP"))
                     continue
                 facts = json.loads(archive.read(member))["facts"]
+                if finance_out is not None:
+                    annual = observation_rows(cik, facts, raw, tag_index)
+                    finance_out.writerows(annual)
+                    financial_count += len(annual)
                 for taxonomy, tags in sorted(facts.items()):
                     for tag in raw["revenue_tags"]:
                         for unit, observations in sorted(tags.get(tag, {}).get("units", {}).items()):
@@ -251,6 +292,8 @@ class Loader:
                                     unique.add(row)
                                     out.writerow(row)
         self.record("sec_revenue_facts", path, len(unique))
+        if self.phase3b:
+            self.record("financial_observations", path, financial_count, financial=True)
         with self.stage("sec_revenue_cache_gaps", ("cik", "status", "reason")) as out:
             out.writerows(self.missing_facts)
         self.record("sec_revenue_cache_gaps", path, len(self.missing_facts), "missing member scan")

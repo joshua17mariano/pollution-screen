@@ -7,12 +7,13 @@ from pathlib import Path
 
 import duckdb
 
+from .financial import FINANCIAL_EXPORTS, build_financial_inputs, report_financial_inputs
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .panel import panel_for_scenario, prepare_panel
 from .review import REVIEW_EXPORTS
 from .scenarios import build_fill_sensitivity, build_linked_signals, report_fill
-from .rules import load_config
+from .rules import config_hash, load_config
 from .signals import build_signals, SIGNAL_EXPORTS
 
 
@@ -62,7 +63,7 @@ def main() -> None:
         stage = Path(output_stage)
         with duckdb.connect(str(path)) as db:
             db.execute("SET threads = 4")
-            Loader(db, args.cache.resolve(), args.pool.resolve(), config, Path.cwd()).load()
+            Loader(db, args.cache.resolve(), args.pool.resolve(), config, Path.cwd(), phase3b=not args.f6_compat).load()
             db.execute("CREATE TABLE load_reconciliation(measure VARCHAR, audit_count BIGINT, built_count BIGINT, difference BIGINT)")
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
             prepare_panel(db, config)
@@ -74,6 +75,8 @@ def main() -> None:
                 alternate = build_fill_sensitivity(db, config, m3_active)
                 build_linked_signals(db, config, m3_active)
                 report_fill(db, config, alternate, m3_active)
+                build_financial_inputs(db)
+                report_financial_inputs(db, config_hash({**config, "m3_active": m3_active}))
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
                 alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
                 metadata["alternate_fill"] = alternate_metadata
@@ -88,6 +91,7 @@ def main() -> None:
             }
             if not args.f6_compat:
                 exports.update(REVIEW_EXPORTS)
+                exports.update(FINANCIAL_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
