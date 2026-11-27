@@ -33,6 +33,12 @@ def build_fill_sensitivity(db, config, m3_active):
     panel_for_scenario(db, alternative, False)
     build_linked_signals(db, alternative, m3_active)
 
+    clear_review_scratch(db)
+    db.execute("SET search_path='main'")
+    return alternative
+
+
+def clear_review_scratch(db):
     # A temporary view can bind the preceding schema. Clear review scratch objects before
     # building the active scenario. Source and link preparation tables are persistent.
     scratch = db.sql("""
@@ -41,8 +47,6 @@ def build_fill_sensitivity(db, config, m3_active):
     """).fetchall()
     for name, kind in scratch:
         db.execute(f'DROP {kind} temp.main."{name}"')
-    db.execute("SET search_path='main'")
-    return alternative
 
 
 def report_fill(db, active, alternative, m3_active):

@@ -13,6 +13,7 @@ from .financial import FINANCIAL_EXPORTS, build_financial_inputs, report_financi
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .panel import panel_for_scenario, prepare_panel
+from .pounds import POUNDS_EXPORTS, build_pounds_scenarios
 from .review import REVIEW_EXPORTS
 from .scenarios import build_fill_sensitivity, build_linked_signals, report_fill
 from .rules import config_hash, load_config
@@ -89,7 +90,9 @@ def main() -> None:
                 report_altman(db, digest)
                 build_quality_diagnostic(db, config["link"]["fill_enabled"])
                 build_exited(db, config, alternate)
+                pounds_metadata = build_pounds_scenarios(db, config, m3_active)
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
+                metadata["pounds_scenarios"] = pounds_metadata
                 alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
                 metadata["alternate_fill"] = alternate_metadata
             exports = {
@@ -108,6 +111,7 @@ def main() -> None:
                 exports.update(ALTMAN_EXPORTS)
                 exports.update(DIAGNOSTIC_EXPORTS)
                 exports.update(EXIT_EXPORTS)
+                exports.update(POUNDS_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)

@@ -10,12 +10,8 @@ def prepare_panel(db, config: dict) -> None:
                                         hold_start DATE, hold_end DATE)
     """)
     db.executemany("INSERT INTO reporting_calendar VALUES (?, ?, ?, ?, ?)", calendar)
+    build_plant_measurements(db)
     db.execute("""
-        CREATE TABLE plant_year_measurements AS
-        SELECT ry, trifid, count(*) AS forms, count(*) FILTER (WHERE form='A') AS form_a,
-               sum(CAST(onsite_lb AS DECIMAL(30,9))) AS onsite_lb
-        FROM tri_type1a WHERE trifid IS NOT NULL GROUP BY ry,trifid;
-
         CREATE TABLE fiscal_revenue_choice AS
         SELECT f.*, CAST(f.filed AS DATE) < c.formation_date AS available_at_formation
         FROM sec_revenue_facts f JOIN reporting_calendar c ON f.fiscal_year=c.ry
@@ -31,6 +27,18 @@ def prepare_panel(db, config: dict) -> None:
             scenario_config_sha256 VARCHAR, issuers BIGINT, issuer_years BIGINT,
             issuers_revenue_and_positive BIGINT, issuer_years_revenue_and_positive BIGINT
         );
+    """)
+
+
+def build_plant_measurements(db, *, exclude_grams=False):
+    amount = "sum(CAST(onsite_lb AS DECIMAL(30,9)))"
+    if exclude_grams:
+        amount += " FILTER (WHERE lower(trim(unit)) IS DISTINCT FROM 'grams')"
+    db.execute(f"""
+        CREATE TABLE plant_year_measurements AS
+        SELECT ry, trifid, count(*) AS forms, count(*) FILTER (WHERE form='A') AS form_a,
+               {amount} AS onsite_lb
+        FROM tri_type1a WHERE trifid IS NOT NULL GROUP BY ry,trifid;
     """)
 
 

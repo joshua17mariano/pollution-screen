@@ -100,24 +100,30 @@ def build_metrics(db):
     """)
 
 
-def build_score(db, config, alternate):
+def build_score(db, config, alternate=None):
+    fill = config["link"]["fill_enabled"]
     db.execute("""
         CREATE TABLE financial_comparison AS
-        SELECT m.ry,m.formation_date,m.grouping,m.group_key,m.cik,m.log_intensity,
-               ?::BOOLEAN AS fill_enabled,m.config_sha256 AS grouping_sha256
-        FROM main.m2_review_membership m
-        UNION ALL
-        SELECT m.ry,m.formation_date,m.grouping,m.group_key,m.cik,m.log_intensity,?,m.config_sha256
-        FROM alternate_fill.m2_review_membership m
-    """, [config["link"]["fill_enabled"], alternate["link"]["fill_enabled"]])
+        SELECT ry,formation_date,grouping,group_key,cik,log_intensity,
+               ?::BOOLEAN AS fill_enabled,config_sha256 AS grouping_sha256
+        FROM m2_review_membership
+    """, [fill])
     db.execute("""
         CREATE TABLE financial_score_scenarios AS
-        SELECT DISTINCT grouping,fill_enabled,config_sha256 AS grouping_sha256,NULL::VARCHAR AS config_sha256
-        FROM (
-            SELECT grouping,?::BOOLEAN AS fill_enabled,config_sha256 FROM main.s2_grouping_summary
-            UNION ALL SELECT grouping,?,config_sha256 FROM alternate_fill.s2_grouping_summary
-        )
-    """, [config["link"]["fill_enabled"], alternate["link"]["fill_enabled"]])
+        SELECT DISTINCT grouping,?::BOOLEAN AS fill_enabled,config_sha256 AS grouping_sha256,
+               NULL::VARCHAR AS config_sha256 FROM s2_grouping_summary
+    """, [fill])
+    if alternate is not None:
+        alt_fill = alternate["link"]["fill_enabled"]
+        db.execute("""
+            INSERT INTO financial_comparison
+            SELECT ry,formation_date,grouping,group_key,cik,log_intensity,?,config_sha256
+            FROM alternate_fill.m2_review_membership
+        """, [alt_fill])
+        db.execute("""
+            INSERT INTO financial_score_scenarios
+            SELECT DISTINCT grouping,?,config_sha256,NULL::VARCHAR FROM alternate_fill.s2_grouping_summary
+        """, [alt_fill])
     scenarios = db.sql("SELECT grouping_sha256 FROM financial_score_scenarios").fetchall()
     db.executemany("UPDATE financial_score_scenarios SET config_sha256=? WHERE grouping_sha256=?", [
         (config_hash({"grouping_sha256": group_hash, "financial_score": "A5-A10/diluted-first+operating-fallback"}), group_hash)

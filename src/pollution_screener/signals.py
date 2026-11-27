@@ -212,11 +212,26 @@ def build_signals(db, config: dict, m3_active: str = "strict") -> None:
     report_signal_coverage(db, config)
 
 
-def report_signal_coverage(db, config: dict) -> None:
-    groups = config["groups"]
-    minimum = int(groups["minimum_issuers"])
-    tercile_min = int(groups["terciles_from"])
+def report_m2_coverage(db, config: dict) -> None:
+    minimum = int(config["groups"]["minimum_issuers"])
+    tercile_min = int(config["groups"]["terciles_from"])
     db.execute(f"""
+        CREATE TABLE m2_formation_summary AS
+        SELECT c.ry,c.formation_date,
+               coalesce(sum(g.eligible_issuers),0)::BIGINT AS eligible_issuers,
+               count(*) FILTER (WHERE g.eligible_issuers>={minimum}) AS groups_used,
+               count(*) FILTER (WHERE g.eligible_issuers BETWEEN 1 AND {minimum}-1) AS groups_excluded_for_size,
+               count(*) FILTER (WHERE g.eligible_issuers=0) AS groups_with_zero_eligible,
+               count(*) FILTER (WHERE g.eligible_issuers>={tercile_min}) AS tercile_groups,
+               count(*) FILTER (WHERE g.eligible_issuers BETWEEN {minimum} AND {tercile_min}-1) AS half_groups
+        FROM reporting_calendar c LEFT JOIN m2_group_coverage g USING(ry,formation_date)
+        GROUP BY c.ry,c.formation_date;
+    """)
+
+
+def report_signal_coverage(db, config: dict) -> None:
+    report_m2_coverage(db, config)
+    db.execute("""
         CREATE TEMP TABLE signal_scenarios AS
         SELECT * FROM (VALUES ('M2',NULL::INTEGER),('M3',NULL::INTEGER)) s(signal,m4_entry_lag_days)
         UNION ALL SELECT 'M4',m4_entry_lag_days FROM m4_lag_scenarios;
@@ -248,17 +263,6 @@ def report_signal_coverage(db, config: dict) -> None:
         FROM reporting_calendar c CROSS JOIN signal_scenarios s LEFT JOIN n
             ON c.formation_date=n.formation_date AND s.signal=n.signal
             AND s.m4_entry_lag_days IS NOT DISTINCT FROM n.m4_entry_lag_days;
-
-        CREATE TABLE m2_formation_summary AS
-        SELECT c.ry,c.formation_date,
-               coalesce(sum(g.eligible_issuers),0)::BIGINT AS eligible_issuers,
-               count(*) FILTER (WHERE g.eligible_issuers>={minimum}) AS groups_used,
-               count(*) FILTER (WHERE g.eligible_issuers BETWEEN 1 AND {minimum}-1) AS groups_excluded_for_size,
-               count(*) FILTER (WHERE g.eligible_issuers=0) AS groups_with_zero_eligible,
-               count(*) FILTER (WHERE g.eligible_issuers>={tercile_min}) AS tercile_groups,
-               count(*) FILTER (WHERE g.eligible_issuers BETWEEN {minimum} AND {tercile_min}-1) AS half_groups
-        FROM reporting_calendar c LEFT JOIN m2_group_coverage g USING(ry,formation_date)
-        GROUP BY c.ry,c.formation_date;
 
         CREATE TABLE m3_formation_summary AS
         SELECT c.ry,c.formation_date,count(s.cik) AS qualifying_issuers,
