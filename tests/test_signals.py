@@ -29,12 +29,15 @@ class SignalRuleTests(unittest.TestCase):
 
     def test_m2_grouping_and_dates(self):
         self.db.execute("""
+            CREATE TABLE reporting_calendar AS
+            SELECT 2020 AS ry, DATE '2021-12-31' AS formation_date,
+                   DATE '2022-01-01' AS hold_start, DATE '2022-12-31' AS hold_end;
             CREATE TABLE issuer_year AS
-            SELECT 2020 AS ry, DATE '2021-11-30' AS formation_date, lpad(i::VARCHAR, 10, '0') AS cik,
+            SELECT 2020 AS ry, DATE '2021-12-31' AS formation_date, lpad(i::VARCHAR, 10, '0') AS cik,
                    CASE WHEN i<10 THEN '10' WHEN i<22 THEN '20' ELSE '30' END AS sic2,
                    i::DOUBLE AS log_intensity, true AS valid_link, true AS revenue_available_by_formation,
                    true AS positive_pounds, 'USD' AS revenue_unit,
-                   CASE WHEN i<22 THEN DATE '2021-11-30' ELSE DATE '2021-12-01' END AS availability_date,
+                   CASE WHEN i<22 THEN DATE '2021-12-01' ELSE DATE '2021-12-31' END AS availability_date,
                    DATE '2021-03-20' AS revenue_filed, false AS fill_used FROM range(34) AS r(i)
         """)
         build_intensity(self.db, self.config)
@@ -49,8 +52,9 @@ class SignalRuleTests(unittest.TestCase):
     def test_m3_fixed_cohort_with_history(self):
         self.db.execute("""
             CREATE TABLE reporting_calendar AS
-            SELECT ry::INTEGER AS ry, make_date(ry+1,11,30) AS formation_date,
-                   make_date(ry+1,11,20) AS availability_date FROM range(2010,2020) r(ry);
+            SELECT ry::INTEGER AS ry, make_date(ry+1,12,31) AS formation_date,
+                   make_date(ry+1,12,1) AS availability_date,
+                   make_date(ry+2,1,1) AS hold_start, make_date(ry+2,12,31) AS hold_end FROM range(2010,2020) r(ry);
             CREATE TABLE plant_year_measurements AS
             SELECT ry, i::VARCHAR AS trifid, CASE WHEN ry>=2017 THEN 2 ELSE 1 END::DECIMAL(30,9) AS onsite_lb
             FROM reporting_calendar CROSS JOIN range(4) r(i);
@@ -61,7 +65,7 @@ class SignalRuleTests(unittest.TestCase):
         """)
         build_same_plant(self.db, self.config)
         rows = self.db.sql("""
-            SELECT ry,qualifying_plants,log_change,fill_used,latest_input_date<=formation_date FROM signal_m3
+            SELECT ry,qualifying_plants,log_change,fill_used,latest_input_date<formation_date FROM signal_m3
         """).fetchall()
         self.assertEqual(len(rows), 1)
         ry, plants, change, fill, safe = rows[0]
@@ -71,9 +75,10 @@ class SignalRuleTests(unittest.TestCase):
     def test_m4_latest_prior_link_snapshot_and_distinct_case(self):
         self.config["signals"]["echo_and_frs_snapshot_available"] = "2020-01-01"
         self.db.execute("""
-            CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE);
-            INSERT INTO reporting_calendar VALUES (2018,'2019-11-30','2019-12-01'),
-                (2019,'2020-11-30','2020-12-01'),(2020,'2021-11-30','2021-12-01');
+            CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE, hold_start DATE, hold_end DATE);
+            INSERT INTO reporting_calendar VALUES (2018,'2019-12-31','2019-12-01','2020-01-01','2020-12-31'),
+                (2019,'2020-12-31','2020-12-01','2021-01-01','2021-12-31'),
+                (2020,'2021-12-31','2021-12-01','2022-01-01','2022-12-31');
             CREATE TABLE plant_company_links(ry INTEGER,trifid VARCHAR,cik VARCHAR,fill_used BOOLEAN);
             INSERT INTO plant_company_links VALUES (2018,'a','old',false),(2019,'a','new',true),
                 (2019,'b','new',false),(2018,'c','old',false),(2019,'c',NULL,false);
@@ -96,9 +101,10 @@ class SignalRuleTests(unittest.TestCase):
         """)
         build_enforcement(self.db, self.config)
         rows = self.db.sql("""
-            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 ORDER BY date_definition
+            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 ORDER BY date_definition,ry
         """).fetchall()
         self.assertEqual(rows, [
-            (2020, "new", definition, "10000 to under 100000", 1, True)
+            (ry, "new", definition, "10000 to under 100000", 1, True)
             for definition in ("complaint filed", "settlement entered", "settlement lodged")
+            for ry in (2019, 2020)
         ])

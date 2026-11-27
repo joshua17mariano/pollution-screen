@@ -217,7 +217,7 @@ One selected fiscal fact per CIK and fiscal-end calendar year.
 | `unit` | `VARCHAR` | Source unit of measure or Company Facts currency code, depending on table. |
 | `value` | `DOUBLE` | Numeric revenue fact in its reported currency. |
 | `form` | `VARCHAR` | Source form code. TRI rows use R or A and SEC rows use the filing form. |
-| `available_at_formation` | `BOOLEAN` | Selected SEC fact filed on or before formation. |
+| `available_at_formation` | `BOOLEAN` | Selected SEC fact filed strictly before formation. |
 
 ### `frs_tris`
 
@@ -288,7 +288,7 @@ One resolved CIK and TRI reporting year under the active link configuration.
 | `availability_date` | `DATE` | Configured date when the associated TRI RY becomes usable. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
 | `valid_link` | `BOOLEAN` | Panel row has at least one resolved plant link. |
-| `revenue_available_by_formation` | `BOOLEAN` | Selected revenue fact was filed on or before formation. |
+| `revenue_available_by_formation` | `BOOLEAN` | Selected revenue fact was filed strictly before formation. |
 | `positive_pounds` | `BOOLEAN` | Issuer-year numeric on-site pounds exceed zero. |
 | `revenue_status` | `VARCHAR` | Available, missing Company Facts member, or no qualifying fiscal-year fact. |
 | `analysis_eligible` | `BOOLEAN` | Revenue exists and numeric pounds are positive, independent of formation timing. |
@@ -532,6 +532,8 @@ One RY with its formation and TRI availability date.
 | --- | --- | --- |
 | `ry` | `INTEGER` | Calendar TRI reporting year. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `hold_start` | `DATE` | January 1 of year t+2. |
+| `hold_end` | `DATE` | December 31 of year t+2. |
 | `availability_date` | `DATE` | Configured date when the associated TRI RY becomes usable. |
 
 ### `sec_exchange`
@@ -631,6 +633,8 @@ One eligible within-group intensity observation per CIK and formation.
 | --- | --- | --- |
 | `ry` | `INTEGER` | Calendar TRI reporting year. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `hold_start` | `DATE` | January 1 of year t+2. |
+| `hold_end` | `DATE` | December 31 of year t+2. |
 | `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
 | `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
 | `log_intensity` | `DOUBLE` | Natural log of strictly positive intensity. |
@@ -652,6 +656,8 @@ One eligible fixed-cohort on-site change observation per CIK and formation.
 | --- | --- | --- |
 | `ry` | `INTEGER` | Calendar TRI reporting year. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `hold_start` | `DATE` | January 1 of year t+2. |
+| `hold_end` | `DATE` | December 31 of year t+2. |
 | `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
 | `qualifying_plants` | `BIGINT` | Distinct plants in the fixed, qualifying six-year cohort. |
 | `recent_mean_lb` | `DOUBLE` | Mean observed numeric annual cohort pounds from t-2 through t. |
@@ -671,6 +677,8 @@ One dated enforcement count per CIK, formation, event definition and penalty ban
 | --- | --- | --- |
 | `ry` | `INTEGER` | Calendar TRI reporting year. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `hold_start` | `DATE` | January 1 of year t+2. |
+| `hold_end` | `DATE` | December 31 of year t+2. |
 | `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
 | `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
 | `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |

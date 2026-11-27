@@ -36,7 +36,7 @@ A diagnostic replay on the loaded tables with COS and INTL token expansion disab
 
 ## M4 company-year panel
 
-The analysis comparison counts issuer-years with a qualifying fiscal-year revenue fact in the snapshot and positive on-site pounds. Formation-date eligibility is a separate flag. Revenue selection prefers facts filed by formation, then USD, the latest fiscal period end, and the latest filing for that period. The deterministic filing, taxonomy and tag tie-breaks are in the build.
+The analysis comparison counts issuer-years with a qualifying fiscal-year revenue fact in the snapshot and positive on-site pounds. Formation-date eligibility is a separate flag. Revenue selection prefers facts filed before formation, then USD, the latest fiscal period end, and the latest filing for that period. The deterministic filing, taxonomy and tag tie-breaks are in the build.
 
 | Scenario | All issuers | All issuer-years | Issuers with revenue and positive pounds | Issuer-years with revenue and positive pounds |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,6 +51,6 @@ The diagnostic reproduces both Phase 2e analysis counts exactly. Offset 0 with f
 
 ## M5 formation-time outputs
 
-The active configuration emits zero M2, M3 and M4 signal rows across the audited formations. M2 and M3 both require RY t measures. Under the specified dates those measures become usable December 1, one day after the November 30 formation. M2 reports the group candidates before the TRI cutoff and the exclusions after it. M4 requires the available enforcement and FRS snapshot as well as the attributed TRI link. The verified snapshot availability is November 25, 2026, after the last default formation on November 30, 2025. Historical availability of the case attributes and assessed penalty sums is NOT VERIFIED. [Rows by formation](../../outputs/signal_formation_counts.csv) · [Eligible issuers by SIC](../../outputs/signal_group_coverage.csv) · [M2 group exclusions](../../outputs/m2_groups_excluded.csv)
+TRI measures for reporting year t become usable on December 1 of year t+1. Formation is December 31 of year t+1. The build requires each input to be available strictly before formation. Every signal row includes the holding period from January 1 through December 31 of year t+2. [Rows by formation](../../outputs/signal_formation_counts.csv) · [Eligible issuers by SIC](../../outputs/signal_group_coverage.csv) · [M2 group exclusions](../../outputs/m2_groups_excluded.csv)
 
 M2 assigns ordinal intensity positions within the eligible SIC group and uses CIK to break exact ties. M3 fixes the same plant cohort over six years, uses only reporting history available by formation, and averages observed numeric annual totals in each window. M4 selects the earliest date per case and definition, resolves the latest plant RY strictly before the event year, and counts each case once per CIK and definition. Penalty bands use the two numeric assessed components when a single distinct component pair exists. Future event, TRI or snapshot dates are excluded.

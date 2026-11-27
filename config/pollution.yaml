@@ -1,7 +1,7 @@
 {
   "availability": {
     "usable_month_day": "12-01",
-    "formation_month_day": "11-30",
+    "formation_month_day": "12-31",
     "year_offset": 1
   },
   "release": {

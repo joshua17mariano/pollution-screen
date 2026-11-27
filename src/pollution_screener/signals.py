@@ -24,7 +24,7 @@ def build_intensity(db, config: dict) -> None:
                count(*) FILTER (WHERE valid_link AND revenue_available_by_formation AND positive_pounds
                                  AND log_intensity IS NOT NULL) AS candidates_before_tri_cutoff,
                count(*) FILTER (WHERE valid_link AND revenue_available_by_formation AND positive_pounds
-                                 AND log_intensity IS NOT NULL AND availability_date<=formation_date) AS eligible_issuers
+                                 AND log_intensity IS NOT NULL AND availability_date<formation_date) AS eligible_issuers
         FROM issuer_year WHERE regexp_full_match(sic2,'[0-9]{{{int(groups["sic_digits"])}}}')
         GROUP BY ry,formation_date,sic2;
 
@@ -34,7 +34,7 @@ def build_intensity(db, config: dict) -> None:
         FROM m2_group_coverage WHERE eligible_issuers < {minimum};
 
         CREATE TABLE signal_m2 AS
-        SELECT p.ry,p.formation_date,p.cik,p.sic2,p.log_intensity,p.revenue_unit,
+        SELECT p.ry,p.formation_date,c.hold_start,c.hold_end,p.cik,p.sic2,p.log_intensity,p.revenue_unit,
                g.eligible_issuers AS group_size,
                row_number() OVER (PARTITION BY p.ry,p.sic2 ORDER BY p.log_intensity,p.cik) AS intensity_rank,
                CASE WHEN group_size >= {tercile_min} THEN 'tercile' ELSE 'half' END AS group_partition,
@@ -43,8 +43,9 @@ def build_intensity(db, config: dict) -> None:
                p.availability_date AS tri_available_date,p.revenue_filed AS revenue_available_date,
                greatest(tri_available_date,revenue_available_date) AS latest_input_date,p.fill_used
         FROM issuer_year p JOIN m2_group_coverage g USING(ry,formation_date,sic2)
+        JOIN reporting_calendar c USING(ry,formation_date)
         WHERE p.valid_link AND p.revenue_available_by_formation AND p.positive_pounds
-            AND p.log_intensity IS NOT NULL AND p.availability_date<=p.formation_date
+            AND p.log_intensity IS NOT NULL AND p.availability_date<p.formation_date
             AND g.eligible_issuers >= {minimum};
     """)
 
@@ -57,7 +58,7 @@ def build_same_plant(db, config: dict) -> None:
             SELECT f.ry AS formation_ry,m.trifid,count(*) AS reporting_years,
                    max(c.availability_date) AS history_available_date
             FROM reporting_calendar f JOIN reporting_calendar c
-                ON c.ry <= f.ry AND c.availability_date<=f.formation_date
+                ON c.ry <= f.ry AND c.availability_date<f.formation_date
             JOIN plant_year_measurements m ON m.ry=c.ry
             GROUP BY f.ry,m.trifid HAVING count(*) >= {int(signals["m3_minimum_reporting_years"])}
         )
@@ -65,7 +66,7 @@ def build_same_plant(db, config: dict) -> None:
                greatest(max(c.availability_date),h.history_available_date) AS latest_input_date,
                bool_or(l.fill_used) AS fill_used
         FROM reporting_calendar f JOIN reporting_calendar c
-            ON c.ry BETWEEN f.ry-5 AND f.ry AND c.availability_date<=f.formation_date
+            ON c.ry BETWEEN f.ry-5 AND f.ry AND c.availability_date<f.formation_date
         JOIN plant_company_links l ON l.ry=c.ry AND l.cik IS NOT NULL
         JOIN plant_year_measurements m ON m.ry=l.ry AND m.trifid=l.trifid
         JOIN history h ON h.formation_ry=f.ry AND h.trifid=l.trifid
@@ -91,8 +92,8 @@ def build_same_plant(db, config: dict) -> None:
                 max(latest_input_date) AS latest_input_date,bool_or(fill_used) AS fill_used
             FROM yearly GROUP BY ry,formation_date,cik
         )
-        SELECT s.*,i.sic2,ln(recent_mean_lb/prior_mean_lb) AS log_change
-        FROM series s JOIN issuer_master i USING(cik)
+        SELECT s.*,c.hold_start,c.hold_end,i.sic2,ln(recent_mean_lb/prior_mean_lb) AS log_change
+        FROM series s JOIN issuer_master i USING(cik) JOIN reporting_calendar c USING(ry,formation_date)
         WHERE qualifying_plants >= {int(signals["m3_minimum_plants"])} AND recent_mean_lb>0 AND prior_mean_lb>0;
     """)
 
@@ -159,14 +160,14 @@ def build_enforcement(db, config: dict) -> None:
         FROM reporting_calendar f JOIN enforcement_case_links e
           ON e.event_date<=f.formation_date
           AND e.event_date>f.formation_date - INTERVAL '{int(signals["enforcement_lookback_years"])} years'
-          AND e.latest_input_date<=f.formation_date
+          AND e.latest_input_date<f.formation_date
         GROUP BY f.ry,f.formation_date,e.cik,e.activity_id,e.case_number,e.date_definition,e.event_date,e.penalty_band;
 
         CREATE TABLE signal_m4 AS
-        SELECT c.ry,c.formation_date,c.cik,i.sic2,c.date_definition,c.penalty_band,count(*) AS cases,
+        SELECT c.ry,c.formation_date,f.hold_start,f.hold_end,c.cik,i.sic2,c.date_definition,c.penalty_band,count(*) AS cases,
                max(c.latest_input_date) AS latest_input_date,bool_or(c.fill_used) AS fill_used
-        FROM m4_case_formation c JOIN issuer_master i USING(cik)
-        GROUP BY c.ry,c.formation_date,c.cik,i.sic2,c.date_definition,c.penalty_band;
+        FROM m4_case_formation c JOIN issuer_master i USING(cik) JOIN reporting_calendar f USING(ry,formation_date)
+        GROUP BY ALL;
     """)
 
 
@@ -174,7 +175,7 @@ def assert_no_lookahead(db) -> None:
     for table in ("signal_m2", "signal_m3", "signal_m4"):
         invalid = db.sql(f"""
             SELECT count(*) FROM {table}
-            WHERE latest_input_date IS NULL OR formation_date IS NULL OR latest_input_date>formation_date
+            WHERE latest_input_date IS NULL OR formation_date IS NULL OR latest_input_date>=formation_date
         """).fetchall()[0][0]
         if invalid:
             raise ValueError(f"No-look-ahead check failed for {table}: {invalid} rows")

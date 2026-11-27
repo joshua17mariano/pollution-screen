@@ -3,12 +3,34 @@
 import hashlib
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 
 def load_config(path: Path) -> dict:
     # The configuration uses JSON syntax, a subset of YAML 1.2.
-    return json.loads(path.read_text())
+    config = json.loads(path.read_text())
+    reporting_dates(config)
+    return config
+
+
+def reporting_dates(config: dict) -> list[tuple]:
+    """Build and validate the reporting calendar before loading source data."""
+    timing = config["availability"]
+    raw = config["raw"]
+    rows = []
+    for ry in range(raw["first_ry"], raw["last_ry"] + 1):
+        year = ry + timing["year_offset"]
+        formation = date.fromisoformat(f"{year}-{timing['formation_month_day']}")
+        tri_available = date.fromisoformat(f"{year}-{timing['usable_month_day']}")
+        hold_start = date(ry + 2, 1, 1)
+        hold_end = date(ry + 2, 12, 31)
+        if formation <= tri_available:
+            raise ValueError(f"Formation {formation} must be strictly after TRI availability {tri_available} for RY {ry}")
+        if formation >= hold_start:
+            raise ValueError(f"Formation {formation} must be before hold_start {hold_start} for RY {ry}")
+        rows.append((ry, formation, tri_available, hold_start, hold_end))
+    return rows
 
 
 def config_hash(config: dict) -> str:

@@ -1,19 +1,15 @@
 """Build issuer-year measurements and an isolated audit replay."""
 
-from datetime import date
-
-from .rules import config_hash
+from .rules import config_hash, reporting_dates
 
 
 def prepare_panel(db, config: dict) -> None:
-    timing = config["availability"]
-    db.execute("CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE)")
-    years = range(config["raw"]["first_ry"], config["raw"]["last_ry"] + 1)
-    db.executemany("INSERT INTO reporting_calendar VALUES (?, ?, ?)", [
-        (ry, date.fromisoformat(f"{ry + timing['year_offset']}-{timing['formation_month_day']}"),
-         date.fromisoformat(f"{ry + timing['year_offset']}-{timing['usable_month_day']}"))
-        for ry in years
-    ])
+    calendar = reporting_dates(config)
+    db.execute("""
+        CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE,
+                                        hold_start DATE, hold_end DATE)
+    """)
+    db.executemany("INSERT INTO reporting_calendar VALUES (?, ?, ?, ?, ?)", calendar)
     db.execute("""
         CREATE TABLE plant_year_measurements AS
         SELECT ry, trifid, count(*) AS forms, count(*) FILTER (WHERE form='A') AS form_a,
@@ -21,7 +17,7 @@ def prepare_panel(db, config: dict) -> None:
         FROM tri_type1a WHERE trifid IS NOT NULL GROUP BY ry,trifid;
 
         CREATE TABLE fiscal_revenue_choice AS
-        SELECT f.*, CAST(f.filed AS DATE) <= c.formation_date AS available_at_formation
+        SELECT f.*, CAST(f.filed AS DATE) < c.formation_date AS available_at_formation
         FROM sec_revenue_facts f JOIN reporting_calendar c ON f.fiscal_year=c.ry
         QUALIFY row_number() OVER (
             PARTITION BY f.cik, f.fiscal_year
