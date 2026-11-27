@@ -234,3 +234,6 @@ data/
 /data/backtest_cache/
 /outputs/backtest_real/
 /outputs/backtest_synthetic/
+
+# Private market data gate outputs.
+/outputs/market_data_gate/

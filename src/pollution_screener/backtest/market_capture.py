@@ -111,7 +111,7 @@ class PriceCapture:
     attempted_symbols: int = 0
 
 
-def capture_prices(root, candidates, *, fetch=None, pause=sleep, batch_size=20):
+def capture_prices(root, candidates, *, fetch=None, pause=sleep, batch_size=20, cache_only=False):
     assert_locked(root)
     from .prices import YFINANCE_VERSION
     if batch_size < 1:
@@ -125,7 +125,7 @@ def capture_prices(root, candidates, *, fetch=None, pause=sleep, batch_size=20):
         preceding_attempts = capture.attempts
         for ticker in symbols[begin:begin+batch_size]:
             raw_path = cache / (digest(ticker.encode()) + ".csv")
-            if denied and not raw_path.exists():
+            if (denied or cache_only) and not raw_path.exists():
                 capture.statuses[ticker] = "not_attempted"
                 continue
 
@@ -192,7 +192,7 @@ class FactorCapture:
     blocks: list = field(default_factory=list)
 
 
-def capture_factors(root, *, fetch=None):
+def capture_factors(root, *, fetch=None, cache_only=False):
     assert_locked(root)
     from .factors import FILES, FTP
 
@@ -207,7 +207,7 @@ def capture_factors(root, *, fetch=None):
     for name, (filename, _) in FILES.items():
         path = cache / filename
         url = FTP + filename
-        if denied and not path.exists():
+        if (denied or cache_only) and not path.exists():
             result.statuses[name] = "not_attempted"
             continue
 
