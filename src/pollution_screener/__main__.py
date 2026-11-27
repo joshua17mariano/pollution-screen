@@ -8,6 +8,7 @@ from pathlib import Path
 import duckdb
 
 from .altman import ALTMAN_EXPORTS, build_altman, report_altman
+from .diagnostics import DIAGNOSTIC_EXPORTS, build_quality_diagnostic
 from .financial import FINANCIAL_EXPORTS, build_financial_inputs, report_financial_inputs
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
@@ -84,6 +85,7 @@ def main() -> None:
                 build_score(db, config, alternate)
                 build_altman(db)
                 report_altman(db, digest)
+                build_quality_diagnostic(db, config["link"]["fill_enabled"])
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
                 alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
                 metadata["alternate_fill"] = alternate_metadata
@@ -101,6 +103,7 @@ def main() -> None:
                 exports.update(FINANCIAL_EXPORTS)
                 exports.update(SCORE_EXPORTS)
                 exports.update(ALTMAN_EXPORTS)
+                exports.update(DIAGNOSTIC_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
