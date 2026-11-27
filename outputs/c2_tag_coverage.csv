@@ -1,0 +1,6 @@
+field,tag,taxonomy,observations,issuers,status
+costs_expenses,CostsAndExpenses,us-gaap,28893,1186,observed
+interest_expense,InterestExpense,us-gaap,73294,3118,observed
+operating_income,OperatingIncomeLoss,us-gaap,94189,3509,observed
+pretax_income,IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,us-gaap,70822,3609,observed
+pretax_income,IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments,us-gaap,41218,2016,observed

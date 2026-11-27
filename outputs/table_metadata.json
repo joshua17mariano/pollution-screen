@@ -170,6 +170,12 @@
     "b5_group_sensitivity.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
     "b6_exit_coverage.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
     "b6_exit_fifths.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c1_share_coverage.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c2_operating_coverage.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c2_tag_coverage.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c3_pounds_coverage.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c3_pounds_persistence.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "c4_ticker_feasibility.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
     "issuer_year.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
     "link_reconciliation.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
     "link_summary.csv": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
@@ -219,6 +225,12 @@
     "b5_release_trace",
     "b6_exit_coverage",
     "b6_exit_fifths",
+    "c1_share_coverage",
+    "c2_operating_coverage",
+    "c2_tag_coverage",
+    "c3_pounds_coverage",
+    "c3_pounds_persistence",
+    "c4_ticker_feasibility",
     "canonical_tri_names",
     "echo_cases",
     "echo_conclusions",
@@ -233,12 +245,16 @@
     "financial_metrics",
     "financial_observations",
     "financial_score",
+    "financial_score_previous_a10",
     "financial_score_scenarios",
+    "financial_score_strict_a6",
     "financial_share_cover_status",
     "fiscal_revenue_choice",
     "frs_tris",
+    "gram_only_issuer_year",
     "issuer_master",
     "issuer_pool",
+    "issuer_ticker_candidates",
     "issuer_year",
     "link_reconciliation",
     "link_summary",
@@ -283,6 +299,7 @@
     "sec_names",
     "sec_revenue_cache_gaps",
     "sec_revenue_facts",
+    "sec_submission_tickers",
     "signal_formation_counts",
     "signal_group_coverage",
     "signal_m2",
@@ -406,5 +423,282 @@
       "m4_sensitivity_lag_days": 90
     },
     "usd_only": true
+  },
+  "pounds_scenarios": {
+    "exclude_gram_records": {
+      "config_sha256": "a22556c4c8b794f0582253c51c131740f0683d524a873519913250e3aff115e2",
+      "database_tables": [
+        "b3_metrics_coverage",
+        "c1_share_coverage",
+        "c2_operating_coverage",
+        "financial_comparison",
+        "financial_score",
+        "financial_score_previous_a10",
+        "financial_score_scenarios",
+        "financial_score_strict_a6",
+        "issuer_year",
+        "m2_formation_summary",
+        "m2_group_coverage",
+        "m2_groups_excluded",
+        "m2_review_membership",
+        "panel_scenarios",
+        "plant_year_measurements",
+        "s2_grouping_summary",
+        "s2_merged_groups",
+        "signal_m2"
+      ],
+      "effective_config": {
+        "availability": {
+          "formation_month_day": "12-31",
+          "usable_month_day": "12-01",
+          "year_offset": 1
+        },
+        "groups": {
+          "halves_through": 11,
+          "minimum_issuers": 10,
+          "sic_digits": 2,
+          "terciles_from": 12
+        },
+        "link": {
+          "approved_alias_value": "Y",
+          "expansions": {
+            "COS": "COMPANIES",
+            "INTL": "INTERNATIONAL"
+          },
+          "fill_enabled": true,
+          "fill_field": "PARENT COMPANY NAME",
+          "fill_first_ry": 2021,
+          "hold_out_ambiguous": true,
+          "leading_article": "THE",
+          "legal_suffixes": [
+            "INC",
+            "INCORPORATED",
+            "CORP",
+            "CORPORATION",
+            "CO",
+            "COMPANY",
+            "LTD",
+            "LIMITED",
+            "LLC",
+            "LP",
+            "PLC",
+            "THE"
+          ],
+          "lower_offset": 0,
+          "match": "exact_normalized_current_or_former_sec_name",
+          "placeholders": [
+            "NA",
+            "NONE",
+            "NIL",
+            "UNKNOWN",
+            "NOT APPLICABLE",
+            "NOT AVAILABLE",
+            "NOT REPORTED",
+            "NOT PROVIDED",
+            "NOT REQUIRED",
+            "NOT KNOWN",
+            "NULL",
+            "NO PARENT",
+            "NO US PARENT",
+            "NO U S PARENT",
+            "NO FOREIGN PARENT",
+            "NO DOMESTIC PARENT"
+          ],
+          "state_suffix_pattern": "\\s*/[A-Z]{2,4}/?\\s*$",
+          "submitted_field": "SUBMITTED PARENT COMPANY NAME",
+          "upper_bound": "latest_original_10k_calendar_year"
+        },
+        "m3_active": "relaxed",
+        "pounds_scenario": "exclude_gram_records",
+        "raw": {
+          "annual_duration_days": [
+            320,
+            390
+          ],
+          "annual_forms": [
+            "10-K",
+            "10-K/A"
+          ],
+          "exchange_labels": [
+            "NYSE",
+            "Nasdaq",
+            "NYSE American",
+            "CBOE",
+            "TXSE",
+            "NYSE Arca"
+          ],
+          "first_ry": 2010,
+          "last_ry": 2024,
+          "revenue_tags": [
+            "Revenues",
+            "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "SalesRevenueNet",
+            "RevenueFromContractWithCustomerIncludingAssessedTax",
+            "Revenue",
+            "RevenueNet",
+            "GrossRevenues",
+            "OperatingRevenue",
+            "OperatingRevenues",
+            "RegulatedAndUnregulatedOperatingRevenue",
+            "ElectricUtilityRevenue",
+            "UtilityRevenue",
+            "OilAndGasRevenue"
+          ]
+        },
+        "release": {
+          "form": "R",
+          "grams_per_pound": 453.59237,
+          "include_transfers": false,
+          "keep_zeros": true,
+          "measure": "on_site_total"
+        },
+        "signals": {
+          "echo_and_frs_snapshot_date": "2026-11-25",
+          "enforcement_lookback_years": 3,
+          "m3_minimum_plants": 3,
+          "m3_minimum_reporting_years": 10,
+          "m4_entry_lag_days": 0,
+          "m4_sensitivity_lag_days": 90
+        },
+        "usd_only": true
+      }
+    },
+    "min_pounds_floor": {
+      "config_sha256": "c3348d40a0c16f70ca5fbd3c426cf0a76e6c2172be4dcd57a837809b3835b752",
+      "database_tables": [
+        "b3_metrics_coverage",
+        "c1_share_coverage",
+        "c2_operating_coverage",
+        "financial_comparison",
+        "financial_score",
+        "financial_score_previous_a10",
+        "financial_score_scenarios",
+        "financial_score_strict_a6",
+        "issuer_year",
+        "m2_formation_summary",
+        "m2_group_coverage",
+        "m2_groups_excluded",
+        "m2_review_membership",
+        "panel_scenarios",
+        "s2_grouping_summary",
+        "s2_merged_groups",
+        "signal_m2"
+      ],
+      "effective_config": {
+        "availability": {
+          "formation_month_day": "12-31",
+          "usable_month_day": "12-01",
+          "year_offset": 1
+        },
+        "groups": {
+          "halves_through": 11,
+          "minimum_issuers": 10,
+          "sic_digits": 2,
+          "terciles_from": 12
+        },
+        "link": {
+          "approved_alias_value": "Y",
+          "expansions": {
+            "COS": "COMPANIES",
+            "INTL": "INTERNATIONAL"
+          },
+          "fill_enabled": true,
+          "fill_field": "PARENT COMPANY NAME",
+          "fill_first_ry": 2021,
+          "hold_out_ambiguous": true,
+          "leading_article": "THE",
+          "legal_suffixes": [
+            "INC",
+            "INCORPORATED",
+            "CORP",
+            "CORPORATION",
+            "CO",
+            "COMPANY",
+            "LTD",
+            "LIMITED",
+            "LLC",
+            "LP",
+            "PLC",
+            "THE"
+          ],
+          "lower_offset": 0,
+          "match": "exact_normalized_current_or_former_sec_name",
+          "placeholders": [
+            "NA",
+            "NONE",
+            "NIL",
+            "UNKNOWN",
+            "NOT APPLICABLE",
+            "NOT AVAILABLE",
+            "NOT REPORTED",
+            "NOT PROVIDED",
+            "NOT REQUIRED",
+            "NOT KNOWN",
+            "NULL",
+            "NO PARENT",
+            "NO US PARENT",
+            "NO U S PARENT",
+            "NO FOREIGN PARENT",
+            "NO DOMESTIC PARENT"
+          ],
+          "state_suffix_pattern": "\\s*/[A-Z]{2,4}/?\\s*$",
+          "submitted_field": "SUBMITTED PARENT COMPANY NAME",
+          "upper_bound": "latest_original_10k_calendar_year"
+        },
+        "m3_active": "relaxed",
+        "pounds_scenario": "min_pounds_floor",
+        "raw": {
+          "annual_duration_days": [
+            320,
+            390
+          ],
+          "annual_forms": [
+            "10-K",
+            "10-K/A"
+          ],
+          "exchange_labels": [
+            "NYSE",
+            "Nasdaq",
+            "NYSE American",
+            "CBOE",
+            "TXSE",
+            "NYSE Arca"
+          ],
+          "first_ry": 2010,
+          "last_ry": 2024,
+          "revenue_tags": [
+            "Revenues",
+            "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "SalesRevenueNet",
+            "RevenueFromContractWithCustomerIncludingAssessedTax",
+            "Revenue",
+            "RevenueNet",
+            "GrossRevenues",
+            "OperatingRevenue",
+            "OperatingRevenues",
+            "RegulatedAndUnregulatedOperatingRevenue",
+            "ElectricUtilityRevenue",
+            "UtilityRevenue",
+            "OilAndGasRevenue"
+          ]
+        },
+        "release": {
+          "form": "R",
+          "grams_per_pound": 453.59237,
+          "include_transfers": false,
+          "keep_zeros": true,
+          "measure": "on_site_total"
+        },
+        "signals": {
+          "echo_and_frs_snapshot_date": "2026-11-25",
+          "enforcement_lookback_years": 3,
+          "m3_minimum_plants": 3,
+          "m3_minimum_reporting_years": 10,
+          "m4_entry_lag_days": 0,
+          "m4_sensitivity_lag_days": 90
+        },
+        "usd_only": true
+      }
+    }
   }
 }
