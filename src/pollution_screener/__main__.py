@@ -9,7 +9,7 @@ import duckdb
 
 from .altman import ALTMAN_EXPORTS, build_altman, report_altman
 from .diagnostics import DIAGNOSTIC_EXPORTS, build_quality_diagnostic
-from .financial import FINANCIAL_EXPORTS, build_financial_inputs, report_financial_inputs
+from .financial import FINANCIAL_EXPORTS, build_financial_inputs, report_financial_inputs, report_operating_tags
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .panel import panel_for_scenario, prepare_panel
@@ -82,6 +82,7 @@ def main() -> None:
                 build_financial_inputs(db)
                 digest = config_hash({**config, "m3_active": m3_active})
                 report_financial_inputs(db, digest)
+                report_operating_tags(db)
                 build_metrics(db)
                 build_score(db, config, alternate)
                 build_altman(db)

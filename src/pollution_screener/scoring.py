@@ -21,6 +21,7 @@ BUCKETS = {
 SCORE_EXPORTS = {
     "b3_metrics_coverage": "formation_date,fill_enabled,grouping",
     "c1_share_coverage": "formation_date,fill_enabled,grouping",
+    "c2_operating_coverage": "formation_date,fill_enabled,grouping",
 }
 
 
@@ -49,7 +50,8 @@ def share_growth_sql():
 
 def build_metrics(db):
     inputs = {name: (name, "") for name in (
-        "revenue", "operating_income", "net_income", "assets", "liabilities", "operating_cash", "shares"
+        "revenue", "operating_income", "operating_income_fallback", "net_income", "assets",
+        "liabilities", "operating_cash", "shares"
     )}
     inputs.update(prior_revenue=("revenue", "-1"), prior_shares=("shares", "-1"),
                   shares_diluted=("shares_diluted", ""), prior_diluted=("shares_diluted", "-1"),
@@ -59,7 +61,7 @@ def build_metrics(db):
     )
     ratios = []
     for metric, (numerator, denominator, growth) in METRICS.items():
-        if metric == "a10":
+        if metric in ("a6", "a10"):
             continue
         change = "-1" if growth else ""
         ratios.extend((
@@ -72,6 +74,8 @@ def build_metrics(db):
         WITH values_by_formation AS (
             SELECT ry,formation_date,cik,{pivot_inputs(inputs)},
                    max(period_end) FILTER (WHERE fiscal_year=ry) AS fiscal_period_end,
+                   max(derivation) FILTER (WHERE field='operating_income_fallback' AND fiscal_year=ry)
+                       AS fallback_operating_rule,
                    max(availability_date) FILTER (WHERE {conditions}) AS availability_date,
                    coalesce(bool_or(derived_liabilities) FILTER (WHERE field='liabilities' AND fiscal_year=ry),
                             false) AS derived_liabilities,
@@ -84,7 +88,14 @@ def build_metrics(db):
                date_sub('month',fiscal_period_end,formation_date) AS staleness_months,
                availability_date,derived_liabilities,
                coalesce(share_growth_method='cover_page_fallback',false) AS fallback_shares,
-               fallback_shares_previous,tag_variants,{", ".join(ratios)},{share_growth_sql()}
+               fallback_shares_previous,tag_variants,{", ".join(ratios)},{share_growth_sql()},
+               CASE WHEN revenue>0 THEN coalesce(operating_income,operating_income_fallback)/revenue END AS a6,
+               CASE WHEN revenue>0 THEN operating_income/revenue END AS a6_strict,
+               CASE WHEN coalesce(operating_income,operating_income_fallback) IS NULL OR revenue IS NULL
+                    THEN 'missing_input' WHEN revenue<=0 THEN 'nonpositive_denominator' END AS a6_reason,
+               operating_income IS NULL AND operating_income_fallback IS NOT NULL AS operating_income_derived,
+               CASE WHEN operating_income IS NOT NULL THEN 'reported'
+                    ELSE fallback_operating_rule END AS operating_income_rule
         FROM values_by_formation;
     """)
 
@@ -109,14 +120,17 @@ def build_score(db, config, alternate):
     """, [config["link"]["fill_enabled"], alternate["link"]["fill_enabled"]])
     scenarios = db.sql("SELECT grouping_sha256 FROM financial_score_scenarios").fetchall()
     db.executemany("UPDATE financial_score_scenarios SET config_sha256=? WHERE grouping_sha256=?", [
-        (config_hash({"grouping_sha256": group_hash, "financial_score": "A5-A10/diluted-first"}), group_hash)
+        (config_hash({"grouping_sha256": group_hash, "financial_score": "A5-A10/diluted-first+operating-fallback"}), group_hash)
         for (group_hash,) in scenarios
     ])
     build_scores_from_comparison(db, output="financial_score_previous_a10", replacements={"a10": "a10_previous"})
+    build_scores_from_comparison(db, output="financial_score_strict_a6", replacements={"a6": "a6_strict"})
     build_scores_from_comparison(db)
+    attach_sensitivity_score(db, "financial_score_strict_a6", "score_strict_a6")
     attach_sensitivity_score(db, "financial_score_previous_a10", "score_previous_a10")
     report_score_coverage(db)
     report_share_coverage(db)
+    report_operating_coverage(db)
 
 
 def build_scores_from_comparison(db, *, output="financial_score", replacements=None):
@@ -183,6 +197,33 @@ def report_share_coverage(db):
                n.fallback_shares AS scored_cover_fallback,n.config_sha256
         FROM b3_metrics_coverage n LEFT JOIN comparison c USING(ry,grouping,fill_enabled)
         LEFT JOIN previous p USING(ry,grouping,fill_enabled);
+    """)
+
+
+def report_operating_coverage(db):
+    db.execute("""
+        CREATE TABLE c2_operating_coverage AS
+        WITH strict AS (
+            SELECT ry,grouping,fill_enabled,count(*) AS scored_strict
+            FROM financial_score_strict_a6 GROUP BY ALL
+        ), gained AS (
+            SELECT ry,grouping,fill_enabled,
+                count(*) FILTER (WHERE operating_income_rule='pretax_plus_interest') AS gained_pretax_interest,
+                count(*) FILTER (WHERE operating_income_rule='revenue_minus_costs') AS gained_revenue_costs,
+                count(*) FILTER (WHERE NOT operating_income_derived) AS gained_scored_peer
+            FROM financial_score WHERE score_strict_a6 IS NULL GROUP BY ALL
+        ), missing AS (
+            SELECT c.ry,c.grouping,c.fill_enabled,count(*) FILTER (WHERE f.a6_strict IS NULL) AS missing_a6_strict
+            FROM financial_comparison c LEFT JOIN financial_metrics f USING(ry,formation_date,cik) GROUP BY ALL
+        )
+        SELECT n.ry,n.formation_date,n.grouping,n.fill_enabled,n.comparison_issuers,
+               n.scored_issuers AS scored_with_fallback,coalesce(s.scored_strict,0) AS scored_strict,
+               n.missing_a6 AS missing_a6_with_fallback,coalesce(m.missing_a6_strict,0) AS missing_a6_strict,
+               coalesce(g.gained_pretax_interest,0) AS gained_pretax_interest,
+               coalesce(g.gained_revenue_costs,0) AS gained_revenue_costs,
+               coalesce(g.gained_scored_peer,0) AS gained_scored_peer,n.config_sha256
+        FROM b3_metrics_coverage n LEFT JOIN strict s USING(ry,grouping,fill_enabled)
+        LEFT JOIN gained g USING(ry,grouping,fill_enabled) LEFT JOIN missing m USING(ry,grouping,fill_enabled);
     """)
 
 

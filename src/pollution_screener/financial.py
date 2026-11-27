@@ -4,7 +4,16 @@ from datetime import date
 from math import isfinite
 
 
+OPERATING_FALLBACK_TAGS = {
+    "pretax_income": (
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    ),
+    "interest_expense": ("InterestExpense",),
+    "costs_expenses": ("CostsAndExpenses",),
+}
 FLOW_TAGS = {
+    **OPERATING_FALLBACK_TAGS,
     "operating_income": ("OperatingIncomeLoss",),
     "net_income": ("NetIncomeLoss", "ProfitLoss"),
     "operating_cash": ("NetCashProvidedByUsedInOperatingActivities",
@@ -34,6 +43,7 @@ FINANCIAL_EXPORTS = {
     "b2_field_coverage": "ry,field",
     "b2_share_coverage": "status",
     "b2_source_manifest": "table_name,source_file",
+    "c2_tag_coverage": "field,tag,taxonomy",
 }
 
 
@@ -133,6 +143,16 @@ def build_financial_inputs(db):
                    l.form,l.filed,l.period_start,l.period_end,l.observation_end,'assets_minus_equity',false
             FROM one_per_filing l JOIN one_per_filing r USING(cik,accession,form,filed,period_end,unit)
             WHERE l.field='assets' AND r.field='equity'
+            UNION ALL
+            SELECT l.cik,'operating_income_fallback',l.taxonomy,l.tag||'+'||r.tag,1,l.unit,l.value+r.value,
+                   l.accession,l.form,l.filed,l.period_start,l.period_end,l.observation_end,'pretax_plus_interest',false
+            FROM one_per_filing l JOIN one_per_filing r USING(cik,accession,form,filed,period_end,unit,period_start)
+            WHERE l.field='pretax_income' AND r.field='interest_expense'
+            UNION ALL
+            SELECT l.cik,'operating_income_fallback',l.taxonomy,l.tag||'-'||r.tag,2,l.unit,l.value-r.value,
+                   l.accession,l.form,l.filed,l.period_start,l.period_end,l.observation_end,'revenue_minus_costs',false
+            FROM one_per_filing l JOIN one_per_filing r USING(cik,accession,form,filed,period_end,unit,period_start)
+            WHERE l.field='revenue' AND r.field='costs_expenses'
         )
         SELECT *,year(period_end)::INTEGER AS fiscal_year FROM (
             SELECT * FROM one_per_filing UNION ALL SELECT * FROM synthesized
@@ -147,10 +167,11 @@ def build_financial_inputs(db):
             FROM reporting_calendar cal JOIN financial_candidates f
               ON f.fiscal_year BETWEEN cal.ry-1 AND cal.ry AND f.filed<=cal.formation_date
         )
-        SELECT * EXCLUDE(fiscal_end),filed AS availability_date,derivation<>'reported' AS derived_liabilities
+        SELECT * EXCLUDE(fiscal_end),filed AS availability_date,field='liabilities' AND derivation<>'reported' AS derived_liabilities
         FROM eligible WHERE period_end=fiscal_end
         QUALIFY row_number() OVER (PARTITION BY ry,cik,fiscal_year,field
-                                   ORDER BY filed DESC,accession DESC)=1;
+                                   ORDER BY CASE WHEN field='operating_income_fallback' THEN tag_priority ELSE 0 END,
+                                            filed DESC,accession DESC)=1;
     """)
 
 
@@ -175,3 +196,18 @@ def report_financial_inputs(db, digest):
         SELECT status,count(*) AS filing_count,?::VARCHAR AS config_sha256
         FROM financial_share_cover_status GROUP BY status
     """, [digest])
+
+
+def report_operating_tags(db):
+    db.execute("CREATE TEMP TABLE operating_tag_candidates(field VARCHAR,tag VARCHAR)")
+    db.executemany("INSERT INTO operating_tag_candidates VALUES (?,?)", [
+        (field, tag) for field, tags in {"operating_income": ("OperatingIncomeLoss",),
+                                         **OPERATING_FALLBACK_TAGS}.items() for tag in tags
+    ])
+    db.execute("""
+        CREATE TABLE c2_tag_coverage AS
+        SELECT e.field,e.tag,o.taxonomy,coalesce(o.observations,0) AS observations,
+               coalesce(o.issuers,0) AS issuers,
+               CASE WHEN o.observations IS NULL THEN 'NOT VERIFIED' ELSE 'observed' END AS status
+        FROM operating_tag_candidates e LEFT JOIN b2_tag_coverage o USING(field,tag);
+    """)
