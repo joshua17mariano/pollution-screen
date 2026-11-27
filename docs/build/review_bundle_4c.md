@@ -10,7 +10,7 @@ The tables report the preregistered statistics and decision outputs. NULL marks 
 
 - Stage 3, Secondary tests and T5 completed.
 
-- Stage 4, Robustness NOT STARTED.
+- Stage 4, Robustness completed.
 
 - Stage 5, Placebo NOT STARTED.
 
@@ -193,6 +193,54 @@ CSV SHA-256 `911832ee802939eda6e8985a239fafebecf0491a81d193fe99d984abb1856780`. 
 
 CSV SHA-256 `eb77083a34f94a1cadaf1defe06406f067954fd19f0fd43afa30af0c48cb3f74`. [Full t5 filings only CSV](../../outputs/analysis_4c/t5_filings_only.csv)
 
+## Stage 4. Robustness
+
+The full robustness CSV reports all 429 estimates and nulls with flags, factor betas, tracking error, drawdown, p-values and detectable returns. The display gives T1 and the T2 strict-rule and T4 90-day counterparts.
+
+### Robustness
+
+| scenario | series | identity_policy | months | first_month | last_month | annual_alpha_pct | ci_lower_pct | ci_upper_pct | minimum_detectable_annual_pct | passes_locked_margin | excludes_locked_reference | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primary_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.432415 | -0.240847 | 1.10568 | 1.19691 | True | True | estimated |
+| quintiles | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.147729 | -0.347389 | 0.642848 | 0.858407 | True | True | estimated |
+| quintiles_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.180139 | -0.290558 | 0.650836 | 0.869038 | True | True | estimated |
+| total_releases_m5 | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.376231 | -0.322106 | 1.07457 | 1.25668 | True | True | estimated |
+| total_releases_m5_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.446238 | -0.259273 | 1.15175 | 1.29945 | True | True | estimated |
+| link_rule_b | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.396046 | -0.280022 | 1.07211 | 1.1591 | True | True | estimated |
+| link_rule_b_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.492005 | -0.18985 | 1.17386 | 1.19951 | True | True | estimated |
+| strict_m3 | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.348775 | -0.319633 | 1.01718 | 1.15729 | True | True | estimated |
+| strict_m3 | T2 | R6 | 69 | 2021-01-01 | 2026-09-01 | -2.78832 | -5.46332 | -0.113307 | 6.42517 | NULL | NULL | estimated |
+| strict_m3_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.432415 | -0.240847 | 1.10568 | 1.19691 | True | True | estimated |
+| strict_m3_no_fill | T2 | R6 | 69 | 2021-01-01 | 2026-09-01 | -3.05704 | -5.87776 | -0.236323 | 6.2087 | NULL | NULL | estimated |
+| division_merge | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.434385 | -0.235711 | 1.10448 | 1.17603 | True | True | estimated |
+| division_merge_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.509505 | -0.173875 | 1.19288 | 1.22045 | True | True | estimated |
+| one_pound_floor | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.258739 | -0.443315 | 0.960792 | 1.17639 | True | True | estimated |
+| one_pound_floor_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.305116 | -0.420486 | 1.03072 | 1.19828 | True | True | estimated |
+| exclude_gram_records | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.351369 | -0.316783 | 1.01952 | 1.15849 | True | True | estimated |
+| exclude_gram_records_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.431602 | -0.240291 | 1.10349 | 1.19957 | True | True | estimated |
+| enforcement_lag_90 | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.348775 | -0.319633 | 1.01718 | 1.15729 | True | True | estimated |
+| enforcement_lag_90 | T4 | R6 | 177 | 2012-01-01 | 2026-09-01 | -1.14165 | -4.70887 | 2.42556 | 4.96992 | NULL | NULL | estimated |
+| enforcement_lag_90_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.432415 | -0.240847 | 1.10568 | 1.19691 | True | True | estimated |
+| enforcement_lag_90_no_fill | T4 | R6 | 177 | 2012-01-01 | 2026-09-01 | -0.894925 | -4.35776 | 2.56791 | 4.94926 | NULL | NULL | estimated |
+| 2012_to_2018 | T1 | R6 | 84 | 2012-01-01 | 2018-12-01 | 1.14813 | 0.400142 | 1.89612 | 1.28499 | True | True | estimated |
+| 2012_to_2018_no_fill | T1 | R6 | 84 | 2012-01-01 | 2018-12-01 | 1.14813 | 0.400142 | 1.89612 | 1.28499 | True | True | estimated |
+| 2019_to_2026 | T1 | R6 | 93 | 2019-01-01 | 2026-09-01 | -0.501561 | -1.47054 | 0.467415 | 1.80834 | True | False | estimated |
+| 2019_to_2026_no_fill | T1 | R6 | 93 | 2019-01-01 | 2026-09-01 | -0.335643 | -1.3398 | 0.668513 | 1.91106 | True | False | estimated |
+| survivorship_from_2017 | T1 | R6 | 105 | 2018-01-01 | 2026-09-01 | -0.200267 | -1.15339 | 0.752852 | 1.65201 | True | False | estimated |
+| survivorship_from_2017_no_fill | T1 | R6 | 105 | 2018-01-01 | 2026-09-01 | -0.0586611 | -1.03328 | 0.915961 | 1.73825 | True | False | estimated |
+| at_least_3_plants | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.32012 | -0.405963 | 1.0462 | 1.50465 | True | True | estimated |
+| at_least_3_plants_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.38468 | -0.348619 | 1.11798 | 1.56149 | True | True | estimated |
+| form_a_at_most_25_pct | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.515244 | -0.0952271 | 1.12571 | 1.17061 | True | True | estimated |
+| form_a_at_most_25_pct_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.654142 | 0.0576003 | 1.25068 | 1.18414 | True | True | estimated |
+| momentum_control | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.196333 | -0.507401 | 0.900067 | 1.13545 | True | True | estimated |
+| momentum_control_no_fill | T1 | R6 | 177 | 2012-01-01 | 2026-09-01 | 0.266851 | -0.436918 | 0.970621 | 1.17161 | True | True | estimated |
+| identity_R5 | T1 | R5 | 177 | 2012-01-01 | 2026-09-01 | 0.348818 | -0.327578 | 1.02521 | 1.14615 | True | True | estimated |
+| identity_R5_no_fill | T1 | R5 | 177 | 2012-01-01 | 2026-09-01 | 0.412355 | -0.274231 | 1.09894 | 1.17627 | True | True | estimated |
+| exclude_moves_over_80 | T1 | R6_quality | 177 | 2012-01-01 | 2026-09-01 | 0.383595 | -0.141466 | 0.908656 | 1.02441 | True | True | estimated |
+| exclude_moves_over_80_no_fill | T1 | R6_quality | 177 | 2012-01-01 | 2026-09-01 | 0.365547 | -0.204997 | 0.93609 | 1.04315 | True | True | estimated |
+
+CSV SHA-256 `5a94bf68a8fb00138a8d2eb76738df315b6b7f33e631c0c0a319d2cdbef946b3`. [Full robustness CSV](../../outputs/analysis_4c/robustness.csv)
+
 ## Power statements
 
 The smallest detectable annual active return is reported beside every estimated regression. It uses residual volatility, sample length, two-sided 5 percent size and 80 percent power. T4 event-window means are descriptive. T5 is filings-only. Placebo summaries describe the 1,000 shuffled estimates in each fill setting.
@@ -203,6 +251,6 @@ Ran 80 tests in 8.313s. All tests passed. The reproducibility fixture re-rendere
 
 ## Run note
 
-Run started 2026-11-27T02:30:32.986996-08:00 Pacific time. Elapsed through the last checkpoint 14.4 seconds. Credit usage is NOT VERIFIED. The market loaders used the cache-only mode. No Yahoo, French Data Library or SEC requests were made by this analysis. WRDS and CRSP were not accessed. Delisting-aware analysis is NOT STARTED.
+Run started 2026-11-27T02:30:32.986996-08:00 Pacific time. Elapsed through the last checkpoint 17.6 seconds. Credit usage is NOT VERIFIED. The market loaders used the cache-only mode. No Yahoo, French Data Library or SEC requests were made by this analysis. WRDS and CRSP were not accessed. Delisting-aware analysis is NOT STARTED.
 
 T4 counts distinct issuer and settlement-entered date pairs in the common calendar with prior December comparison membership. If several linked cases share a date, each threshold includes the event when any available assessed component sum reaches it. Offset mean excess returns use available event-month observations.

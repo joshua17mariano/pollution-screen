@@ -1,7 +1,8 @@
 {
   "complete": [
     2,
-    3
+    3,
+    4
   ],
   "hashes": {
     "2": {
@@ -13,6 +14,9 @@
       "enforcement_event_windows.csv": "911832ee802939eda6e8985a239fafebecf0491a81d193fe99d984abb1856780",
       "secondary.csv": "ff3a1f1c29b876fed2d8b479db7e951d4382f0bb89bb384e1fceb9fd5ffb9037",
       "t5_filings_only.csv": "eb77083a34f94a1cadaf1defe06406f067954fd19f0fd43afa30af0c48cb3f74"
+    },
+    "4": {
+      "robustness.csv": "5a94bf68a8fb00138a8d2eb76738df315b6b7f33e631c0c0a319d2cdbef946b3"
     }
   },
   "inputs": {
@@ -38,7 +42,7 @@
     "lock_tag": "prereg-lock-2026-11-27"
   },
   "tooling_sha256": "fa1950423b62c89480d459f8b05bcfd96c274f16e71a251c73af8f4a5b2b62b0",
-  "updated_utc": "2026-11-27T10:30:47.347035+00:00",
+  "updated_utc": "2026-11-27T10:30:50.614122+00:00",
   "validation": {
     "summary": "Ran 80 tests in 8.313s. All tests passed."
   }
