@@ -17,7 +17,6 @@ SIGNAL_EXPORTS = {
     "m4_formation_summary": "formation_date, m4_entry_lag_days, date_definition, penalty_band",
 }
 
-
 def build_intensity(db, config: dict) -> None:
     groups = config["groups"]
     minimum = int(groups["minimum_issuers"])
@@ -56,17 +55,20 @@ def build_intensity(db, config: dict) -> None:
     """)
 
 
-def build_same_plant(db, config: dict) -> None:
+def build_same_plant(db, config: dict, *, relaxed: bool = False) -> None:
     signals = config["signals"]
+    minimum_history = 6 if relaxed else int(signals["m3_minimum_reporting_years"])
+    plants_table = "m3_relaxed_plants" if relaxed else "m3_qualified_plants"
+    signal_table = "signal_m3_relaxed" if relaxed else "signal_m3"
     db.execute(f"""
-        CREATE TABLE m3_qualified_plants AS
+        CREATE TABLE {plants_table} AS
         WITH history AS (
             SELECT f.ry AS formation_ry,m.trifid,count(*) AS reporting_years,
                    max(c.availability_date) AS history_available_date
             FROM reporting_calendar f JOIN reporting_calendar c
                 ON c.ry <= f.ry AND c.availability_date<f.formation_date
             JOIN plant_year_measurements m ON m.ry=c.ry
-            GROUP BY f.ry,m.trifid HAVING count(*) >= {int(signals["m3_minimum_reporting_years"])}
+            GROUP BY f.ry,m.trifid HAVING count(*) >= {minimum_history}
         )
         SELECT f.ry AS formation_ry,f.formation_date,l.cik,l.trifid,h.reporting_years,
                greatest(max(c.availability_date),h.history_available_date) AS latest_input_date,
@@ -77,14 +79,14 @@ def build_same_plant(db, config: dict) -> None:
         JOIN plant_year_measurements m ON m.ry=l.ry AND m.trifid=l.trifid
         JOIN history h ON h.formation_ry=f.ry AND h.trifid=l.trifid
         GROUP BY f.ry,f.formation_date,l.cik,l.trifid,h.reporting_years,h.history_available_date
-        HAVING count(*)=6;
+        HAVING count(DISTINCT c.ry)=6;
 
-        CREATE TABLE signal_m3 AS
+        CREATE TABLE {signal_table} AS
         WITH yearly AS (
             SELECT q.formation_ry AS ry,q.formation_date,q.cik,m.ry AS measurement_ry,
                    count(*) AS qualifying_plants,sum(m.onsite_lb) AS pounds,
                    bool_or(q.fill_used) AS fill_used,max(q.latest_input_date) AS latest_input_date
-            FROM m3_qualified_plants q JOIN plant_year_measurements m
+            FROM {plants_table} q JOIN plant_year_measurements m
                 ON m.trifid=q.trifid AND m.ry BETWEEN q.formation_ry-5 AND q.formation_ry
             GROUP BY q.formation_ry,q.formation_date,q.cik,m.ry
         ), series AS (

@@ -1,6 +1,7 @@
 """Aggregate reports and sensitivity scenarios for signal design review."""
 
 from .rules import config_hash
+from .signals import build_same_plant
 
 
 REVIEW_EXPORTS = {
@@ -8,6 +9,8 @@ REVIEW_EXPORTS = {
     "s1_currency_eligibility": "formation_date, usd_only",
     "s2_grouping_summary": "formation_date, grouping",
     "s2_merged_groups": "formation_date, division",
+    "s3_m3_coverage": "formation_date, m3_scenario",
+    "s3_m3_first_100": "m3_scenario",
 }
 
 
@@ -131,4 +134,34 @@ def build_review_groups(db, config: dict) -> None:
                coalesce(u.tercile_groups,0) AS tercile_groups,coalesce(u.half_groups,0) AS half_groups,
                s.config_sha256
         FROM m2_formation_summary n CROSS JOIN m2_review_scenarios s LEFT JOIN used u USING(ry,grouping);
+    """)
+
+
+def report_m3_coverage(db, config: dict) -> None:
+    build_same_plant(db, config, relaxed=True)
+    db.execute("CREATE TEMP TABLE m3_review_scenarios(m3_scenario VARCHAR, config_sha256 VARCHAR)")
+    history = config["signals"]["m3_minimum_reporting_years"]
+    db.executemany("INSERT INTO m3_review_scenarios VALUES (?,?)", [
+        (scenario, review_hash(config, signal="M3", m3_scenario=scenario, minimum_history=minimum))
+        for scenario, minimum in (("strict", history), ("relaxed", 6))
+    ])
+    db.execute("""
+        CREATE TEMP VIEW m3_review_membership AS
+        SELECT 'strict' AS m3_scenario,ry,cik,qualifying_plants,log_change FROM signal_m3
+        UNION ALL SELECT 'relaxed',ry,cik,qualifying_plants,log_change FROM signal_m3_relaxed;
+
+        CREATE TABLE s3_m3_coverage AS
+        WITH counts AS (
+            SELECT m3_scenario,ry,count(*) AS qualifying_issuers,
+                   sum(qualifying_plants)::BIGINT AS qualifying_plants
+            FROM m3_review_membership GROUP BY ALL
+        )
+        SELECT c.ry,c.formation_date,s.m3_scenario,coalesce(n.qualifying_issuers,0) AS qualifying_issuers,
+               coalesce(n.qualifying_plants,0) AS qualifying_plants,s.config_sha256
+        FROM reporting_calendar c CROSS JOIN m3_review_scenarios s LEFT JOIN counts n USING(ry,m3_scenario);
+
+        CREATE TABLE s3_m3_first_100 AS
+        SELECT m3_scenario,min(formation_date) FILTER (WHERE qualifying_issuers>=100) AS first_formation,
+               config_sha256
+        FROM s3_m3_coverage GROUP BY m3_scenario,config_sha256;
     """)
