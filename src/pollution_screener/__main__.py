@@ -9,6 +9,7 @@ import duckdb
 
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
+from .panel import panel_for_scenario, prepare_panel
 from .rules import load_config
 
 
@@ -54,13 +55,16 @@ def main() -> None:
             Loader(db, args.cache.resolve(), args.pool.resolve(), config, Path.cwd()).load()
             db.execute("CREATE TABLE load_reconciliation(measure VARCHAR, audit_count BIGINT, built_count BIGINT, difference BIGINT)")
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
-            build_links(db, config, args.ledger, baselines)
+            prepare_panel(db, config)
+            build_links(db, config, args.ledger, baselines, on_scenario=panel_for_scenario)
             metadata = attach_metadata(db, config)
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
                 "load_reconciliation": "measure",
                 "link_summary": "lower_offset, fill_enabled, pool",
                 "link_reconciliation": "population, measure",
+                "issuer_year": "ry, cik",
+                "panel_scenarios": "scenario, lower_offset, fill_enabled",
             }
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)

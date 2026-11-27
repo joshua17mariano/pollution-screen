@@ -58,21 +58,41 @@ def prepare_links(db, config: dict, ledger_path: Path) -> None:
                CAST(left(s.last_10k, 4) AS INTEGER) last_10k_year
         FROM sec_issuers s LEFT JOIN n USING(cik) LEFT JOIN e USING(cik)
     """)
+    db.execute("""
+        CREATE TABLE alias_ledger(
+            ledger_row INTEGER, parent_string VARCHAR, candidate_cik VARCHAR, approved VARCHAR, reviewer VARCHAR,
+            review_date VARCHAR, evidence_url VARCHAR, start_ry VARCHAR, end_ry VARCHAR
+        );
+    """)
+    known = {row[0] for row in db.sql("SELECT cik FROM issuer_master").fetchall()}
+    entries = read_ledger(ledger_path, rules["approved_alias_value"], known)
+    if entries:
+        db.executemany("INSERT INTO alias_ledger VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", entries)
+    prepare_parent_matching(db, rules)
+    db.execute("INSERT INTO load_manifest VALUES (?, ?, ?, ?, ?)", [
+        "alias_ledger", str(ledger_path), "", len(entries), sha256(ledger_path)
+    ])
+
+
+def prepare_parent_matching(db, rules: dict, replace: bool = False) -> None:
+    if replace:
+        db.remove_function("normalized_parent")
+        db.remove_function("parent_present")
     db.create_function("normalized_parent", lambda name: normalize(name, rules), [str], str, null_handling="special")
     db.create_function("parent_present", lambda name: meaningful(name, rules), [str], bool, null_handling="special")
     db.execute("""
-        CREATE TABLE normalized_sec_names AS
+        CREATE OR REPLACE TABLE normalized_sec_names AS
         SELECT DISTINCT *, normalized_parent(name) AS normalized_name
         FROM sec_names WHERE normalized_parent(name) <> '';
 
-        CREATE TABLE canonical_tri_names AS
+        CREATE OR REPLACE TABLE canonical_tri_names AS
         SELECT name, normalized_parent(name) AS normalized_name, parent_present(name) AS meaningful
         FROM (
             SELECT submitted_parent AS name FROM tri_type4
             UNION SELECT reported_parent AS name FROM tri_type1a
         );
 
-        CREATE TABLE plant_parent_sources AS
+        CREATE OR REPLACE TABLE plant_parent_sources AS
         WITH sites AS (
             SELECT ry, trifid FROM tri_type4 WHERE trifid IS NOT NULL
             UNION SELECT ry, trifid FROM tri_type1a WHERE trifid IS NOT NULL
@@ -93,24 +113,12 @@ def prepare_links(db, config: dict, ledger_path: Path) -> None:
                r.reported_parent, r.reported_normalized, coalesce(r.reported_count, 0) reported_count
         FROM sites LEFT JOIN submitted s USING(ry, trifid) LEFT JOIN reported r USING(ry, trifid);
 
-        CREATE TABLE alias_ledger(
-            ledger_row INTEGER, parent_string VARCHAR, candidate_cik VARCHAR, approved VARCHAR, reviewer VARCHAR,
-            review_date VARCHAR, evidence_url VARCHAR, start_ry VARCHAR, end_ry VARCHAR
-        );
     """)
-    known = {row[0] for row in db.sql("SELECT cik FROM issuer_master").fetchall()}
-    entries = read_ledger(ledger_path, rules["approved_alias_value"], known)
-    if entries:
-        db.executemany("INSERT INTO alias_ledger VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", entries)
     db.execute("""
-        CREATE TABLE approved_aliases AS
+        CREATE OR REPLACE TABLE approved_aliases AS
         SELECT *, normalized_parent(parent_string) AS normalized_name
         FROM alias_ledger WHERE approved = 'Y' AND parent_present(parent_string)
     """)
-    db.execute("INSERT INTO load_manifest VALUES (?, ?, ?, ?, ?)", [
-        "alias_ledger", str(ledger_path), "", len(entries), sha256(ledger_path)
-    ])
-
 
 def link_scenario(db, config: dict) -> None:
     rules = config["link"]
@@ -240,8 +248,15 @@ def summarize_links(db, config: dict) -> list[tuple]:
     return [(rules["lower_offset"], rules["fill_enabled"], config_hash(config), *row) for row in results]
 
 
-def build_links(db, config: dict, ledger: Path, baselines: dict) -> None:
+def build_links(db, config: dict, ledger: Path, baselines: dict, on_scenario=None) -> None:
     prepare_links(db, config, ledger)
+    if on_scenario is not None:
+        diagnostic = deepcopy(config)
+        diagnostic["link"].update(lower_offset=0, fill_enabled=False, expansions={})
+        prepare_parent_matching(db, diagnostic["link"], replace=True)
+        link_scenario(db, diagnostic)
+        on_scenario(db, diagnostic, True)
+        prepare_parent_matching(db, config["link"], replace=True)
     summaries = []
     active = (config["link"]["lower_offset"], config["link"]["fill_enabled"])
     scenarios = [pair for pair in product((0, 1), (False, True)) if pair != active] + [active]
@@ -250,6 +265,8 @@ def build_links(db, config: dict, ledger: Path, baselines: dict) -> None:
         scenario["link"].update(lower_offset=offset, fill_enabled=fill)
         link_scenario(db, scenario)
         summaries.extend(summarize_links(db, scenario))
+        if on_scenario is not None:
+            on_scenario(db, scenario, False)
     db.execute("""
         CREATE TABLE link_summary(
             lower_offset INTEGER, fill_enabled BOOLEAN, scenario_config_sha256 VARCHAR, pool VARCHAR,

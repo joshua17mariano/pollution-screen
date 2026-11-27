@@ -33,3 +33,18 @@ A diagnostic replay on the loaded tables with COS and INTL token expansion disab
 | 1 | On | 823 | 8,300 | 74,625 | 2,818 | 623 |
 
 `make rebuild` produces the active offset-0, fill-on database and rebuilds the summary for all four configurations. Use `make rebuild ARGS='--lower-offset 1 --no-fill'` to make offset 1 and fill off active. Each DuckDB table comment carries the effective config SHA-256. CSVs have a mapping in `outputs/table_metadata.json`, and each link summary row carries its scenario hash. The load manifest records the ledger file hash. The seed ledger applied zero aliases. [Counts by scenario and pool](../../outputs/link_summary.csv) · [Table metadata](../../outputs/table_metadata.json)
+
+## M4 company-year panel
+
+The analysis comparison counts issuer-years with a qualifying fiscal-year revenue fact in the snapshot and positive on-site pounds. Formation-date eligibility is a separate flag. Revenue selection prefers facts filed by formation, then USD, the latest fiscal period end, and the latest filing for that period. The deterministic filing, taxonomy and tag tie-breaks are in the build.
+
+| Scenario | All issuers | All issuer-years | Issuers with revenue and positive pounds | Issuer-years with revenue and positive pounds |
+| --- | ---: | ---: | ---: | ---: |
+| Phase 2e audit | 827 | 8,136 | 730 | 6,716 |
+| Diagnostic with COS and INTL expansions and R3 holdout disabled | 827 | 8,136 | 730 | 6,716 |
+| Offset 0, fill off | 816 | 8,083 | 726 | 6,687 |
+| Offset 0, fill on | 816 | 8,211 | 726 | 6,807 |
+| Offset 1, fill off | 823 | 8,172 | 728 | 6,762 |
+| Offset 1, fill on | 823 | 8,300 | 728 | 6,882 |
+
+The diagnostic reproduces both Phase 2e analysis counts exactly. Offset 0 with fill disabled differs by -4 issuers and -29 issuer-years after applying the build normalization and R3. The temporary diagnostic is used only to calculate counts. The panel CSV contains the active production scenario with R3 enforced. Each panel row includes eligible links, held-out ambiguity counts, Form A share and the R5 fill flags. [Scenario counts](../../outputs/panel_scenarios.csv) · [Active issuer-year panel](../../outputs/issuer_year.csv)
