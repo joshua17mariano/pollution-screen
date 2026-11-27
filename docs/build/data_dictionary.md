@@ -1,0 +1,815 @@
+# Data dictionary
+
+Identifiers are strings when leading zeros matter. DuckDB table comments carry the active config SHA-256. Generated CSVs mirror the named tables and use the output metadata sidecar. Housekeeping-only CSVs are listed separately.
+
+## DuckDB tables
+
+### `alias_ledger`
+
+One reviewed or unreviewed ledger row.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ledger_row` | `INTEGER` | Original row number in the operative ledger, including its header. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `candidate_cik` | `VARCHAR` | Potential SEC CIK recorded in the alias ledger. |
+| `approved` | `VARCHAR` | Ledger approval marker. Only Y is applied. |
+| `reviewer` | `VARCHAR` | Ledger reviewer name. |
+| `review_date` | `VARCHAR` | Date entered by the ledger reviewer. |
+| `evidence_url` | `VARCHAR` | Supporting URL entered in the ledger. |
+| `start_ry` | `VARCHAR` | First RY in the inclusive approval interval. |
+| `end_ry` | `VARCHAR` | Last RY in the inclusive approval interval. |
+
+### `ambiguous_plant_links`
+
+One retained-date candidate per ambiguous plant-year and CIK. The resolved link is withheld.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `issuer` | `VARCHAR` | Current issuer name in cached SEC submissions. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+| `parent_source` | `VARCHAR` | Type 4 submitted or flagged Type 1A reported fill. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+
+### `approved_aliases`
+
+Subset of ledger rows explicitly marked Y and carrying a meaningful normalized name.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ledger_row` | `INTEGER` | Original row number in the operative ledger, including its header. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `candidate_cik` | `VARCHAR` | Potential SEC CIK recorded in the alias ledger. |
+| `approved` | `VARCHAR` | Ledger approval marker. Only Y is applied. |
+| `reviewer` | `VARCHAR` | Ledger reviewer name. |
+| `review_date` | `VARCHAR` | Date entered by the ledger reviewer. |
+| `evidence_url` | `VARCHAR` | Supporting URL entered in the ledger. |
+| `start_ry` | `VARCHAR` | First RY in the inclusive approval interval. |
+| `end_ry` | `VARCHAR` | Last RY in the inclusive approval interval. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+
+### `canonical_tri_names`
+
+One distinct raw Type 4 or eligible Type 1A source name, with the normalization and placeholder result.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `name` | `VARCHAR` | Original name string in the table's source. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+| `meaningful` | `BOOLEAN` | Name is usable after placeholder screening. |
+
+### `echo_cases`
+
+One raw ICIS-FE&C formal case master row, keyed by activity ID and case number.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `activity_name` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_NAME` (activity name), retained as supplied. |
+| `state_code` | `VARCHAR` | ICIS-FE&C source field `STATE_CODE` (state code), retained as supplied. |
+| `region_code` | `VARCHAR` | ICIS-FE&C source field `REGION_CODE` (region code), retained as supplied. |
+| `fiscal_year` | `VARCHAR` | Federal fiscal year recorded for the ICIS case. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `case_name` | `VARCHAR` | ICIS-FE&C source field `CASE_NAME` (case name), retained as supplied. |
+| `activity_type_code` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_TYPE_CODE` (activity type code), retained as supplied. |
+| `activity_type_desc` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_TYPE_DESC` (activity type desc), retained as supplied. |
+| `activity_status_code` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_STATUS_CODE` (activity status code), retained as supplied. |
+| `activity_status_desc` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_STATUS_DESC` (activity status desc), retained as supplied. |
+| `activity_status_date` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_STATUS_DATE` (activity status date), retained as supplied. |
+| `lead` | `VARCHAR` | ICIS-FE&C source field `LEAD` (lead), retained as supplied. |
+| `case_status_date` | `VARCHAR` | ICIS-FE&C source field `CASE_STATUS_DATE` (case status date), retained as supplied. |
+| `doj_docket_nmbr` | `VARCHAR` | ICIS-FE&C source field `DOJ_DOCKET_NMBR` (doj docket nmbr), retained as supplied. |
+| `enf_outcome_code` | `VARCHAR` | ICIS-FE&C source field `ENF_OUTCOME_CODE` (enf outcome code), retained as supplied. |
+| `enf_outcome_desc` | `VARCHAR` | ICIS-FE&C source field `ENF_OUTCOME_DESC` (enf outcome desc), retained as supplied. |
+| `total_penalty_assessed_amt` | `VARCHAR` | ICIS-FE&C source field `TOTAL_PENALTY_ASSESSED_AMT` (total penalty assessed amt), retained as supplied. |
+| `total_cost_recovery_amt` | `VARCHAR` | ICIS-FE&C source field `TOTAL_COST_RECOVERY_AMT` (total cost recovery amt), retained as supplied. |
+| `total_comp_action_amt` | `VARCHAR` | ICIS-FE&C source field `TOTAL_COMP_ACTION_AMT` (total comp action amt), retained as supplied. |
+| `hq_division` | `VARCHAR` | ICIS-FE&C source field `HQ_DIVISION` (hq division), retained as supplied. |
+| `branch` | `VARCHAR` | ICIS-FE&C source field `BRANCH` (branch), retained as supplied. |
+| `voluntary_self_disclosure_flag` | `VARCHAR` | ICIS-FE&C source field `VOLUNTARY_SELF_DISCLOSURE_FLAG` (voluntary self disclosure flag), retained as supplied. |
+| `multimedia_flag` | `VARCHAR` | ICIS-FE&C source field `MULTIMEDIA_FLAG` (multimedia flag), retained as supplied. |
+| `enf_summary_text` | `VARCHAR` | ICIS-FE&C source field `ENF_SUMMARY_TEXT` (enf summary text), retained as supplied. |
+
+### `echo_conclusions`
+
+One raw enforcement conclusion from ICIS-FE&C.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `enf_conclusion_id` | `VARCHAR` | ICIS-FE&C source field `ENF_CONCLUSION_ID` (enf conclusion id), retained as supplied. |
+| `enf_conclusion_nmbr` | `VARCHAR` | ICIS-FE&C source field `ENF_CONCLUSION_NMBR` (enf conclusion nmbr), retained as supplied. |
+| `enf_conclusion_action_code` | `VARCHAR` | ICIS-FE&C source field `ENF_CONCLUSION_ACTION_CODE` (enf conclusion action code), retained as supplied. |
+| `enf_conclusion_name` | `VARCHAR` | ICIS-FE&C source field `ENF_CONCLUSION_NAME` (enf conclusion name), retained as supplied. |
+| `settlement_lodged_date` | `VARCHAR` | ICIS conclusion settlement lodged date, preserved as supplied. |
+| `settlement_entered_date` | `VARCHAR` | ICIS conclusion settlement entered date, preserved as supplied. |
+| `settlement_fy` | `VARCHAR` | ICIS-FE&C source field `SETTLEMENT_FY` (settlement fy), retained as supplied. |
+| `primary_law` | `VARCHAR` | ICIS-FE&C source field `PRIMARY_LAW` (primary law), retained as supplied. |
+| `region_code` | `VARCHAR` | ICIS-FE&C source field `REGION_CODE` (region code), retained as supplied. |
+| `activity_type_code` | `VARCHAR` | ICIS-FE&C source field `ACTIVITY_TYPE_CODE` (activity type code), retained as supplied. |
+| `fed_penalty_assessed_amt` | `VARCHAR` | ICIS-FE&C source field `FED_PENALTY_ASSESSED_AMT` (fed penalty assessed amt), retained as supplied. |
+| `state_local_penalty_amt` | `VARCHAR` | ICIS-FE&C source field `STATE_LOCAL_PENALTY_AMT` (state local penalty amt), retained as supplied. |
+| `sep_amt` | `VARCHAR` | ICIS-FE&C source field `SEP_AMT` (sep amt), retained as supplied. |
+| `compliance_action_cost` | `VARCHAR` | ICIS-FE&C source field `COMPLIANCE_ACTION_COST` (compliance action cost), retained as supplied. |
+| `cost_recovery_awarded_amt` | `VARCHAR` | ICIS-FE&C source field `COST_RECOVERY_AWARDED_AMT` (cost recovery awarded amt), retained as supplied. |
+
+### `echo_facilities`
+
+One raw case-to-facility row from ICIS-FE&C.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `registry_id` | `VARCHAR` | EPA Facility Registry Service identifier. |
+| `facility_name` | `VARCHAR` | ICIS-FE&C source field `FACILITY_NAME` (facility name), retained as supplied. |
+| `location_address` | `VARCHAR` | ICIS-FE&C source field `LOCATION_ADDRESS` (location address), retained as supplied. |
+| `city` | `VARCHAR` | ICIS-FE&C source field `CITY` (city), retained as supplied. |
+| `state_code` | `VARCHAR` | ICIS-FE&C source field `STATE_CODE` (state code), retained as supplied. |
+| `zip` | `VARCHAR` | ICIS-FE&C source field `ZIP` (zip), retained as supplied. |
+| `primary_sic_code` | `VARCHAR` | ICIS-FE&C source field `PRIMARY_SIC_CODE` (primary sic code), retained as supplied. |
+| `primary_naics_code` | `VARCHAR` | ICIS-FE&C source field `PRIMARY_NAICS_CODE` (primary naics code), retained as supplied. |
+
+### `echo_milestones`
+
+One raw case milestone from ICIS-FE&C.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `sub_activity_type_code` | `VARCHAR` | ICIS milestone code. CMF and CPOA identify complaint filing evidence in this build. |
+| `sub_activity_type_desc` | `VARCHAR` | ICIS source description of the milestone code. |
+| `actual_date` | `VARCHAR` | ICIS milestone date, preserved as supplied. |
+
+### `echo_penalties`
+
+One raw case-level penalty row from ICIS-FE&C.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `fed_penalty` | `VARCHAR` | Federal assessed penalty across settlements in the ICIS case amount table. |
+| `st_lcl_penalty` | `VARCHAR` | State or local assessed penalty across settlements in the ICIS case amount table. |
+| `total_sep` | `VARCHAR` | ICIS-FE&C source field `TOTAL_SEP` (total sep), retained as supplied. |
+| `compliance_action_cost` | `VARCHAR` | ICIS-FE&C source field `COMPLIANCE_ACTION_COST` (compliance action cost), retained as supplied. |
+| `federal_cost_recovery_amt` | `VARCHAR` | ICIS-FE&C source field `FEDERAL_COST_RECOVERY_AMT` (federal cost recovery amt), retained as supplied. |
+| `state_local_cost_recovery_amt` | `VARCHAR` | ICIS-FE&C source field `STATE_LOCAL_COST_RECOVERY_AMT` (state local cost recovery amt), retained as supplied. |
+| `penalty_collected_amt` | `VARCHAR` | ICIS-FE&C source field `PENALTY_COLLECTED_AMT` (penalty collected amt), retained as supplied. |
+
+### `enforcement_case_events`
+
+One earliest observed date per formal case and event definition, with case penalty information.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
+| `event_date` | `DATE` | Earliest observed date per case and event definition. |
+| `assessed_penalty` | `DECIMAL(25,4)` | Sum of the recorded federal and state or local assessed amounts when both are numeric and unambiguous. |
+| `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `snapshot_available_date` | `DATE` | Known availability date of the cached ECHO and FRS extracts. |
+
+### `enforcement_case_links`
+
+One observed event-to-TRIFID edge with resolved prior-year CIK and availability. Includes inputs that may be too late for formation.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
+| `event_date` | `DATE` | Earliest observed date per case and event definition. |
+| `assessed_penalty` | `DECIMAL(25,4)` | Sum of the recorded federal and state or local assessed amounts when both are numeric and unambiguous. |
+| `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `snapshot_available_date` | `DATE` | Known availability date of the cached ECHO and FRS extracts. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `event_year` | `BIGINT` | Calendar year of that event date. |
+| `linked_ry` | `INTEGER` | Most recent plant RY strictly before the event year. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `tri_available_date` | `DATE` | Availability date of the TRI measure or attributed prior-year link. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+
+### `fiscal_revenue_choice`
+
+One selected fiscal fact per CIK and fiscal-end calendar year.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `fiscal_year` | `INTEGER` | Calendar year of the fiscal period end. |
+| `period_start` | `VARCHAR` | Start date of the annual revenue fact duration. |
+| `period_end` | `VARCHAR` | End date of the annual revenue fact duration. |
+| `filed` | `VARCHAR` | SEC filing date attached to the observed fact. |
+| `accession` | `VARCHAR` | SEC filing accession for the fact. |
+| `taxonomy` | `VARCHAR` | XBRL taxonomy containing the SEC fact. |
+| `tag` | `VARCHAR` | XBRL fact tag tested against the configured candidates. |
+| `unit` | `VARCHAR` | Source unit of measure or Company Facts currency code, depending on table. |
+| `value` | `DOUBLE` | Numeric revenue fact in its reported currency. |
+| `form` | `VARCHAR` | Source form code. TRI rows use R or A and SEC rows use the filing form. |
+| `available_at_formation` | `BOOLEAN` | Selected SEC fact filed on or before formation. |
+
+### `frs_tris`
+
+One FRS program interest row where the program acronym is TRIS.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `registry_id` | `VARCHAR` | EPA Facility Registry Service identifier. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+
+### `issuer_master`
+
+One row per frozen pool CIK with cached SEC dates, names and exchange snapshot attributes.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `issuer` | `VARCHAR` | Current issuer name in cached SEC submissions. |
+| `sic` | `VARCHAR` | SEC Standard Industrial Classification code. |
+| `first_filing` | `VARCHAR` | Earliest observed filing date of any form in the cached history. |
+| `last_filing` | `VARCHAR` | Latest observed filing date of any form in the cached history. |
+| `first_10k` | `VARCHAR` | Earliest observed original 10-K filing date. |
+| `last_10k` | `VARCHAR` | Latest observed original 10-K filing date. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `former_names` | `VARCHAR[]` | Sorted former SEC issuer names. |
+| `exchanges` | `VARCHAR[]` | Sorted matching national exchange labels in the cached roster. |
+| `tickers` | `VARCHAR[]` | Sorted symbols in the matching exchange snapshot. |
+| `exchange_snapshot_listed` | `BOOLEAN` | CIK present on a configured national exchange in the snapshot. |
+| `first_10k_year` | `INTEGER` | Calendar year of the first observed original 10-K. |
+| `last_10k_year` | `INTEGER` | Calendar year of the last observed original 10-K. |
+
+### `issuer_pool`
+
+Frozen Phase 2d CIK population and pool label.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+
+### `issuer_year`
+
+One resolved CIK and TRI reporting year under the active link configuration.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `onsite_lb` | `DECIMAL(38,9)` | Numeric Form R on-site release pounds. Unverified or unavailable mass is null. |
+| `plant_count` | `BIGINT` | Distinct resolved plants included in the issuer-year. |
+| `form_a_count` | `BIGINT` | Count of Form A records on linked plants. |
+| `form_count` | `BIGINT` | Count of all Type 1A forms on linked plants. |
+| `form_a_share` | `DOUBLE` | Form A count divided by form count. |
+| `ambiguous_plant_years_held_out` | `BIGINT` | Ambiguous plant-years for which the CIK competed, excluded from its totals. |
+| `fill_used_plant_year_count` | `BIGINT` | Count of resolved linked plant-years using R5. |
+| `fill_used_share` | `DOUBLE` | R5 plant-year count divided by plant count. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `revenue` | `DOUBLE` | Selected annual revenue value in revenue_unit. |
+| `revenue_unit` | `VARCHAR` | Currency unit of the selected revenue fact. |
+| `revenue_filed` | `DATE` | SEC filing date of the selected revenue fact. |
+| `revenue_accession` | `VARCHAR` | SEC accession for the selected revenue fact. |
+| `revenue_tag` | `VARCHAR` | XBRL tag of the selected revenue fact. |
+| `intensity` | `DOUBLE` | Numeric on-site pounds divided by positive selected revenue. |
+| `log_intensity` | `DOUBLE` | Natural log of strictly positive intensity. |
+| `availability_date` | `DATE` | Configured date when the associated TRI RY becomes usable. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `valid_link` | `BOOLEAN` | Panel row has at least one resolved plant link. |
+| `revenue_available_by_formation` | `BOOLEAN` | Selected revenue fact was filed on or before formation. |
+| `positive_pounds` | `BOOLEAN` | Issuer-year numeric on-site pounds exceed zero. |
+| `revenue_status` | `VARCHAR` | Available, missing Company Facts member, or no qualifying fiscal-year fact. |
+| `analysis_eligible` | `BOOLEAN` | Revenue exists and numeric pounds are positive, independent of formation timing. |
+
+### `link_reconciliation`
+
+One audit-to-build count per population and measure, at offset 0 with fill off.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `population` | `VARCHAR` | Issuer population used in the reconciliation. |
+| `measure` | `VARCHAR` | Name of the count tested against the audit reference. |
+| `audit_count` | `BIGINT` | Matching baseline count from the frozen audit. |
+| `pre_holdout_count` | `BIGINT` | Computed count before applying the ambiguity holdout. |
+| `built_count` | `BIGINT` | Count under the build rules. |
+| `difference` | `BIGINT` | Build count minus audit count. |
+
+### `link_summary`
+
+One link count row per scenario and pool, including the combined pool.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `lower_offset` | `INTEGER` | Number of calendar years allowed before the first observed original 10-K year. |
+| `fill_enabled` | `BOOLEAN` | R5 permitted from the configured first RY. |
+| `scenario_config_sha256` | `VARCHAR` | Hash of the scenario config supplied to the build, with the diagnostic holdout marked separately. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `issuers` | `BIGINT` | Number of distinct CIKs. |
+| `issuer_years` | `BIGINT` | Number of distinct linked CIK and RY pairs. |
+| `plant_years` | `BIGINT` | Number of distinct plant-years at the reported grain. |
+| `filled_plant_years` | `BIGINT` | Number of resolved plant-years using the flagged fill. |
+| `pre_holdout_issuers` | `BIGINT` | Distinct CIKs before excluding ambiguous plants. |
+| `pre_holdout_issuer_years` | `BIGINT` | Distinct CIK and RY pairs before excluding ambiguous plants. |
+| `ambiguous_plant_years` | `BIGINT` | Number of plant-years with multiple valid CIKs. |
+
+### `load_manifest`
+
+One raw table, source file and archive member entry with row count and SHA-256.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `table_name` | `VARCHAR` | Loaded DuckDB table name. |
+| `source_file` | `VARCHAR` | Path to the cached or versioned input file. |
+| `source_member` | `VARCHAR` | Archive member or input subset when relevant. |
+| `row_count` | `BIGINT` | Rows represented by this manifest line. |
+| `sha256` | `VARCHAR` | SHA-256 digest of the source file. |
+
+### `load_reconciliation`
+
+One count comparison for a cached TRI or ICIS measure.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `measure` | `VARCHAR` | Name of the count tested against the audit reference. |
+| `audit_count` | `BIGINT` | Matching baseline count from the frozen audit. |
+| `built_count` | `BIGINT` | Count under the build rules. |
+| `difference` | `BIGINT` | Build count minus audit count. |
+
+### `m2_group_coverage`
+
+One valid two-digit SIC and formation with eligible and pre-TRI-cutoff candidate counts.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `candidates_before_tri_cutoff` | `BIGINT` | M2 candidates satisfying link, revenue filing and positive-intensity tests before the TRI cutoff. |
+| `eligible_issuers` | `BIGINT` | Count of eligible issuers for the table's group and formation. |
+
+### `m2_groups_excluded`
+
+SIC groups below the eligible-population threshold.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `candidates_before_tri_cutoff` | `BIGINT` | M2 candidates satisfying link, revenue filing and positive-intensity tests before the TRI cutoff. |
+| `eligible_issuers` | `BIGINT` | Count of eligible issuers for the table's group and formation. |
+| `exclusion` | `VARCHAR` | Reason the M2 group is absent from the signal. |
+
+### `m3_qualified_plants`
+
+One available same-CIK plant in the six-year window, per formation.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `formation_ry` | `INTEGER` | The RY associated with the formation window. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `reporting_years` | `BIGINT` | Observed plant reporting years accessible at formation. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+
+### `m4_case_formation`
+
+One date-eligible case per CIK, formation and date definition.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `activity_id` | `VARCHAR` | ICIS activity identifier, used with case_number. |
+| `case_number` | `VARCHAR` | EPA formal case number. |
+| `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
+| `event_date` | `DATE` | Earliest observed date per case and event definition. |
+| `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+
+### `normalized_sec_names`
+
+One cached SEC current or former alias with its matching key.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `name` | `VARCHAR` | Original name string in the table's source. |
+| `name_kind` | `VARCHAR` | Current or former SEC alias. |
+| `name_from` | `VARCHAR` | SEC start timestamp for a former alias. |
+| `name_to` | `VARCHAR` | SEC end timestamp for a former alias. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+
+### `panel_scenarios`
+
+One full-pool analysis coverage summary per scenario, including the isolated Phase 2e diagnostic.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `scenario` | `VARCHAR` | Production scenario or Phase 2e diagnostic. |
+| `lower_offset` | `INTEGER` | Number of calendar years allowed before the first observed original 10-K year. |
+| `fill_enabled` | `BOOLEAN` | R5 permitted from the configured first RY. |
+| `r3_holdout` | `BOOLEAN` | Ambiguity exclusion applied to the scenario. False only for the analytical diagnostic. |
+| `scenario_config_sha256` | `VARCHAR` | Hash of the scenario config supplied to the build, with the diagnostic holdout marked separately. |
+| `issuers` | `BIGINT` | Number of distinct CIKs. |
+| `issuer_years` | `BIGINT` | Number of distinct linked CIK and RY pairs. |
+| `issuers_revenue_and_positive` | `BIGINT` | Distinct CIKs with at least one analysis-eligible year. |
+| `issuer_years_revenue_and_positive` | `BIGINT` | Analysis-eligible CIK and RY pairs. |
+
+### `plant_company_links`
+
+One row per TRIFID and RY, with a CIK only if exactly one candidate passes the date window.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+| `parent_source` | `VARCHAR` | Type 4 submitted or flagged Type 1A reported fill. |
+| `submitted_conflict` | `BOOLEAN` | More than one meaningful normalized Type 4 parent. |
+| `reported_conflict` | `BOOLEAN` | Multiple meaningful Type 1A parents where no Type 4 name is usable. |
+| `all_candidates` | `BIGINT` | Count of distinct exact and approved candidate CIKs before date bounds. |
+| `valid_ciks` | `BIGINT` | Count of distinct candidates passing both date bounds. |
+| `ambiguous` | `BOOLEAN` | Multiple CIKs passed the active date bounds. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `approved_alias_used` | `BOOLEAN` | Resolved link includes explicitly approved ledger evidence. |
+| `status` | `VARCHAR` | Resolution or coverage status within the table. |
+
+### `plant_link_candidates`
+
+One plant-year match to a current name, former name or approved ledger alias.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+| `parent_source` | `VARCHAR` | Type 4 submitted or flagged Type 1A reported fill. |
+| `submitted_conflict` | `BOOLEAN` | More than one meaningful normalized Type 4 parent. |
+| `reported_conflict` | `BOOLEAN` | Multiple meaningful Type 1A parents where no Type 4 name is usable. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `match_kind` | `VARCHAR` | Current name, former name or approved ledger alias. |
+| `matched_name` | `VARCHAR` | Raw matching SEC alias or ledger parent string. |
+| `name_from` | `VARCHAR` | SEC start timestamp for a former alias. |
+| `name_to` | `VARCHAR` | SEC end timestamp for a former alias. |
+| `ledger_row` | `INTEGER` | Original row number in the operative ledger, including its header. |
+| `approved` | `VARCHAR` | Ledger approval marker. Only Y is applied. |
+| `issuer` | `VARCHAR` | Current issuer name in cached SEC submissions. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `first_10k_year` | `INTEGER` | Calendar year of the first observed original 10-K. |
+| `last_10k_year` | `INTEGER` | Calendar year of the last observed original 10-K. |
+| `inside_former_interval` | `BOOLEAN` | Whether RY is inside the former-name calendar-year interval. Null for other match types. |
+| `in_date_window` | `BOOLEAN` | Candidate is inside the active first and last original 10-K year window. |
+
+### `plant_link_inputs`
+
+One selected parent input and provenance row per TRIFID and RY.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `parent_string` | `VARCHAR` | Selected raw parent input or raw parent recorded in the ledger. |
+| `normalized_name` | `VARCHAR` | Name after the configured matching transformations. |
+| `parent_source` | `VARCHAR` | Type 4 submitted or flagged Type 1A reported fill. |
+| `submitted_conflict` | `BOOLEAN` | More than one meaningful normalized Type 4 parent. |
+| `reported_conflict` | `BOOLEAN` | Multiple meaningful Type 1A parents where no Type 4 name is usable. |
+
+### `plant_parent_sources`
+
+One TRIFID and RY with the independent Type 4 submitted and Type 1A reported source values.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `submitted_parent` | `VARCHAR` | Type 4 parent name on the latest submission for the RY. |
+| `submitted_normalized` | `VARCHAR` | Normalized Type 4 submitted parent. |
+| `submitted_count` | `BIGINT` | Distinct meaningful normalized Type 4 values at the plant-year. |
+| `reported_parent` | `VARCHAR` | Type 1A reported parent, used for linking only as the flagged R5 source. |
+| `reported_normalized` | `VARCHAR` | Normalized Type 1A reported parent. |
+| `reported_count` | `BIGINT` | Distinct meaningful normalized Type 1A values at the plant-year. |
+
+### `plant_year_measurements`
+
+One TRIFID and RY with counts of Type 1A forms and numeric Form R pounds.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `forms` | `BIGINT` | Count of the underlying Type 1A forms. |
+| `form_a` | `BIGINT` | Count of Form A records. |
+| `onsite_lb` | `DECIMAL(38,9)` | Numeric Form R on-site release pounds. Unverified or unavailable mass is null. |
+
+### `reporting_calendar`
+
+One RY with its formation and TRI availability date.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `availability_date` | `DATE` | Configured date when the associated TRI RY becomes usable. |
+
+### `sec_exchange`
+
+One row from the SEC exchange roster snapshot.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `name` | `VARCHAR` | Original name string in the table's source. |
+| `ticker` | `VARCHAR` | Symbol recorded in the SEC exchange snapshot. |
+| `exchange` | `VARCHAR` | Exchange label recorded in the SEC exchange snapshot. |
+
+### `sec_issuers`
+
+One cached filing history summary per CIK.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `pool` | `VARCHAR` | Frozen issuer pool label. ALL combines the three pools. |
+| `issuer` | `VARCHAR` | Current issuer name in cached SEC submissions. |
+| `sic` | `VARCHAR` | SEC Standard Industrial Classification code. |
+| `first_filing` | `VARCHAR` | Earliest observed filing date of any form in the cached history. |
+| `last_filing` | `VARCHAR` | Latest observed filing date of any form in the cached history. |
+| `first_10k` | `VARCHAR` | Earliest observed original 10-K filing date. |
+| `last_10k` | `VARCHAR` | Latest observed original 10-K filing date. |
+
+### `sec_names`
+
+One current or former name under a cached CIK.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `name` | `VARCHAR` | Original name string in the table's source. |
+| `name_kind` | `VARCHAR` | Current or former SEC alias. |
+| `name_from` | `VARCHAR` | SEC start timestamp for a former alias. |
+| `name_to` | `VARCHAR` | SEC end timestamp for a former alias. |
+
+### `sec_revenue_cache_gaps`
+
+One CIK missing a Company Facts member in the cached bulk archive.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `status` | `VARCHAR` | Resolution or coverage status within the table. |
+| `reason` | `VARCHAR` | Reason the cached source is unavailable. |
+
+### `sec_revenue_facts`
+
+One distinct qualifying annual reported revenue observation, including SEC provenance.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `fiscal_year` | `INTEGER` | Calendar year of the fiscal period end. |
+| `period_start` | `VARCHAR` | Start date of the annual revenue fact duration. |
+| `period_end` | `VARCHAR` | End date of the annual revenue fact duration. |
+| `filed` | `VARCHAR` | SEC filing date attached to the observed fact. |
+| `accession` | `VARCHAR` | SEC filing accession for the fact. |
+| `taxonomy` | `VARCHAR` | XBRL taxonomy containing the SEC fact. |
+| `tag` | `VARCHAR` | XBRL fact tag tested against the configured candidates. |
+| `unit` | `VARCHAR` | Source unit of measure or Company Facts currency code, depending on table. |
+| `value` | `DOUBLE` | Numeric revenue fact in its reported currency. |
+| `form` | `VARCHAR` | Source form code. TRI rows use R or A and SEC rows use the filing form. |
+
+### `signal_formation_counts`
+
+One date and signal count, including zero-count dates.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `signal` | `VARCHAR` | Signal identifier M2, M3 or M4. |
+| `rows` | `BIGINT` | Number of rows for the indicated signal and date. |
+| `issuers` | `BIGINT` | Number of distinct CIKs. |
+
+### `signal_group_coverage`
+
+One observed SIC group, formation and signal count.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `signal` | `VARCHAR` | Signal identifier M2, M3 or M4. |
+| `eligible_issuers` | `BIGINT` | Count of eligible issuers for the table's group and formation. |
+
+### `signal_m2`
+
+One eligible within-group intensity observation per CIK and formation.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `log_intensity` | `DOUBLE` | Natural log of strictly positive intensity. |
+| `revenue_unit` | `VARCHAR` | Currency unit of the selected revenue fact. |
+| `group_size` | `BIGINT` | Count of eligible issuers in the formation and two-digit SIC group. |
+| `intensity_rank` | `BIGINT` | Ordinal within-group position, with CIK as the tie-break. |
+| `group_partition` | `VARCHAR` | Half or tercile, based on eligible group size. |
+| `group_bucket` | `BIGINT` | Ordinal half or tercile index. |
+| `tri_available_date` | `DATE` | Availability date of the TRI measure or attributed prior-year link. |
+| `revenue_available_date` | `DATE` | Selected revenue fact filing date. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+
+### `signal_m3`
+
+One eligible fixed-cohort on-site change observation per CIK and formation.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `qualifying_plants` | `BIGINT` | Distinct plants in the fixed, qualifying six-year cohort. |
+| `recent_mean_lb` | `DOUBLE` | Mean observed numeric annual cohort pounds from t-2 through t. |
+| `prior_mean_lb` | `DOUBLE` | Mean observed numeric annual cohort pounds from t-5 through t-3. |
+| `recent_numeric_years` | `BIGINT` | Count of numeric annual sums in the recent window. |
+| `prior_numeric_years` | `BIGINT` | Count of numeric annual sums in the preceding window. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `log_change` | `DOUBLE` | Natural log of recent mean pounds divided by the preceding mean. |
+
+### `signal_m4`
+
+One dated enforcement count per CIK, formation, event definition and penalty band.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
+| `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
+| `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
+| `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
+| `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `cases` | `BIGINT` | Distinct cases for this CIK, date, event definition and penalty band. |
+| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
+| `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
+
+### `tri_type1a`
+
+One raw TRI Type 1A form with selected source fields and numeric on-site pounds.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `source_row` | `INTEGER` | Text member line number including its header. |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `form_id` | `VARCHAR` | TRI document control number, when supplied. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `facility` | `VARCHAR` | TRI facility name. |
+| `state` | `VARCHAR` | TRI facility state. |
+| `naics` | `VARCHAR` | Primary facility NAICS reported in Type 1A. |
+| `chemical` | `VARCHAR` | TRI reported chemical or category name. |
+| `cas` | `VARCHAR` | TRI Chemical Abstracts Service number or category identifier. |
+| `form` | `VARCHAR` | Source form code. TRI rows use R or A and SEC rows use the filing form. |
+| `unit` | `VARCHAR` | Source unit of measure or Company Facts currency code, depending on table. |
+| `onsite_raw` | `VARCHAR` | Raw on-site release total in the source unit from Type 1A. |
+| `offsite_disposal_raw` | `VARCHAR` | Raw off-site disposal total in the source unit. |
+| `reported_parent` | `VARCHAR` | Type 1A reported parent, used for linking only as the flagged R5 source. |
+| `standardized_parent` | `VARCHAR` | Type 1A standardized parent retained in raw data. |
+| `onsite_lb` | `DOUBLE` | Numeric Form R on-site release pounds. Unverified or unavailable mass is null. |
+| `conversion_status` | `VARCHAR` | Converted, excluded form, missing quantity or unverified unit. |
+
+### `tri_type4`
+
+One raw TRI Type 4 facility record with selected submitted fields.
+
+| Column | DuckDB type | Meaning |
+| --- | --- | --- |
+| `source_row` | `INTEGER` | Text member line number including its header. |
+| `ry` | `INTEGER` | Calendar TRI reporting year. |
+| `trifid` | `VARCHAR` | TRI facility identifier. |
+| `submitted_facility` | `VARCHAR` | Type 4 facility name on the latest submission for the RY. |
+| `submitted_parent` | `VARCHAR` | Type 4 parent name on the latest submission for the RY. |
+| `submitted_standardized_parent` | `VARCHAR` | Type 4 submitted standardized parent. Retained as a raw field. |
+| `submitted_parent_db` | `VARCHAR` | Type 4 submitted parent Dun and Bradstreet number. |
+| `first_ry` | `VARCHAR` | First reporting year stated by EPA Type 4. |
+| `last_ry` | `VARCHAR` | Latest reporting year stated by EPA Type 4. |
+| `forms_submitted` | `VARCHAR` | Count of forms submitted in the Type 4 reporting year. |
+| `registry_id` | `VARCHAR` | EPA Facility Registry Service identifier. |
+
+## Housekeeping CSVs
+
+### `ambiguity_by_ry.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `ry` | Calendar TRI reporting year. |
+| `plant_years` | Number of distinct plant-years at the reported grain. |
+| `onsite_lb` | Numeric Form R on-site release pounds. Unverified or unavailable mass is null. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `ambiguity_dropped_issuers.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `cik` | SEC Central Index Key, with leading zeros preserved. |
+| `issuer` | Current issuer name in cached SEC submissions. |
+| `pool` | Frozen issuer pool label. ALL combines the three pools. |
+| `issuer_years_lost` | Distinct baseline reporting years lost by this dropped candidate. |
+| `plant_years_held_out` | Distinct ambiguous plant-years associated with the dropped CIK. |
+| `onsite_lb_held_out` | Pounds on ambiguous plant-years associated with the dropped CIK. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `ambiguity_parent_candidates.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `parent_string` | Selected raw parent input or raw parent recorded in the ledger. |
+| `cik` | SEC Central Index Key, with leading zeros preserved. |
+| `issuer` | Current issuer name in cached SEC submissions. |
+| `first_10k_year` | Calendar year of the first observed original 10-K. |
+| `last_10k_year` | Calendar year of the last observed original 10-K. |
+| `candidate_plant_years` | Distinct ambiguous plant-years at which the CIK competed for this parent. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `ambiguity_parent_counts.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `parent_string` | Selected raw parent input or raw parent recorded in the ledger. |
+| `plant_years` | Number of distinct plant-years at the reported grain. |
+| `onsite_lb` | Numeric Form R on-site release pounds. Unverified or unavailable mass is null. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `companyfacts_gaps.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `cik` | SEC Central Index Key, with leading zeros preserved. |
+| `pool` | Frozen issuer pool label. ALL combines the three pools. |
+| `sic` | SEC Standard Industrial Classification code. |
+| `has_original_10k` | Whether any original 10-K appears in the cached filing history. |
+| `active_issuer_years` | Count of active offset-0 fill-on links at issuer-year grain. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `companyfacts_requests.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `cik` | SEC Central Index Key, with leading zeros preserved. |
+| `url` | SEC endpoint requested for this CIK. |
+| `http_status` | HTTP response status for the request. |
+| `result` | Request disposition. |
+| `details` | Observed request error or result detail. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `companyfacts_issuer_year_coverage.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `cik` | SEC Central Index Key, with leading zeros preserved. |
+| `ry` | Calendar TRI reporting year. |
+| `pool` | Frozen issuer pool label. ALL combines the three pools. |
+| `sic` | SEC Standard Industrial Classification code. |
+| `revenue_status` | Available, missing Company Facts member, or no qualifying fiscal-year fact. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+### `unrecognized_tri_units.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `trifid` | TRI facility identifier. |
+| `ry` | Calendar TRI reporting year. |
+| `chemical` | TRI reported chemical or category name. |
+| `cas` | TRI Chemical Abstracts Service number or category identifier. |
+| `unit` | Source unit of measure or Company Facts currency code, depending on table. |
+| `onsite_raw` | Raw on-site release total in the source unit from Type 1A. |
+| `offsite_disposal_raw` | Raw off-site disposal total in the source unit. |
+| `form_id` | TRI document control number, when supplied. |
+| `config_sha256` | SHA-256 of the effective configuration used for this report. |
+
+Sources for raw field definitions. [TRI Basic Plus](https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-plus-data-files-calendar-years-1987-present) · [ICIS-FE&C dictionary](https://echo.epa.gov/tools/data-downloads/icis-fec-download-summary) · [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)

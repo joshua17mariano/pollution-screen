@@ -14,35 +14,3 @@ REXAM BEVERAGE CAN CO,0000009389,,,,,,
 ENTERPRISE PRODUCTS OPERATING LLC,0001061219,,,,,,
 LG&E & KU ENERGY LLC,0000922224,,,,,,
 AK STEEL CORP,0000918160,,,,,,
-
-H2. Ambiguity report. Write docs/build/ambiguity_report.md and a supporting CSV with: the 16 issuers that drop between the pre-holdout and post-holdout offset-0, fill-off scenario (CIK, name, pool, issuer-years lost, plant-years held out, on-site pounds held out); the 25 parent strings with the most held-out plant-years, with the competing CIKs, their names, and their date windows; and held-out plant-years and pounds by RY. Report only.
-
-H3. Company Facts gaps. For the 600 pool CIKs with no cached Company Facts JSON, report pool, SIC, whether the CIK has any original 10-K, and whether it has any issuer-year in the active build. If at most 200 of them can be fetched within the request cap, fetch those with issuer-years in the active build first (current pool first, then by number of issuer-years), add their annual revenue observations to the database, and report how many gained revenue. Report how many panel issuer-years lack revenue because of the cache gap and how many lack it because no qualifying fact exists.
-
-H4. Unit labels. List the three Form R rows with unit labels PBT, TRI, and NO (TRIFID, RY, chemical, quantities). Report only. Do not convert them.
-
-Then complete the milestones below.
-
-M4. Company-year panel. Table issuer_year with: CIK, RY, SIC2, pool, on-site pounds, plant count, Form A share, ambiguous plant-years held out, fill_used plant-year count and share, revenue for the matching fiscal year (calendar year of the fiscal period end equals the RY, 320 to 390 day durations, original or amended 10-K), the filing date of the revenue fact, intensity (pounds divided by revenue) and its log, availability date (December 1 of RY+1), and eligibility flags (valid link, revenue available by the formation date, positive pounds). Reproduce the Phase 2e analysis panel (revenue and positive pounds: 6,716 issuer-years, 730 issuers) with offset 0 and fill disabled and with a diagnostic replay that disables the COS and INTL expansions and the R3 holdout. Report all differences in docs/build/reconciliation.md. Also report the analysis-panel counts for the active default config and for offset 1.
-
-M5. Signals, with availability dates. Formation date is November 30 of year t+1 for RY t.
-- signal_m2: for each formation date, each eligible issuer (valid link in RY t, revenue filing date on or before the formation date, positive pounds). Industry group is the two-digit SIC. A group is used if it has at least 10 eligible issuers. Output group size, within-group rank on log intensity, and tercile (12 or more issuers) or half (10 or 11). Also write a table of groups excluded for size.
-- signal_m3: for each formation date, issuers with at least 3 plants that report in at least 10 RYs and are linked to the same CIK in every RY from t-5 to t. Output the log ratio of mean on-site pounds over t-2 to t versus t-5 to t-3, requiring positive means in both windows, and the number of qualifying plants.
-- signal_m4: for each formation date, issuer counts of formal enforcement cases with event date on or before the formation date and within the prior 3 years, for three date definitions (settlement entered, complaint filed from milestones CMF and CPOA, settlement lodged), and by penalty band (zero, under $10,000, $10,000 to $100,000, $100,000 to $1,000,000, over $1,000,000) using FED_PENALTY plus ST_LCL_PENALTY when both are numeric. Attribute a case to an issuer if its Registry ID resolves to a TRIFID through the FRS TRIS links and that TRIFID's resolved CIK in the latest RY strictly before the event year is valid under the link rules.
-Report row counts per formation date and eligible issuers per two-digit SIC group.
-
-M6. Tests and documentation. Tests that must pass:
-1. No look-ahead: every signal row's inputs have availability dates on or before the formation date. Include a deliberately broken fixture that the test must catch.
-2. Date window: no link falls outside its CIK's window under the active config.
-3. Type 1A guard: no link uses Type 1A names except rule R5, and every R5 link carries fill_used.
-4. Plant-year multiplicity: a plant-year with more than one valid CIK is never added to two issuers' totals.
-5. Unit and Form A rules: grams conversion, Form A excluded from numeric sums, zeros kept, unrecognized units give null pounds.
-6. Alias ledger: no unapproved row is applied. Also add a test that an approved fixture row is applied only inside its start_ry and end_ry.
-7. Determinism: rebuilding twice gives identical output hashes.
-8. Reconciliation tests against the audit counts, with tolerances stated in the test file.
-9. Every output table carries the config hash.
-Write docs/build/README_build.md (update), docs/build/data_dictionary.md (every table and column), docs/build/reconciliation.md (update), and docs/build/open_questions.md (update).
-
-Deliverables: the housekeeping outputs, outputs/ tables (issuer_year, signal_m2, signal_m3, signal_m4), the updated docs, passing tests, and a short run note with time used, credits if measurable, new SEC request count, and anything marked NOT STARTED.
-
-Stop after M6 and wait for review.

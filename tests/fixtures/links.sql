@@ -19,7 +19,8 @@ INSERT INTO tri_type4 VALUES
     (2020,'pre-fill',NULL), (2021,'fill','NA'), (2022,'real-parent','Other Holdings'),
     (2021,'ambiguous','Shared Name'), (2019,'early','Acme Corp'),
     (2024,'late','Acme Corp'), (2022,'approved','New Subsidiary'),
-    (2023,'outside-alias','New Subsidiary'), (2022,'unapproved','Unreviewed Subsidiary');
+    (2023,'outside-alias','New Subsidiary'), (2020,'before-alias','New Subsidiary'),
+    (2021,'start-alias','New Subsidiary'), (2022,'unapproved','Unreviewed Subsidiary');
 
 CREATE TABLE tri_type1a(ry INTEGER, trifid VARCHAR, reported_parent VARCHAR);
 INSERT INTO tri_type1a VALUES (2020,'pre-fill','Acme Corp'), (2021,'fill','Acme Corp'), (2022,'real-parent','Acme Corp'), (2021,'missing-type4','Acme Corp');

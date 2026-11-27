@@ -11,3 +11,7 @@ test:
 
 clean:
 	$(PYTHON) -m pollution_screener --clean $(ARGS)
+
+.PHONY: test-build
+test-build:
+	POLLUTION_VERIFY_BUILD=1 $(PYTHON) -m unittest discover -s tests -v

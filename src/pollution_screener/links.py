@@ -1,6 +1,7 @@
 """Resolve exact and approved issuers from one submitted parent per plant-year."""
 
 import csv
+import re
 from copy import deepcopy
 from itertools import product
 from pathlib import Path
@@ -10,6 +11,8 @@ from .rules import config_hash, meaningful, normalize
 
 
 def read_ledger(path: Path, approved_value: str, known_ciks: set) -> list[tuple]:
+    if path.resolve().name == "fuzzy_candidates_unapproved.csv":
+        raise ValueError("The archived fuzzy candidates are not an operative alias ledger")
     columns = ("parent_string", "candidate_cik", "approved", "reviewer", "review_date", "evidence_url", "start_ry", "end_ry")
     records = []
     with path.open(newline="") as stream:
@@ -17,6 +20,12 @@ def read_ledger(path: Path, approved_value: str, known_ciks: set) -> list[tuple]
         if tuple(reader.fieldnames or ()) != columns:
             raise ValueError(f"Unexpected alias ledger columns in {path}")
         for index, row in enumerate(reader, 2):
+            if (
+                None in row or any(row[field] is None for field in columns)
+                or not row["parent_string"].strip()
+                or not re.fullmatch(r"[0-9]{10}", row["candidate_cik"])
+            ):
+                raise ValueError(f"Malformed alias ledger row {index}")
             if row["approved"] == approved_value:
                 try:
                     first, last = int(row["start_ry"]), int(row["end_ry"])
