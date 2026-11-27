@@ -108,8 +108,12 @@ def build_financial_inputs(db):
             SELECT cik,'shares',taxonomy,tag,tag_priority,unit,value,accession,form,filed,
                    NULL::DATE,report_date,observation_end,'reported',false
             FROM financial_share_cover_status WHERE status='usable entity-wide cover fact'
-        ), one_per_filing AS (
+        ), inputs AS (
             SELECT * FROM base
+            UNION ALL SELECT * REPLACE ('altman_equity' AS field)
+            FROM base WHERE field='equity' AND tag='StockholdersEquity'
+        ), one_per_filing AS (
+            SELECT * FROM inputs
             QUALIFY row_number() OVER (PARTITION BY cik,field,accession,period_end
                 ORDER BY fallback_shares,tag_priority,(taxonomy='us-gaap') DESC,taxonomy,
                          period_start DESC NULLS LAST,tag,unit,filed DESC,form,observation_end,value)=1
