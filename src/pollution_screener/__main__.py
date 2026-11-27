@@ -10,7 +10,7 @@ import duckdb
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .panel import apply_currency_policy, panel_for_scenario, prepare_panel
-from .review import REVIEW_EXPORTS, report_currency
+from .review import REVIEW_EXPORTS, build_review_groups, report_currency
 from .rules import load_config
 from .signals import build_signals, SIGNAL_EXPORTS
 
@@ -69,6 +69,7 @@ def main() -> None:
             build_signals(db, config)
             if not args.f6_compat:
                 report_currency(db, config)
+                build_review_groups(db, config)
             metadata = attach_metadata(db, config)
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
