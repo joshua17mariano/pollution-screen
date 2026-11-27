@@ -38,7 +38,7 @@ class BacktestEngineTests(unittest.TestCase):
         self.assertEqual(holm({"T2":.01,"T3":.04,"T4":.03}), {"T2":.03,"T3":.06,"T4":.06})
 
     def test_real_entry_checks_lock_before_opening_data(self):
-        with tempfile.TemporaryDirectory() as tmp, patch("pollution_screener.backtest.engine.attach_pollution") as attach:
+        with tempfile.TemporaryDirectory() as tmp, patch("pollution_screener.backtest.locked_inputs.attach_pollution") as attach:
             root = Path(tmp)
             with self.assertRaises(LockError):
                 run_real(root, root/"unopened.duckdb", root/"unwritten")

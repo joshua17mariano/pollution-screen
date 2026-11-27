@@ -132,16 +132,17 @@ def portfolio_flags(scenario, data_mode):
             "minimum_plants": scenario.min_plants, "maximum_form_a": scenario.max_form_a, "data_mode": data_mode}
 
 
-def build_portfolios(formations, prices, scenario, last_month, data_mode):
+def build_portfolios(formations, prices, scenario, last_month, data_mode, portfolio_names=PORTFOLIOS):
     flags = portfolio_flags(scenario, data_mode)
     last_month = min(last_month, date(scenario.last_return_year, 12, 1))
-    series = {name: {} for name in PORTFOLIOS}
+    series = {name: {} for name in portfolio_names}
     coverage, monthly_rows = [], []
     for formation, members in sorted(formations.items()):
         if formation.year < scenario.first_formation_year or not formation_months(formation, last_month):
             continue
         names = assignments(members, scenario)
-        for name, selected in names.items():
+        for name in portfolio_names:
+            selected = names[name]
             monthly, dropped, started, exits = holding_returns(selected, formation, prices, last_month)
             coverage.append({**flags, "formation": formation, "portfolio": name, "eligible": len(selected),
                              "no_formation_price": dropped, "started": started, "exited": exits,
@@ -152,6 +153,8 @@ def build_portfolios(formations, prices, scenario, last_month, data_mode):
                                      "monthly_return": value, "issuer_count": count})
     membership = {(r["portfolio"],r["month"]): r["issuer_count"] for r in monthly_rows}
     for label, (long_leg, short_leg) in SPREADS.items():
+        if long_leg not in series or short_leg not in series:
+            continue
         common = set(series[long_leg]) & set(series[short_leg])
         series[label] = {period: series[long_leg][period] - series[short_leg][period] for period in sorted(common)}
         for period,value in series[label].items():

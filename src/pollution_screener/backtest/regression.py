@@ -103,17 +103,17 @@ def holm(values):
     return result
 
 
-def regress_portfolios(series, factors, lock, scenario, mode):
+def regress_portfolios(series, factors, lock, scenario, mode, *, labels=None, long_only_decision=False):
     names = (*FIVE, "Mom") if scenario.momentum else FIVE
     results = []
-    for label in (*PORTFOLIOS, *SPREADS):
+    for label in ((*PORTFOLIOS,*SPREADS) if labels is None else labels):
         long_only = label in PORTFOLIOS
         a, b = (label, "U") if long_only else SPREADS[label]
         fit = infer(series[label], factors, names, lock, long_only=long_only,
-                    legs=(series[a], series[b]), headline=label == "T1")
+                    legs=(series[a], series[b]), headline=label == "T1" or (long_only_decision and label in ("S","U")))
         results.append({**portfolio_flags(scenario, mode), "series": label, "model": "FF5+Mom" if scenario.momentum else "FF5",
                         **fit})
-    secondary = {label: next(row.get("alpha_p_value", 1.) for row in results if row["series"] == label)
+    secondary = {label: next((row.get("alpha_p_value", 1.) for row in results if row["series"] == label),1.)
                  for label in ("T2", "T3", "T4")}
     adjusted = holm(secondary)
     for row in results:

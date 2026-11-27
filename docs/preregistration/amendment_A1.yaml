@@ -1,0 +1,31 @@
+amendment_id: A1
+date: '2026-11-27'
+type: data handling, decided before any return, alpha, beta, or regression statistic was computed
+reason: >-
+  The identity flag in build 4a compared each Yahoo price history in full with
+  the issuer's earliest observed original 10-K year. Yahoo histories often start
+  decades before electronic SEC filings (about 1993 to 1996), so the flag held
+  out 62 percent of histories.
+evidence: >-
+  review_bundle_4b2 reports that 312 of 333 date-only flags were pre-2010
+  starts only. Rule R6 flags 22 histories (126 primary issuer-formations) and
+  clears 94 to 98 percent of ticker-holding comparison issuers. No histories
+  ended before the last 10-K year and none had no overlap.
+decision:
+  identity_rule_primary: >-
+    R6 (window-restricted). Consider quotes from 2010-01-01 through the last
+    completed month. Flag a series if it has a quote in a calendar year earlier
+    than the earliest original 10-K year minus 1 when that year is 2011 or
+    later, or has no quote within the earliest 10-K year minus 1 through the
+    latest 10-K year plus 1 inside the window, or ends earlier than the latest
+    original 10-K year minus 3 when that year is 2011 or later. Flagged series
+    are held out and counted.
+  identity_robustness: R5 (no date-based hold-out)
+  data_quality_robustness: exclude series with any month-over-month price move beyond 80 percent
+  missing_histories: the 10 symbols with no Yahoo history (YFInvalidPeriodError) are unpriced
+  primary_returns: as given by adjusted close, no winsorizing
+does_not_change:
+  - headline T1, margin, reference line
+  - groupings, signals, formation and holding dates, factors
+  - survivorship primary and sensitivity
+  - robustness list in lock.yaml (these items are added to it)

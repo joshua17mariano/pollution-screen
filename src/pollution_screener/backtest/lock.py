@@ -66,3 +66,34 @@ def assert_synthetic_cache_free(root=Path(".")):
         cache = Path(root) / relative
         if cache.is_symlink() or cache.is_file() or (cache.is_dir() and any(cache.iterdir())):
             raise LockError(f"Synthetic mode requires an empty market cache: {relative}")
+
+
+AMENDMENT = "docs/preregistration/amendment_A1.yaml"
+AMENDMENT_TAG = "prereg-A1-2026-11-27"
+
+
+def assert_amended(root):
+    root = Path(root)
+    lock = assert_locked(root)
+    try:
+        amended = git(root,"rev-parse","--verify",f"refs/tags/{AMENDMENT_TAG}^{{commit}}").decode().strip()
+    except LockError as error:
+        raise LockError(f"Missing amendment tag {AMENDMENT_TAG}") from error
+    original = git(root,"rev-parse",f"{TAG}^{{commit}}").decode().strip()
+    if amended == original:
+        raise LockError("Amendment must be a distinct descendant of the original lock")
+    git(root,"merge-base","--is-ancestor",original,amended)
+    git(root,"merge-base","--is-ancestor",amended,"HEAD")
+    path = root / AMENDMENT
+    try:
+        raw = path.read_bytes()
+        if raw != git(root,"show",f"{amended}:{AMENDMENT}"):
+            raise LockError("Working A1 differs from its tagged content")
+        contents = read_lock(path)
+    except (OSError, yaml.YAMLError) as error:
+        raise LockError("Could not read tagged amendment A1") from error
+    if contents.get("amendment_id") != "A1" or not contents["decision"]["identity_rule_primary"].startswith("R6"):
+        raise LockError("Unexpected amendment decision")
+    info = {"lock_tag":TAG,"lock_commit":original,"lock_sha256":hashlib.sha256((root / LOCK).read_bytes()).hexdigest(),
+            "amendment_tag":AMENDMENT_TAG,"amendment_commit":amended,"amendment_sha256":hashlib.sha256(raw).hexdigest()}
+    return lock,contents,info
