@@ -13,6 +13,9 @@ def load_config(path: Path) -> dict:
     config.setdefault("usd_only", True)
     if not isinstance(config["usd_only"], bool):
         raise ValueError("usd_only must be a boolean")
+    config.setdefault("m3_active", "relaxed")
+    if config["m3_active"] not in ("relaxed", "strict"):
+        raise ValueError("m3_active must be relaxed or strict")
     reporting_dates(config)
     enforcement_lags(config)
     return config

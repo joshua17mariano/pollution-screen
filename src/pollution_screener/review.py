@@ -144,18 +144,19 @@ def build_review_groups(db, config: dict) -> None:
     """)
 
 
-def report_m3_coverage(db, config: dict) -> None:
-    build_same_plant(db, config, relaxed=True)
+def report_m3_coverage(db, config: dict, m3_active: str = "strict") -> None:
+    alternative = "strict" if m3_active == "relaxed" else "relaxed"
+    build_same_plant(db, config, relaxed=alternative == "relaxed", active=False)
     db.execute("CREATE TEMP TABLE m3_review_scenarios(m3_scenario VARCHAR, config_sha256 VARCHAR)")
     history = config["signals"]["m3_minimum_reporting_years"]
     db.executemany("INSERT INTO m3_review_scenarios VALUES (?,?)", [
         (scenario, review_hash(config, signal="M3", m3_scenario=scenario, minimum_history=minimum))
         for scenario, minimum in (("strict", history), ("relaxed", 6))
     ])
-    db.execute("""
+    db.execute(f"""
         CREATE TEMP VIEW m3_review_membership AS
-        SELECT 'strict' AS m3_scenario,ry,cik,qualifying_plants,log_change FROM signal_m3
-        UNION ALL SELECT 'relaxed',ry,cik,qualifying_plants,log_change FROM signal_m3_relaxed;
+        SELECT '{m3_active}' AS m3_scenario,ry,cik,qualifying_plants,log_change FROM signal_m3
+        UNION ALL SELECT '{alternative}',ry,cik,qualifying_plants,log_change FROM signal_m3_{alternative};
 
         CREATE TABLE s3_m3_coverage AS
         WITH counts AS (

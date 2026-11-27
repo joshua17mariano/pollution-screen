@@ -285,12 +285,12 @@ def load_reconciliation(db, baselines: dict) -> list[tuple]:
     return [(measure, expected, actual, actual - expected) for measure, expected, actual in checks]
 
 
-def attach_metadata(db, config: dict) -> dict:
+def attach_metadata(db, config: dict, *, schema: str = "main") -> dict:
     digest = config_hash(config)
-    tables = [row[0] for row in db.sql("""
+    tables = [row[0] for row in db.execute("""
         SELECT table_name FROM information_schema.tables
-        WHERE table_schema='main' AND table_type='BASE TABLE' ORDER BY 1
-    """).fetchall()]
+        WHERE table_schema=? AND table_type='BASE TABLE' ORDER BY 1
+    """, [schema]).fetchall()]
     for table in tables:
-        db.execute(f"COMMENT ON TABLE {table} IS {sql_string('config_sha256=' + digest)}")
+        db.execute(f"COMMENT ON TABLE {schema}.{table} IS {sql_string('config_sha256=' + digest)}")
     return {"config_sha256": digest, "effective_config": config, "database_tables": tables}

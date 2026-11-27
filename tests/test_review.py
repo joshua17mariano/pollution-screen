@@ -97,10 +97,10 @@ class ReviewRuleTests(unittest.TestCase):
             CREATE TABLE issuer_master AS SELECT 'A' AS cik,'10' AS sic2;
         """)
         build_same_plant(self.db, self.config)
-        build_same_plant(self.db, self.config, relaxed=True)
+        build_same_plant(self.db, self.config, relaxed=True, active=False)
         self.assertEqual(self.db.sql("SELECT count(*) FROM signal_m3").fetchall()[0], (0,))
         self.assertEqual(self.db.sql("""
-            SELECT trifid FROM m3_relaxed_plants WHERE formation_ry=2016 ORDER BY trifid
+            SELECT trifid FROM m3_qualified_plants_relaxed WHERE formation_ry=2016 ORDER BY trifid
         """).fetchall(), [("0",), ("1",), ("2",)])
         self.assertEqual(self.db.sql("""
             SELECT qualifying_plants FROM signal_m3_relaxed WHERE ry=2016

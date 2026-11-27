@@ -9,16 +9,9 @@ import duckdb
 
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
-from .panel import apply_currency_policy, panel_for_scenario, prepare_panel
-from .review import (
-    REVIEW_EXPORTS,
-    build_review_groups,
-    report_currency,
-    report_enforcement_comparison,
-    report_m3_coverage,
-    report_persistence_and_dispersion,
-    report_screen_population,
-)
+from .panel import panel_for_scenario, prepare_panel
+from .review import REVIEW_EXPORTS
+from .scenarios import build_fill_sensitivity, build_linked_signals, report_fill
 from .rules import load_config
 from .signals import build_signals, SIGNAL_EXPORTS
 
@@ -49,6 +42,7 @@ def main() -> None:
         args.database.unlink(missing_ok=True)
         return
     config = load_config(args.config)
+    m3_active = config.pop("m3_active")
     if args.f6_compat:
         if (args.database.resolve() == Path("data/build/pollution.duckdb").resolve()
                 or args.outputs.resolve() == Path("outputs").resolve()):
@@ -73,17 +67,16 @@ def main() -> None:
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
             prepare_panel(db, config)
             build_links(db, config, args.ledger, baselines, on_scenario=panel_for_scenario)
-            if not args.f6_compat:
-                apply_currency_policy(db, config["usd_only"])
-            build_signals(db, config)
-            if not args.f6_compat:
-                report_currency(db, config)
-                build_review_groups(db, config)
-                report_m3_coverage(db, config)
-                report_persistence_and_dispersion(db)
-                report_screen_population(db)
-                report_enforcement_comparison(db, config)
-            metadata = attach_metadata(db, config)
+            if args.f6_compat:
+                build_signals(db, config)
+                metadata = attach_metadata(db, config)
+            else:
+                alternate = build_fill_sensitivity(db, config, m3_active)
+                build_linked_signals(db, config, m3_active)
+                report_fill(db, config, alternate, m3_active)
+                metadata = attach_metadata(db, {**config, "m3_active": m3_active})
+                alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
+                metadata["alternate_fill"] = alternate_metadata
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
                 "load_reconciliation": "measure",
@@ -95,6 +88,7 @@ def main() -> None:
             }
             if not args.f6_compat:
                 exports.update(REVIEW_EXPORTS)
+                exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
             metadata["csv_tables"] = {f"{table}.csv": metadata["config_sha256"] for table in exports}

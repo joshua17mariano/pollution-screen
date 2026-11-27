@@ -1,5 +1,6 @@
 {
   "usd_only": true,
+  "m3_active": "relaxed",
   "availability": {
     "usable_month_day": "12-01",
     "formation_month_day": "12-31",

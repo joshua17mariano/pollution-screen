@@ -55,11 +55,12 @@ def build_intensity(db, config: dict) -> None:
     """)
 
 
-def build_same_plant(db, config: dict, *, relaxed: bool = False) -> None:
+def build_same_plant(db, config: dict, *, relaxed: bool = False, active: bool = True) -> None:
     signals = config["signals"]
     minimum_history = 6 if relaxed else int(signals["m3_minimum_reporting_years"])
-    plants_table = "m3_relaxed_plants" if relaxed else "m3_qualified_plants"
-    signal_table = "signal_m3_relaxed" if relaxed else "signal_m3"
+    suffix = "" if active else ("_relaxed" if relaxed else "_strict")
+    plants_table = "m3_qualified_plants" + suffix
+    signal_table = "signal_m3" + suffix
     db.execute(f"""
         CREATE TABLE {plants_table} AS
         WITH history AS (
@@ -203,9 +204,9 @@ def assert_no_lookahead(db) -> None:
             raise ValueError(f"No-look-ahead check failed for {table}: {invalid} rows")
 
 
-def build_signals(db, config: dict) -> None:
+def build_signals(db, config: dict, m3_active: str = "strict") -> None:
     build_intensity(db, config)
-    build_same_plant(db, config)
+    build_same_plant(db, config, relaxed=m3_active == "relaxed")
     build_enforcement(db, config)
     assert_no_lookahead(db)
     report_signal_coverage(db, config)
