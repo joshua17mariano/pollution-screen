@@ -18,7 +18,10 @@ BUCKETS = {
     "balance_sheet": "a8_percentile",
     "dilution": "a10_percentile",
 }
-SCORE_EXPORTS = {"b3_metrics_coverage": "formation_date,fill_enabled,grouping"}
+SCORE_EXPORTS = {
+    "b3_metrics_coverage": "formation_date,fill_enabled,grouping",
+    "c1_share_coverage": "formation_date,fill_enabled,grouping",
+}
 
 
 def pivot_inputs(fields):
@@ -28,16 +31,36 @@ def pivot_inputs(fields):
     )
 
 
+def share_growth_sql():
+    diluted = "shares_diluted IS NOT NULL AND prior_diluted>0"
+    cover = "shares_cover IS NOT NULL AND prior_cover>0"
+    return f"""
+       CASE WHEN {diluted} THEN shares_diluted/prior_diluted-1
+            WHEN {cover} THEN shares_cover/prior_cover-1 END AS a10,
+       CASE WHEN {diluted} THEN 'diluted'
+            WHEN {cover} THEN 'cover_page_fallback' END AS share_growth_method,
+       CASE WHEN NOT coalesce({diluted} OR {cover},false) THEN
+           CASE WHEN (shares_diluted IS NOT NULL AND prior_diluted<=0)
+                  OR (shares_cover IS NOT NULL AND prior_cover<=0) THEN 'nonpositive_denominator'
+                ELSE 'missing_input' END END AS a10_reason,
+       CASE WHEN prior_shares>0 THEN shares/prior_shares-1 END AS a10_previous
+    """
+
+
 def build_metrics(db):
     inputs = {name: (name, "") for name in (
         "revenue", "operating_income", "net_income", "assets", "liabilities", "operating_cash", "shares"
     )}
-    inputs.update(prior_revenue=("revenue", "-1"), prior_shares=("shares", "-1"))
+    inputs.update(prior_revenue=("revenue", "-1"), prior_shares=("shares", "-1"),
+                  shares_diluted=("shares_diluted", ""), prior_diluted=("shares_diluted", "-1"),
+                  shares_cover=("shares_cover", ""), prior_cover=("shares_cover", "-1"))
     conditions = " OR ".join(
         f"(field='{field}' AND fiscal_year=ry{offset})" for field, offset in inputs.values()
     )
     ratios = []
     for metric, (numerator, denominator, growth) in METRICS.items():
+        if metric == "a10":
+            continue
         change = "-1" if growth else ""
         ratios.extend((
             f"CASE WHEN {denominator}>0 THEN {numerator}/{denominator}{change} END AS {metric}",
@@ -52,14 +75,16 @@ def build_metrics(db):
                    max(availability_date) FILTER (WHERE {conditions}) AS availability_date,
                    coalesce(bool_or(derived_liabilities) FILTER (WHERE field='liabilities' AND fiscal_year=ry),
                             false) AS derived_liabilities,
-                   coalesce(bool_or(fallback_shares) FILTER (WHERE field='shares'),false) AS fallback_shares,
+                   coalesce(bool_or(fallback_shares) FILTER (WHERE field='shares'),false) AS fallback_shares_previous,
                    string_agg(fiscal_year||' '||field||'='||taxonomy||':'||tag, ' | ' ORDER BY fiscal_year,field)
                        FILTER (WHERE {conditions}) AS tag_variants
             FROM financial_inputs GROUP BY ry,formation_date,cik
         )
         SELECT ry,formation_date,cik,fiscal_period_end,
                date_sub('month',fiscal_period_end,formation_date) AS staleness_months,
-               availability_date,derived_liabilities,fallback_shares,tag_variants,{", ".join(ratios)}
+               availability_date,derived_liabilities,
+               coalesce(share_growth_method='cover_page_fallback',false) AS fallback_shares,
+               fallback_shares_previous,tag_variants,{", ".join(ratios)},{share_growth_sql()}
         FROM values_by_formation;
     """)
 
@@ -84,14 +109,19 @@ def build_score(db, config, alternate):
     """, [config["link"]["fill_enabled"], alternate["link"]["fill_enabled"]])
     scenarios = db.sql("SELECT grouping_sha256 FROM financial_score_scenarios").fetchall()
     db.executemany("UPDATE financial_score_scenarios SET config_sha256=? WHERE grouping_sha256=?", [
-        (config_hash({"grouping_sha256": group_hash, "financial_score": "A5-A10/v1"}), group_hash)
+        (config_hash({"grouping_sha256": group_hash, "financial_score": "A5-A10/diluted-first"}), group_hash)
         for (group_hash,) in scenarios
     ])
+    build_scores_from_comparison(db, output="financial_score_previous_a10", replacements={"a10": "a10_previous"})
     build_scores_from_comparison(db)
+    attach_sensitivity_score(db, "financial_score_previous_a10", "score_previous_a10")
     report_score_coverage(db)
+    report_share_coverage(db)
 
 
-def build_scores_from_comparison(db):
+def build_scores_from_comparison(db, *, output="financial_score", replacements=None):
+    replacement_sql = ", ".join(f"{column} AS {metric}" for metric, column in (replacements or {}).items())
+    metric_view = f"(SELECT * REPLACE ({replacement_sql}) FROM financial_metrics)" if replacement_sql else "financial_metrics"
     complete = " AND ".join(f"f.{metric} IS NOT NULL" for metric in METRICS)
     ranks = []
     for metric in METRICS:
@@ -108,12 +138,12 @@ def build_scores_from_comparison(db):
         for bucket in BUCKETS
     )
     db.execute(f"""
-        CREATE TABLE financial_score AS
+        CREATE TABLE {output} AS
         WITH complete AS (
             SELECT c.ry,c.formation_date,c.grouping,c.group_key,c.cik,c.fill_enabled,c.grouping_sha256,
                    f.* EXCLUDE(ry,formation_date,cik),
                    count(*) OVER (PARTITION BY c.ry,c.grouping,c.group_key,c.fill_enabled) AS scored_group_size
-            FROM financial_comparison c JOIN financial_metrics f USING(ry,formation_date,cik)
+            FROM financial_comparison c JOIN {metric_view} f USING(ry,formation_date,cik)
             WHERE {complete}
         ), ranked AS (
             SELECT *,{", ".join(ranks)} FROM complete WHERE scored_group_size>1
@@ -123,6 +153,36 @@ def build_scores_from_comparison(db):
         SELECT b.* EXCLUDE(grouping_sha256),i.issuer,s.config_sha256,
                ({bucket_total})/5.0 AS score,({by_metric})/6.0 AS score_equal_metric,{sensitivities}
         FROM buckets b JOIN issuer_master i USING(cik) JOIN financial_score_scenarios s USING(grouping_sha256);
+    """)
+
+
+def attach_sensitivity_score(db, source, column):
+    db.execute(f"""
+        ALTER TABLE financial_score ADD COLUMN {column} DOUBLE;
+        UPDATE financial_score AS a SET {column}=b.score FROM {source} b
+        WHERE a.ry=b.ry AND a.grouping=b.grouping AND a.fill_enabled=b.fill_enabled AND a.cik=b.cik;
+    """)
+
+
+def report_share_coverage(db):
+    db.execute("""
+        CREATE TABLE c1_share_coverage AS
+        WITH comparison AS (
+            SELECT c.ry,c.grouping,c.fill_enabled,
+                   count(*) FILTER (WHERE f.a10 IS NULL) AS missing_new,
+                   count(*) FILTER (WHERE f.a10_previous IS NULL) AS missing_previous
+            FROM financial_comparison c LEFT JOIN financial_metrics f USING(ry,formation_date,cik)
+            GROUP BY c.ry,c.grouping,c.fill_enabled
+        ), previous AS (
+            SELECT ry,grouping,fill_enabled,count(*) AS scored FROM financial_score_previous_a10
+            GROUP BY ALL
+        )
+        SELECT n.ry,n.formation_date,n.grouping,n.fill_enabled,n.comparison_issuers,
+               n.scored_issuers AS scored_new,coalesce(p.scored,0) AS scored_previous,
+               coalesce(c.missing_new,0) AS missing_a10_new,coalesce(c.missing_previous,0) AS missing_a10_previous,
+               n.fallback_shares AS scored_cover_fallback,n.config_sha256
+        FROM b3_metrics_coverage n LEFT JOIN comparison c USING(ry,grouping,fill_enabled)
+        LEFT JOIN previous p USING(ry,grouping,fill_enabled);
     """)
 
 

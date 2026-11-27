@@ -113,6 +113,10 @@ def build_financial_inputs(db):
             SELECT * FROM base
             UNION ALL SELECT * REPLACE ('altman_equity' AS field)
             FROM base WHERE field='equity' AND tag='StockholdersEquity'
+            UNION ALL SELECT * REPLACE ('shares_diluted' AS field)
+            FROM base WHERE field='shares' AND fallback_shares AND taxonomy='us-gaap'
+            UNION ALL SELECT * REPLACE ('shares_cover' AS field)
+            FROM base WHERE field='shares' AND NOT fallback_shares
         ), one_per_filing AS (
             SELECT * FROM inputs
             QUALIFY row_number() OVER (PARTITION BY cik,field,accession,period_end
