@@ -1,4 +1,6 @@
+import json
 import math
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -26,6 +28,27 @@ class SignalRuleTests(unittest.TestCase):
         self.db.execute((ROOT / "tests/fixtures/lookahead.sql").read_text())
         with self.assertRaisesRegex(ValueError, "signal_m2"):
             assert_no_lookahead(self.db)
+
+    def test_every_signal_rejects_inputs_available_at_formation(self):
+        tables = ("signal_m2", "signal_m3", "signal_m4")
+        for table in tables:
+            self.db.execute(f"CREATE TABLE {table}(formation_date DATE, latest_input_date DATE)")
+            self.db.execute(f"INSERT INTO {table} VALUES ('2021-12-31','2021-12-30')")
+        assert_no_lookahead(self.db)
+        for table in tables:
+            with self.subTest(signal=table):
+                self.db.execute(f"UPDATE {table} SET latest_input_date=formation_date")
+                with self.assertRaisesRegex(ValueError, table):
+                    assert_no_lookahead(self.db)
+                self.db.execute(f"UPDATE {table} SET latest_input_date=formation_date-1")
+
+    def test_november_30_configuration_is_rejected(self):
+        self.config["availability"]["formation_month_day"] = "11-30"
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "early_formation.yaml"
+            path.write_text(json.dumps(self.config))
+            with self.assertRaisesRegex(ValueError, "strictly after TRI availability"):
+                load_config(path)
 
     def test_m2_grouping_and_dates(self):
         self.db.execute("""
@@ -72,7 +95,7 @@ class SignalRuleTests(unittest.TestCase):
         self.assertEqual((ry, plants, fill, safe), (2019, 3, True, True))
         self.assertAlmostEqual(change, math.log(2))
 
-    def test_m4_latest_prior_link_snapshot_and_distinct_case(self):
+    def setup_m4(self):
         self.db.execute("""
             CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE, hold_start DATE, hold_end DATE);
             INSERT INTO reporting_calendar VALUES (2018,'2019-12-31','2019-12-01','2020-01-01','2020-12-31'),
@@ -98,13 +121,36 @@ class SignalRuleTests(unittest.TestCase):
             CREATE TABLE frs_tris(registry_id VARCHAR,trifid VARCHAR);
             INSERT INTO frs_tris VALUES ('reg1','a'),('reg1','b'),('reg2','c');
         """)
+    def test_m4_latest_prior_link_snapshot_and_distinct_case(self):
+        self.setup_m4()
         with self.assertWarnsRegex(UserWarning, "Historical case entry timing is NOT VERIFIED"):
             build_enforcement(self.db, self.config)
         rows = self.db.sql("""
-            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 WHERE m4_entry_lag_days=0 ORDER BY date_definition,ry
+            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 WHERE m4_entry_lag_days=0
+            ORDER BY date_definition,ry
         """).fetchall()
         self.assertEqual(rows, [
             (ry, "new", definition, "10000 to under 100000", 1, True)
             for definition in ("complaint filed", "settlement entered", "settlement lodged")
             for ry in (2019, 2020)
+        ])
+
+
+    def test_m4_availability_uses_event_date_and_configured_lag(self):
+        self.setup_m4()
+        self.db.execute("""
+            INSERT INTO echo_cases VALUES ('3','C');
+            INSERT INTO echo_conclusions VALUES ('3','C',NULL,'10/02/2020');
+            INSERT INTO echo_facilities VALUES ('3','C','reg1');
+        """)
+        self.config["signals"]["m4_entry_lag_days"] = 1
+        with self.assertWarns(UserWarning):
+            build_enforcement(self.db, self.config)
+        self.assertEqual(self.db.sql("""
+            SELECT ry,m4_entry_lag_days,case_available_date-event_date,cast(snapshot_date AS VARCHAR)
+            FROM m4_case_formation WHERE case_number='C' ORDER BY ry,m4_entry_lag_days
+        """).fetchall(), [
+            (2019, 1, 1, "2026-11-25"),
+            (2020, 1, 1, "2026-11-25"),
+            (2020, 90, 90, "2026-11-25"),
         ])

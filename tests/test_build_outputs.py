@@ -77,8 +77,10 @@ class CachedBuildTests(unittest.TestCase):
 
     def test_no_lookahead_and_hash_metadata(self):
         assert_no_lookahead(self.db)
-        self.assertEqual(self.scalar("SELECT count(*) FROM reporting_calendar WHERE availability_date<=formation_date"), 0)
-        self.assertEqual(self.scalar("SELECT sum(rows) FROM signal_formation_counts"), 0)
+        self.assertEqual(self.scalar("SELECT count(*) FROM reporting_calendar WHERE availability_date>=formation_date"), 0)
+        self.assertEqual(self.scalar("SELECT count(DISTINCT formation_date) FROM signal_formation_counts"), 15)
+        self.assertEqual(self.scalar("SELECT count(*) FROM signal_formation_counts"), 60)
+        self.assertGreater(self.scalar("SELECT min(rows_by_signal) FROM (SELECT sum(rows) AS rows_by_signal FROM signal_formation_counts GROUP BY signal,m4_entry_lag_days)"), 0)
         digest = config_hash(load_config(ROOT / "config/pollution.yaml"))
         self.assertEqual(self.db.sql("SELECT DISTINCT comment FROM duckdb_tables() WHERE schema_name='main'").fetchall(),
                          [("config_sha256=" + digest,)])
@@ -93,6 +95,15 @@ class CachedBuildTests(unittest.TestCase):
                     self.assertIn("config_sha256", rows.fieldnames)
                     for row in rows:
                         self.assertRegex(row["config_sha256"], r"^[0-9a-f]{64}$")
+
+    def test_signal_holding_periods(self):
+        for table in ("signal_m2", "signal_m3", "signal_m4"):
+            with self.subTest(signal=table):
+                self.assertEqual(self.scalar(f"""
+                    SELECT count(*) FROM {table} WHERE hold_start IS NULL OR hold_end IS NULL
+                        OR hold_start<=formation_date OR hold_start<>make_date(ry+2,1,1)
+                        OR hold_end<>make_date(ry+2,12,31)
+                """), 0)
 
     @unittest.skipUnless(os.environ.get("POLLUTION_REPLAY_OUTPUTS"), "requires a second independent rebuild")
     def test_rebuild_output_hashes(self):
