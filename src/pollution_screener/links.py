@@ -129,6 +129,14 @@ def prepare_parent_matching(db, rules: dict, replace: bool = False) -> None:
         FROM alias_ledger WHERE approved = 'Y' AND parent_present(parent_string)
     """)
 
+
+def lower_link_year(rules):
+    if rules.get("lower_bound", "original_10k") == "first_filing":
+        return "CAST(left(i.first_filing, 4) AS INTEGER)"
+    if rules.get("lower_bound", "original_10k") != "original_10k":
+        raise ValueError("Unrecognized link lower bound")
+    return "i.first_10k_year"
+
 def link_scenario(db, config: dict) -> None:
     rules = config["link"]
     offset = rules["lower_offset"]
@@ -163,7 +171,7 @@ def link_scenario(db, config: dict) -> None:
                CASE WHEN match_kind = 'former' THEN ry BETWEEN CAST(left(name_from,4) AS INTEGER)
                                                   AND CAST(left(name_to,4) AS INTEGER)
                END AS inside_former_interval,
-               coalesce(ry BETWEEN i.first_10k_year - {int(offset)} AND i.last_10k_year, false) AS in_date_window
+               coalesce(ry BETWEEN {lower_link_year(rules)} - {int(offset)} AND i.last_10k_year, false) AS in_date_window
         FROM candidate c JOIN issuer_master i USING(cik);
 
         CREATE OR REPLACE TABLE plant_company_links AS
@@ -215,10 +223,10 @@ def assert_link_integrity(db, config: dict) -> None:
     """, [rules["fill_enabled"], rules["fill_first_ry"]]).fetchall()[0][0]
     if bad_source:
         raise ValueError(f"Type 1A guard rejected {bad_source} rows with invalid parent provenance")
-    failures = db.execute("""
+    failures = db.execute(f"""
         SELECT
             (SELECT count(*) FROM plant_company_links l JOIN issuer_master i USING(cik)
-             WHERE NOT coalesce(l.ry BETWEEN i.first_10k_year - ? AND i.last_10k_year, false)),
+             WHERE NOT coalesce(l.ry BETWEEN {lower_link_year(rules)} - ? AND i.last_10k_year, false)),
             (SELECT count(*) FROM plant_company_links WHERE ambiguous AND cik IS NOT NULL),
             (SELECT count(*) FROM plant_link_candidates c LEFT JOIN alias_ledger a USING(ledger_row)
              WHERE match_kind = 'approved_alias' AND (a.approved IS DISTINCT FROM 'Y'

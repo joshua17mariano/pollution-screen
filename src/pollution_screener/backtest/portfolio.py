@@ -26,6 +26,10 @@ class Scenario:
     first_formation_year: int = 2011
     min_plants: int = 0
     max_form_a: float = 1.0
+    release: str = "onsite"
+    link_rule: str = "original_10k"
+    last_return_year: int = 9999
+    momentum: bool = False
 
 
 @dataclass(frozen=True)
@@ -122,11 +126,15 @@ def holding_returns(names, formation, prices, last_month):
 
 def portfolio_flags(scenario, data_mode):
     return {"scenario": scenario.name, "grouping": scenario.grouping, "fill_enabled": scenario.fill,
-            "m3_rule": scenario.m3_rule, "enforcement_lag_days": scenario.lag, "data_mode": data_mode}
+            "m3_rule": scenario.m3_rule, "enforcement_lag_days": scenario.lag,
+            "release": scenario.release, "link_rule": scenario.link_rule, "quintiles": scenario.quintiles,
+            "first_formation_year": scenario.first_formation_year, "last_return_year": scenario.last_return_year,
+            "minimum_plants": scenario.min_plants, "maximum_form_a": scenario.max_form_a, "data_mode": data_mode}
 
 
 def build_portfolios(formations, prices, scenario, last_month, data_mode):
     flags = portfolio_flags(scenario, data_mode)
+    last_month = min(last_month, date(scenario.last_return_year, 12, 1))
     series = {name: {} for name in PORTFOLIOS}
     coverage, monthly_rows = [], []
     for formation, members in sorted(formations.items()):
