@@ -229,3 +229,8 @@ data/
 !/docs/build/
 /data/build/
 /outputs/.staging/
+
+# Local Yahoo and French Data Library caches and private engine exports.
+/data/backtest_cache/
+/outputs/backtest_real/
+/outputs/backtest_synthetic/

@@ -1,2 +1,4 @@
 duckdb==2.0.1
 PyYAML==6.0.3
+numpy==2.5.5
+yfinance==1.8.0
