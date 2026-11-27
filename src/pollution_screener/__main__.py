@@ -14,6 +14,7 @@ from .panel import panel_for_scenario, prepare_panel
 from .review import REVIEW_EXPORTS
 from .scenarios import build_fill_sensitivity, build_linked_signals, report_fill
 from .rules import config_hash, load_config
+from .scoring import SCORE_EXPORTS, build_metrics, build_score
 from .signals import build_signals, SIGNAL_EXPORTS
 
 
@@ -77,6 +78,8 @@ def main() -> None:
                 report_fill(db, config, alternate, m3_active)
                 build_financial_inputs(db)
                 report_financial_inputs(db, config_hash({**config, "m3_active": m3_active}))
+                build_metrics(db)
+                build_score(db, config, alternate)
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
                 alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
                 metadata["alternate_fill"] = alternate_metadata
@@ -92,6 +95,7 @@ def main() -> None:
             if not args.f6_compat:
                 exports.update(REVIEW_EXPORTS)
                 exports.update(FINANCIAL_EXPORTS)
+                exports.update(SCORE_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
