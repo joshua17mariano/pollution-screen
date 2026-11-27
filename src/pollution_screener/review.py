@@ -16,6 +16,7 @@ REVIEW_EXPORTS = {
     "s4_m2_persistence": "formation_date, grouping",
     "s4_m2_group_turnover": "formation_date, grouping",
     "s4_m3_sign_persistence": "formation_date, m3_scenario",
+    "s5_screen_population": "formation_date, grouping",
 }
 
 
@@ -258,4 +259,42 @@ def report_persistence_and_dispersion(db) -> None:
                coalesce(n.issuers_in_both,0) AS issuers_in_both,coalesce(n.same_sign,0) AS same_sign,
                same_sign::DOUBLE/nullif(issuers_in_both,0) AS same_sign_share,s.config_sha256
         FROM consecutive_formations f CROSS JOIN m3_review_scenarios s LEFT JOIN changes n USING(ry,m3_scenario);
+    """)
+
+
+def report_screen_population(db) -> None:
+    db.execute("""
+        CREATE TABLE s5_screen_population AS
+        WITH latest_filing AS (
+            SELECT f.cik,f.fiscal_year AS ry,f.accession
+            FROM sec_revenue_facts f JOIN reporting_calendar c ON f.fiscal_year=c.ry
+            WHERE CAST(f.filed AS DATE)<c.formation_date
+            QUALIFY row_number() OVER (PARTITION BY f.cik,f.fiscal_year
+                ORDER BY CAST(f.filed AS DATE) DESC,f.accession)=1
+        ), counted AS (
+            SELECT m.ry,m.grouping,
+                count(*) FILTER (WHERE m.group_bucket=CASE WHEN m.group_partition='tercile' THEN 3 ELSE 2 END)
+                    AS highest_bucket,
+                count(*) FILTER (WHERE p.fill_used) AS fill_used,
+                count(*) FILTER (WHERE p.ambiguous_plant_years_held_out>0) AS ambiguous_held_out,
+                count(*) FILTER (WHERE p.revenue_accession<>f.accession) AS different_revenue_filing,
+                count(*) FILTER (WHERE p.revenue_accession IS NULL OR f.accession IS NULL)
+                    AS filing_comparison_unverified
+            FROM m2_review_membership m JOIN issuer_year p USING(ry,cik)
+            LEFT JOIN latest_filing f USING(ry,cik)
+            GROUP BY m.ry,m.grouping
+        )
+        SELECT g.ry,g.formation_date,g.grouping,n.eligible_issuers,
+               g.issuers_in_used_groups AS comparison_issuers,
+               coalesce(c.highest_bucket,0) AS highest_bucket_issuers,
+               comparison_issuers-highest_bucket_issuers AS retained_issuers,
+               g.issuers_outside_used_groups,
+               g.issuers_outside_used_groups::DOUBLE/nullif(n.eligible_issuers,0) AS outside_share,
+               coalesce(c.fill_used,0) AS fill_used_issuers,
+               coalesce(c.ambiguous_held_out,0) AS ambiguous_held_out_issuers,
+               coalesce(c.different_revenue_filing,0) AS different_revenue_filing_issuers,
+               coalesce(c.filing_comparison_unverified,0) AS filing_comparison_unverified_issuers,
+               g.config_sha256
+        FROM s2_grouping_summary g JOIN m2_formation_summary n USING(ry,formation_date)
+        LEFT JOIN counted c USING(ry,grouping);
     """)
