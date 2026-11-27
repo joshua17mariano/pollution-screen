@@ -630,8 +630,8 @@ One CIK missing a Company Facts member in the cached bulk archive.
 | Column | DuckDB type | Meaning |
 | --- | --- | --- |
 | `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
-| `status` | `VARCHAR` | Resolution or coverage status within the table. |
-| `reason` | `VARCHAR` | Reason the cached source is unavailable. |
+| `status` | `VARCHAR` | Prior HTTP 404 evidence from the tracked SEC request log, or NOT VERIFIED. |
+| `reason` | `VARCHAR` | The bulk archive lacks this CIK member. |
 
 ### `sec_revenue_facts`
 
@@ -653,7 +653,7 @@ One distinct qualifying annual reported revenue observation, including SEC prove
 
 ### `signal_formation_counts`
 
-One date and signal count, including zero-count dates.
+One formation and signal count, split by lag for M4. Includes zero-count dates.
 
 | Column | DuckDB type | Meaning |
 | --- | --- | --- |
@@ -666,7 +666,7 @@ One date and signal count, including zero-count dates.
 
 ### `signal_group_coverage`
 
-One observed SIC group, formation and signal count.
+One observed SIC group and formation with signal issuer counts, split by lag for M4.
 
 | Column | DuckDB type | Meaning |
 | --- | --- | --- |
@@ -737,7 +737,7 @@ One dated enforcement count per CIK, formation, event definition, penalty band a
 | `m4_entry_lag_days` | `INTEGER` | Scenario lag in calendar days after the event. |
 | `snapshot_date` | `DATE` | Date of the cached ECHO and FRS snapshot. Historical case entry timing is NOT VERIFIED. |
 | `latest_case_available_date` | `DATE` | Latest event-plus-lag date across counted cases. |
-| `cases` | `BIGINT` | Distinct cases for this CIK, date, event definition and penalty band. |
+| `cases` | `BIGINT` | Distinct cases for this CIK, formation, lag, event definition and penalty band. |
 | `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
 | `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
 

@@ -1,18 +1,21 @@
 {
-  "config_sha256": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+  "config_sha256": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
   "csv_tables": {
-    "issuer_year.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "link_reconciliation.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "link_summary.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "load_manifest.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "load_reconciliation.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "m2_groups_excluded.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "panel_scenarios.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "signal_formation_counts.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "signal_group_coverage.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "signal_m2.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "signal_m3.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
-    "signal_m4.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864"
+    "issuer_year.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "link_reconciliation.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "link_summary.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "load_manifest.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "load_reconciliation.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "m2_formation_summary.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "m2_groups_excluded.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "m3_formation_summary.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "m4_formation_summary.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "panel_scenarios.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "signal_formation_counts.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "signal_group_coverage.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "signal_m2.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "signal_m3.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839",
+    "signal_m4.csv": "41ce45c70eaf5deedcf71246e805e35a18ee0b72dd5b0b69b88d741d4cabc839"
   },
   "database_tables": [
     "alias_ledger",
@@ -35,10 +38,14 @@
     "link_summary",
     "load_manifest",
     "load_reconciliation",
+    "m2_formation_summary",
     "m2_group_coverage",
     "m2_groups_excluded",
+    "m3_formation_summary",
     "m3_qualified_plants",
     "m4_case_formation",
+    "m4_formation_summary",
+    "m4_lag_scenarios",
     "normalized_sec_names",
     "panel_scenarios",
     "plant_company_links",
@@ -62,7 +69,7 @@
   ],
   "effective_config": {
     "availability": {
-      "formation_month_day": "11-30",
+      "formation_month_day": "12-31",
       "usable_month_day": "12-01",
       "year_offset": 1
     },
@@ -164,10 +171,12 @@
       "measure": "on_site_total"
     },
     "signals": {
-      "echo_and_frs_snapshot_available": "2026-11-25",
+      "echo_and_frs_snapshot_date": "2026-11-25",
       "enforcement_lookback_years": 3,
       "m3_minimum_plants": 3,
-      "m3_minimum_reporting_years": 10
+      "m3_minimum_reporting_years": 10,
+      "m4_entry_lag_days": 0,
+      "m4_sensitivity_lag_days": 90
     }
   }
 }

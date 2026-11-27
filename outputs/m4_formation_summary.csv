@@ -1,0 +1,631 @@
+ry,formation_date,m4_entry_lag_days,date_definition,penalty_band,issuers_with_cases
+2010,2011-12-31,0,complaint filed,10000 to under 100000,31
+2010,2011-12-31,0,complaint filed,100000 to 1000000,20
+2010,2011-12-31,0,complaint filed,all bands,72
+2010,2011-12-31,0,complaint filed,over 1000000,6
+2010,2011-12-31,0,complaint filed,under 10000,12
+2010,2011-12-31,0,complaint filed,unverified penalty,1
+2010,2011-12-31,0,complaint filed,zero,11
+2010,2011-12-31,0,settlement entered,10000 to under 100000,32
+2010,2011-12-31,0,settlement entered,100000 to 1000000,20
+2010,2011-12-31,0,settlement entered,all bands,105
+2010,2011-12-31,0,settlement entered,over 1000000,6
+2010,2011-12-31,0,settlement entered,under 10000,12
+2010,2011-12-31,0,settlement entered,unverified penalty,0
+2010,2011-12-31,0,settlement entered,zero,51
+2010,2011-12-31,0,settlement lodged,10000 to under 100000,1
+2010,2011-12-31,0,settlement lodged,100000 to 1000000,7
+2010,2011-12-31,0,settlement lodged,all bands,15
+2010,2011-12-31,0,settlement lodged,over 1000000,6
+2010,2011-12-31,0,settlement lodged,under 10000,0
+2010,2011-12-31,0,settlement lodged,unverified penalty,0
+2010,2011-12-31,0,settlement lodged,zero,1
+2010,2011-12-31,90,complaint filed,10000 to under 100000,22
+2010,2011-12-31,90,complaint filed,100000 to 1000000,17
+2010,2011-12-31,90,complaint filed,all bands,62
+2010,2011-12-31,90,complaint filed,over 1000000,6
+2010,2011-12-31,90,complaint filed,under 10000,10
+2010,2011-12-31,90,complaint filed,unverified penalty,1
+2010,2011-12-31,90,complaint filed,zero,10
+2010,2011-12-31,90,settlement entered,10000 to under 100000,22
+2010,2011-12-31,90,settlement entered,100000 to 1000000,16
+2010,2011-12-31,90,settlement entered,all bands,87
+2010,2011-12-31,90,settlement entered,over 1000000,3
+2010,2011-12-31,90,settlement entered,under 10000,10
+2010,2011-12-31,90,settlement entered,unverified penalty,0
+2010,2011-12-31,90,settlement entered,zero,44
+2010,2011-12-31,90,settlement lodged,10000 to under 100000,1
+2010,2011-12-31,90,settlement lodged,100000 to 1000000,4
+2010,2011-12-31,90,settlement lodged,all bands,12
+2010,2011-12-31,90,settlement lodged,over 1000000,6
+2010,2011-12-31,90,settlement lodged,under 10000,0
+2010,2011-12-31,90,settlement lodged,unverified penalty,0
+2010,2011-12-31,90,settlement lodged,zero,1
+2011,2012-12-31,0,complaint filed,10000 to under 100000,52
+2011,2012-12-31,0,complaint filed,100000 to 1000000,36
+2011,2012-12-31,0,complaint filed,all bands,117
+2011,2012-12-31,0,complaint filed,over 1000000,9
+2011,2012-12-31,0,complaint filed,under 10000,31
+2011,2012-12-31,0,complaint filed,unverified penalty,3
+2011,2012-12-31,0,complaint filed,zero,17
+2011,2012-12-31,0,settlement entered,10000 to under 100000,54
+2011,2012-12-31,0,settlement entered,100000 to 1000000,37
+2011,2012-12-31,0,settlement entered,all bands,158
+2011,2012-12-31,0,settlement entered,over 1000000,9
+2011,2012-12-31,0,settlement entered,under 10000,31
+2011,2012-12-31,0,settlement entered,unverified penalty,0
+2011,2012-12-31,0,settlement entered,zero,81
+2011,2012-12-31,0,settlement lodged,10000 to under 100000,1
+2011,2012-12-31,0,settlement lodged,100000 to 1000000,14
+2011,2012-12-31,0,settlement lodged,all bands,25
+2011,2012-12-31,0,settlement lodged,over 1000000,9
+2011,2012-12-31,0,settlement lodged,under 10000,0
+2011,2012-12-31,0,settlement lodged,unverified penalty,0
+2011,2012-12-31,0,settlement lodged,zero,1
+2011,2012-12-31,90,complaint filed,10000 to under 100000,51
+2011,2012-12-31,90,complaint filed,100000 to 1000000,33
+2011,2012-12-31,90,complaint filed,all bands,112
+2011,2012-12-31,90,complaint filed,over 1000000,9
+2011,2012-12-31,90,complaint filed,under 10000,27
+2011,2012-12-31,90,complaint filed,unverified penalty,2
+2011,2012-12-31,90,complaint filed,zero,16
+2011,2012-12-31,90,settlement entered,10000 to under 100000,53
+2011,2012-12-31,90,settlement entered,100000 to 1000000,37
+2011,2012-12-31,90,settlement entered,all bands,152
+2011,2012-12-31,90,settlement entered,over 1000000,8
+2011,2012-12-31,90,settlement entered,under 10000,27
+2011,2012-12-31,90,settlement entered,unverified penalty,0
+2011,2012-12-31,90,settlement entered,zero,77
+2011,2012-12-31,90,settlement lodged,10000 to under 100000,1
+2011,2012-12-31,90,settlement lodged,100000 to 1000000,11
+2011,2012-12-31,90,settlement lodged,all bands,21
+2011,2012-12-31,90,settlement lodged,over 1000000,8
+2011,2012-12-31,90,settlement lodged,under 10000,0
+2011,2012-12-31,90,settlement lodged,unverified penalty,0
+2011,2012-12-31,90,settlement lodged,zero,1
+2012,2013-12-31,0,complaint filed,10000 to under 100000,75
+2012,2013-12-31,0,complaint filed,100000 to 1000000,47
+2012,2013-12-31,0,complaint filed,all bands,151
+2012,2013-12-31,0,complaint filed,over 1000000,16
+2012,2013-12-31,0,complaint filed,under 10000,44
+2012,2013-12-31,0,complaint filed,unverified penalty,5
+2012,2013-12-31,0,complaint filed,zero,22
+2012,2013-12-31,0,settlement entered,10000 to under 100000,77
+2012,2013-12-31,0,settlement entered,100000 to 1000000,46
+2012,2013-12-31,0,settlement entered,all bands,191
+2012,2013-12-31,0,settlement entered,over 1000000,16
+2012,2013-12-31,0,settlement entered,under 10000,44
+2012,2013-12-31,0,settlement entered,unverified penalty,0
+2012,2013-12-31,0,settlement entered,zero,98
+2012,2013-12-31,0,settlement lodged,10000 to under 100000,1
+2012,2013-12-31,0,settlement lodged,100000 to 1000000,22
+2012,2013-12-31,0,settlement lodged,all bands,40
+2012,2013-12-31,0,settlement lodged,over 1000000,17
+2012,2013-12-31,0,settlement lodged,under 10000,0
+2012,2013-12-31,0,settlement lodged,unverified penalty,0
+2012,2013-12-31,0,settlement lodged,zero,2
+2012,2013-12-31,90,complaint filed,10000 to under 100000,73
+2012,2013-12-31,90,complaint filed,100000 to 1000000,44
+2012,2013-12-31,90,complaint filed,all bands,145
+2012,2013-12-31,90,complaint filed,over 1000000,15
+2012,2013-12-31,90,complaint filed,under 10000,42
+2012,2013-12-31,90,complaint filed,unverified penalty,4
+2012,2013-12-31,90,complaint filed,zero,22
+2012,2013-12-31,90,settlement entered,10000 to under 100000,74
+2012,2013-12-31,90,settlement entered,100000 to 1000000,46
+2012,2013-12-31,90,settlement entered,all bands,187
+2012,2013-12-31,90,settlement entered,over 1000000,16
+2012,2013-12-31,90,settlement entered,under 10000,42
+2012,2013-12-31,90,settlement entered,unverified penalty,0
+2012,2013-12-31,90,settlement entered,zero,97
+2012,2013-12-31,90,settlement lodged,10000 to under 100000,1
+2012,2013-12-31,90,settlement lodged,100000 to 1000000,19
+2012,2013-12-31,90,settlement lodged,all bands,36
+2012,2013-12-31,90,settlement lodged,over 1000000,16
+2012,2013-12-31,90,settlement lodged,under 10000,0
+2012,2013-12-31,90,settlement lodged,unverified penalty,0
+2012,2013-12-31,90,settlement lodged,zero,2
+2013,2014-12-31,0,complaint filed,10000 to under 100000,77
+2013,2014-12-31,0,complaint filed,100000 to 1000000,34
+2013,2014-12-31,0,complaint filed,all bands,145
+2013,2014-12-31,0,complaint filed,over 1000000,13
+2013,2014-12-31,0,complaint filed,under 10000,51
+2013,2014-12-31,0,complaint filed,unverified penalty,4
+2013,2014-12-31,0,complaint filed,zero,13
+2013,2014-12-31,0,settlement entered,10000 to under 100000,79
+2013,2014-12-31,0,settlement entered,100000 to 1000000,38
+2013,2014-12-31,0,settlement entered,all bands,179
+2013,2014-12-31,0,settlement entered,over 1000000,15
+2013,2014-12-31,0,settlement entered,under 10000,51
+2013,2014-12-31,0,settlement entered,unverified penalty,0
+2013,2014-12-31,0,settlement entered,zero,73
+2013,2014-12-31,0,settlement lodged,10000 to under 100000,0
+2013,2014-12-31,0,settlement lodged,100000 to 1000000,18
+2013,2014-12-31,0,settlement lodged,all bands,33
+2013,2014-12-31,0,settlement lodged,over 1000000,14
+2013,2014-12-31,0,settlement lodged,under 10000,0
+2013,2014-12-31,0,settlement lodged,unverified penalty,0
+2013,2014-12-31,0,settlement lodged,zero,2
+2013,2014-12-31,90,complaint filed,10000 to under 100000,72
+2013,2014-12-31,90,complaint filed,100000 to 1000000,33
+2013,2014-12-31,90,complaint filed,all bands,140
+2013,2014-12-31,90,complaint filed,over 1000000,13
+2013,2014-12-31,90,complaint filed,under 10000,51
+2013,2014-12-31,90,complaint filed,unverified penalty,4
+2013,2014-12-31,90,complaint filed,zero,12
+2013,2014-12-31,90,settlement entered,10000 to under 100000,74
+2013,2014-12-31,90,settlement entered,100000 to 1000000,37
+2013,2014-12-31,90,settlement entered,all bands,172
+2013,2014-12-31,90,settlement entered,over 1000000,13
+2013,2014-12-31,90,settlement entered,under 10000,51
+2013,2014-12-31,90,settlement entered,unverified penalty,0
+2013,2014-12-31,90,settlement entered,zero,72
+2013,2014-12-31,90,settlement lodged,10000 to under 100000,0
+2013,2014-12-31,90,settlement lodged,100000 to 1000000,18
+2013,2014-12-31,90,settlement lodged,all bands,33
+2013,2014-12-31,90,settlement lodged,over 1000000,14
+2013,2014-12-31,90,settlement lodged,under 10000,0
+2013,2014-12-31,90,settlement lodged,unverified penalty,0
+2013,2014-12-31,90,settlement lodged,zero,2
+2014,2015-12-31,0,complaint filed,10000 to under 100000,78
+2014,2015-12-31,0,complaint filed,100000 to 1000000,32
+2014,2015-12-31,0,complaint filed,all bands,137
+2014,2015-12-31,0,complaint filed,over 1000000,16
+2014,2015-12-31,0,complaint filed,under 10000,45
+2014,2015-12-31,0,complaint filed,unverified penalty,4
+2014,2015-12-31,0,complaint filed,zero,11
+2014,2015-12-31,0,settlement entered,10000 to under 100000,77
+2014,2015-12-31,0,settlement entered,100000 to 1000000,37
+2014,2015-12-31,0,settlement entered,all bands,163
+2014,2015-12-31,0,settlement entered,over 1000000,15
+2014,2015-12-31,0,settlement entered,under 10000,45
+2014,2015-12-31,0,settlement entered,unverified penalty,0
+2014,2015-12-31,0,settlement entered,zero,63
+2014,2015-12-31,0,settlement lodged,10000 to under 100000,1
+2014,2015-12-31,0,settlement lodged,100000 to 1000000,18
+2014,2015-12-31,0,settlement lodged,all bands,37
+2014,2015-12-31,0,settlement lodged,over 1000000,16
+2014,2015-12-31,0,settlement lodged,under 10000,0
+2014,2015-12-31,0,settlement lodged,unverified penalty,0
+2014,2015-12-31,0,settlement lodged,zero,3
+2014,2015-12-31,90,complaint filed,10000 to under 100000,75
+2014,2015-12-31,90,complaint filed,100000 to 1000000,29
+2014,2015-12-31,90,complaint filed,all bands,130
+2014,2015-12-31,90,complaint filed,over 1000000,15
+2014,2015-12-31,90,complaint filed,under 10000,44
+2014,2015-12-31,90,complaint filed,unverified penalty,4
+2014,2015-12-31,90,complaint filed,zero,9
+2014,2015-12-31,90,settlement entered,10000 to under 100000,74
+2014,2015-12-31,90,settlement entered,100000 to 1000000,32
+2014,2015-12-31,90,settlement entered,all bands,153
+2014,2015-12-31,90,settlement entered,over 1000000,15
+2014,2015-12-31,90,settlement entered,under 10000,44
+2014,2015-12-31,90,settlement entered,unverified penalty,0
+2014,2015-12-31,90,settlement entered,zero,55
+2014,2015-12-31,90,settlement lodged,10000 to under 100000,1
+2014,2015-12-31,90,settlement lodged,100000 to 1000000,18
+2014,2015-12-31,90,settlement lodged,all bands,35
+2014,2015-12-31,90,settlement lodged,over 1000000,15
+2014,2015-12-31,90,settlement lodged,under 10000,0
+2014,2015-12-31,90,settlement lodged,unverified penalty,0
+2014,2015-12-31,90,settlement lodged,zero,2
+2015,2016-12-31,0,complaint filed,10000 to under 100000,81
+2015,2016-12-31,0,complaint filed,100000 to 1000000,32
+2015,2016-12-31,0,complaint filed,all bands,130
+2015,2016-12-31,0,complaint filed,over 1000000,12
+2015,2016-12-31,0,complaint filed,under 10000,39
+2015,2016-12-31,0,complaint filed,unverified penalty,4
+2015,2016-12-31,0,complaint filed,zero,13
+2015,2016-12-31,0,settlement entered,10000 to under 100000,80
+2015,2016-12-31,0,settlement entered,100000 to 1000000,38
+2015,2016-12-31,0,settlement entered,all bands,152
+2015,2016-12-31,0,settlement entered,over 1000000,14
+2015,2016-12-31,0,settlement entered,under 10000,39
+2015,2016-12-31,0,settlement entered,unverified penalty,0
+2015,2016-12-31,0,settlement entered,zero,58
+2015,2016-12-31,0,settlement lodged,10000 to under 100000,1
+2015,2016-12-31,0,settlement lodged,100000 to 1000000,12
+2015,2016-12-31,0,settlement lodged,all bands,28
+2015,2016-12-31,0,settlement lodged,over 1000000,12
+2015,2016-12-31,0,settlement lodged,under 10000,0
+2015,2016-12-31,0,settlement lodged,unverified penalty,0
+2015,2016-12-31,0,settlement lodged,zero,4
+2015,2016-12-31,90,complaint filed,10000 to under 100000,77
+2015,2016-12-31,90,complaint filed,100000 to 1000000,28
+2015,2016-12-31,90,complaint filed,all bands,124
+2015,2016-12-31,90,complaint filed,over 1000000,12
+2015,2016-12-31,90,complaint filed,under 10000,37
+2015,2016-12-31,90,complaint filed,unverified penalty,4
+2015,2016-12-31,90,complaint filed,zero,11
+2015,2016-12-31,90,settlement entered,10000 to under 100000,77
+2015,2016-12-31,90,settlement entered,100000 to 1000000,33
+2015,2016-12-31,90,settlement entered,all bands,146
+2015,2016-12-31,90,settlement entered,over 1000000,14
+2015,2016-12-31,90,settlement entered,under 10000,37
+2015,2016-12-31,90,settlement entered,unverified penalty,0
+2015,2016-12-31,90,settlement entered,zero,53
+2015,2016-12-31,90,settlement lodged,10000 to under 100000,1
+2015,2016-12-31,90,settlement lodged,100000 to 1000000,12
+2015,2016-12-31,90,settlement lodged,all bands,28
+2015,2016-12-31,90,settlement lodged,over 1000000,12
+2015,2016-12-31,90,settlement lodged,under 10000,0
+2015,2016-12-31,90,settlement lodged,unverified penalty,0
+2015,2016-12-31,90,settlement lodged,zero,4
+2016,2017-12-31,0,complaint filed,10000 to under 100000,66
+2016,2017-12-31,0,complaint filed,100000 to 1000000,34
+2016,2017-12-31,0,complaint filed,all bands,109
+2016,2017-12-31,0,complaint filed,over 1000000,9
+2016,2017-12-31,0,complaint filed,under 10000,28
+2016,2017-12-31,0,complaint filed,unverified penalty,4
+2016,2017-12-31,0,complaint filed,zero,14
+2016,2017-12-31,0,settlement entered,10000 to under 100000,67
+2016,2017-12-31,0,settlement entered,100000 to 1000000,35
+2016,2017-12-31,0,settlement entered,all bands,127
+2016,2017-12-31,0,settlement entered,over 1000000,9
+2016,2017-12-31,0,settlement entered,under 10000,28
+2016,2017-12-31,0,settlement entered,unverified penalty,0
+2016,2017-12-31,0,settlement entered,zero,55
+2016,2017-12-31,0,settlement lodged,10000 to under 100000,2
+2016,2017-12-31,0,settlement lodged,100000 to 1000000,12
+2016,2017-12-31,0,settlement lodged,all bands,28
+2016,2017-12-31,0,settlement lodged,over 1000000,10
+2016,2017-12-31,0,settlement lodged,under 10000,0
+2016,2017-12-31,0,settlement lodged,unverified penalty,0
+2016,2017-12-31,0,settlement lodged,zero,5
+2016,2017-12-31,90,complaint filed,10000 to under 100000,66
+2016,2017-12-31,90,complaint filed,100000 to 1000000,34
+2016,2017-12-31,90,complaint filed,all bands,109
+2016,2017-12-31,90,complaint filed,over 1000000,8
+2016,2017-12-31,90,complaint filed,under 10000,26
+2016,2017-12-31,90,complaint filed,unverified penalty,4
+2016,2017-12-31,90,complaint filed,zero,14
+2016,2017-12-31,90,settlement entered,10000 to under 100000,67
+2016,2017-12-31,90,settlement entered,100000 to 1000000,34
+2016,2017-12-31,90,settlement entered,all bands,127
+2016,2017-12-31,90,settlement entered,over 1000000,9
+2016,2017-12-31,90,settlement entered,under 10000,26
+2016,2017-12-31,90,settlement entered,unverified penalty,0
+2016,2017-12-31,90,settlement entered,zero,55
+2016,2017-12-31,90,settlement lodged,10000 to under 100000,2
+2016,2017-12-31,90,settlement lodged,100000 to 1000000,12
+2016,2017-12-31,90,settlement lodged,all bands,27
+2016,2017-12-31,90,settlement lodged,over 1000000,9
+2016,2017-12-31,90,settlement lodged,under 10000,0
+2016,2017-12-31,90,settlement lodged,unverified penalty,0
+2016,2017-12-31,90,settlement lodged,zero,5
+2017,2018-12-31,0,complaint filed,10000 to under 100000,60
+2017,2018-12-31,0,complaint filed,100000 to 1000000,30
+2017,2018-12-31,0,complaint filed,all bands,99
+2017,2018-12-31,0,complaint filed,over 1000000,4
+2017,2018-12-31,0,complaint filed,under 10000,30
+2017,2018-12-31,0,complaint filed,unverified penalty,2
+2017,2018-12-31,0,complaint filed,zero,15
+2017,2018-12-31,0,settlement entered,10000 to under 100000,61
+2017,2018-12-31,0,settlement entered,100000 to 1000000,28
+2017,2018-12-31,0,settlement entered,all bands,111
+2017,2018-12-31,0,settlement entered,over 1000000,6
+2017,2018-12-31,0,settlement entered,under 10000,30
+2017,2018-12-31,0,settlement entered,unverified penalty,0
+2017,2018-12-31,0,settlement entered,zero,45
+2017,2018-12-31,0,settlement lodged,10000 to under 100000,1
+2017,2018-12-31,0,settlement lodged,100000 to 1000000,10
+2017,2018-12-31,0,settlement lodged,all bands,18
+2017,2018-12-31,0,settlement lodged,over 1000000,5
+2017,2018-12-31,0,settlement lodged,under 10000,0
+2017,2018-12-31,0,settlement lodged,unverified penalty,0
+2017,2018-12-31,0,settlement lodged,zero,4
+2017,2018-12-31,90,complaint filed,10000 to under 100000,59
+2017,2018-12-31,90,complaint filed,100000 to 1000000,29
+2017,2018-12-31,90,complaint filed,all bands,96
+2017,2018-12-31,90,complaint filed,over 1000000,3
+2017,2018-12-31,90,complaint filed,under 10000,28
+2017,2018-12-31,90,complaint filed,unverified penalty,2
+2017,2018-12-31,90,complaint filed,zero,13
+2017,2018-12-31,90,settlement entered,10000 to under 100000,60
+2017,2018-12-31,90,settlement entered,100000 to 1000000,28
+2017,2018-12-31,90,settlement entered,all bands,108
+2017,2018-12-31,90,settlement entered,over 1000000,6
+2017,2018-12-31,90,settlement entered,under 10000,28
+2017,2018-12-31,90,settlement entered,unverified penalty,0
+2017,2018-12-31,90,settlement entered,zero,41
+2017,2018-12-31,90,settlement lodged,10000 to under 100000,1
+2017,2018-12-31,90,settlement lodged,100000 to 1000000,9
+2017,2018-12-31,90,settlement lodged,all bands,18
+2017,2018-12-31,90,settlement lodged,over 1000000,4
+2017,2018-12-31,90,settlement lodged,under 10000,0
+2017,2018-12-31,90,settlement lodged,unverified penalty,0
+2017,2018-12-31,90,settlement lodged,zero,4
+2018,2019-12-31,0,complaint filed,10000 to under 100000,58
+2018,2019-12-31,0,complaint filed,100000 to 1000000,32
+2018,2019-12-31,0,complaint filed,all bands,98
+2018,2019-12-31,0,complaint filed,over 1000000,2
+2018,2019-12-31,0,complaint filed,under 10000,26
+2018,2019-12-31,0,complaint filed,unverified penalty,1
+2018,2019-12-31,0,complaint filed,zero,13
+2018,2019-12-31,0,settlement entered,10000 to under 100000,57
+2018,2019-12-31,0,settlement entered,100000 to 1000000,31
+2018,2019-12-31,0,settlement entered,all bands,112
+2018,2019-12-31,0,settlement entered,over 1000000,2
+2018,2019-12-31,0,settlement entered,under 10000,26
+2018,2019-12-31,0,settlement entered,unverified penalty,0
+2018,2019-12-31,0,settlement entered,zero,54
+2018,2019-12-31,0,settlement lodged,10000 to under 100000,2
+2018,2019-12-31,0,settlement lodged,100000 to 1000000,11
+2018,2019-12-31,0,settlement lodged,all bands,16
+2018,2019-12-31,0,settlement lodged,over 1000000,2
+2018,2019-12-31,0,settlement lodged,under 10000,0
+2018,2019-12-31,0,settlement lodged,unverified penalty,0
+2018,2019-12-31,0,settlement lodged,zero,4
+2018,2019-12-31,90,complaint filed,10000 to under 100000,55
+2018,2019-12-31,90,complaint filed,100000 to 1000000,30
+2018,2019-12-31,90,complaint filed,all bands,92
+2018,2019-12-31,90,complaint filed,over 1000000,2
+2018,2019-12-31,90,complaint filed,under 10000,26
+2018,2019-12-31,90,complaint filed,unverified penalty,0
+2018,2019-12-31,90,complaint filed,zero,12
+2018,2019-12-31,90,settlement entered,10000 to under 100000,54
+2018,2019-12-31,90,settlement entered,100000 to 1000000,29
+2018,2019-12-31,90,settlement entered,all bands,104
+2018,2019-12-31,90,settlement entered,over 1000000,2
+2018,2019-12-31,90,settlement entered,under 10000,26
+2018,2019-12-31,90,settlement entered,unverified penalty,0
+2018,2019-12-31,90,settlement entered,zero,48
+2018,2019-12-31,90,settlement lodged,10000 to under 100000,2
+2018,2019-12-31,90,settlement lodged,100000 to 1000000,11
+2018,2019-12-31,90,settlement lodged,all bands,16
+2018,2019-12-31,90,settlement lodged,over 1000000,2
+2018,2019-12-31,90,settlement lodged,under 10000,0
+2018,2019-12-31,90,settlement lodged,unverified penalty,0
+2018,2019-12-31,90,settlement lodged,zero,4
+2019,2020-12-31,0,complaint filed,10000 to under 100000,55
+2019,2020-12-31,0,complaint filed,100000 to 1000000,32
+2019,2020-12-31,0,complaint filed,all bands,102
+2019,2020-12-31,0,complaint filed,over 1000000,8
+2019,2020-12-31,0,complaint filed,under 10000,27
+2019,2020-12-31,0,complaint filed,unverified penalty,1
+2019,2020-12-31,0,complaint filed,zero,15
+2019,2020-12-31,0,settlement entered,10000 to under 100000,56
+2019,2020-12-31,0,settlement entered,100000 to 1000000,29
+2019,2020-12-31,0,settlement entered,all bands,115
+2019,2020-12-31,0,settlement entered,over 1000000,9
+2019,2020-12-31,0,settlement entered,under 10000,27
+2019,2020-12-31,0,settlement entered,unverified penalty,0
+2019,2020-12-31,0,settlement entered,zero,48
+2019,2020-12-31,0,settlement lodged,10000 to under 100000,1
+2019,2020-12-31,0,settlement lodged,100000 to 1000000,11
+2019,2020-12-31,0,settlement lodged,all bands,22
+2019,2020-12-31,0,settlement lodged,over 1000000,8
+2019,2020-12-31,0,settlement lodged,under 10000,0
+2019,2020-12-31,0,settlement lodged,unverified penalty,0
+2019,2020-12-31,0,settlement lodged,zero,3
+2019,2020-12-31,90,complaint filed,10000 to under 100000,54
+2019,2020-12-31,90,complaint filed,100000 to 1000000,30
+2019,2020-12-31,90,complaint filed,all bands,98
+2019,2020-12-31,90,complaint filed,over 1000000,4
+2019,2020-12-31,90,complaint filed,under 10000,26
+2019,2020-12-31,90,complaint filed,unverified penalty,1
+2019,2020-12-31,90,complaint filed,zero,14
+2019,2020-12-31,90,settlement entered,10000 to under 100000,54
+2019,2020-12-31,90,settlement entered,100000 to 1000000,28
+2019,2020-12-31,90,settlement entered,all bands,110
+2019,2020-12-31,90,settlement entered,over 1000000,6
+2019,2020-12-31,90,settlement entered,under 10000,26
+2019,2020-12-31,90,settlement entered,unverified penalty,0
+2019,2020-12-31,90,settlement entered,zero,46
+2019,2020-12-31,90,settlement lodged,10000 to under 100000,1
+2019,2020-12-31,90,settlement lodged,100000 to 1000000,10
+2019,2020-12-31,90,settlement lodged,all bands,17
+2019,2020-12-31,90,settlement lodged,over 1000000,5
+2019,2020-12-31,90,settlement lodged,under 10000,0
+2019,2020-12-31,90,settlement lodged,unverified penalty,0
+2019,2020-12-31,90,settlement lodged,zero,2
+2020,2021-12-31,0,complaint filed,10000 to under 100000,60
+2020,2021-12-31,0,complaint filed,100000 to 1000000,32
+2020,2021-12-31,0,complaint filed,all bands,95
+2020,2021-12-31,0,complaint filed,over 1000000,9
+2020,2021-12-31,0,complaint filed,under 10000,15
+2020,2021-12-31,0,complaint filed,unverified penalty,1
+2020,2021-12-31,0,complaint filed,zero,17
+2020,2021-12-31,0,settlement entered,10000 to under 100000,61
+2020,2021-12-31,0,settlement entered,100000 to 1000000,31
+2020,2021-12-31,0,settlement entered,all bands,112
+2020,2021-12-31,0,settlement entered,over 1000000,11
+2020,2021-12-31,0,settlement entered,under 10000,16
+2020,2021-12-31,0,settlement entered,unverified penalty,0
+2020,2021-12-31,0,settlement entered,zero,45
+2020,2021-12-31,0,settlement lodged,10000 to under 100000,1
+2020,2021-12-31,0,settlement lodged,100000 to 1000000,8
+2020,2021-12-31,0,settlement lodged,all bands,21
+2020,2021-12-31,0,settlement lodged,over 1000000,9
+2020,2021-12-31,0,settlement lodged,under 10000,0
+2020,2021-12-31,0,settlement lodged,unverified penalty,0
+2020,2021-12-31,0,settlement lodged,zero,3
+2020,2021-12-31,90,complaint filed,10000 to under 100000,56
+2020,2021-12-31,90,complaint filed,100000 to 1000000,32
+2020,2021-12-31,90,complaint filed,all bands,93
+2020,2021-12-31,90,complaint filed,over 1000000,9
+2020,2021-12-31,90,complaint filed,under 10000,15
+2020,2021-12-31,90,complaint filed,unverified penalty,1
+2020,2021-12-31,90,complaint filed,zero,17
+2020,2021-12-31,90,settlement entered,10000 to under 100000,58
+2020,2021-12-31,90,settlement entered,100000 to 1000000,31
+2020,2021-12-31,90,settlement entered,all bands,110
+2020,2021-12-31,90,settlement entered,over 1000000,11
+2020,2021-12-31,90,settlement entered,under 10000,15
+2020,2021-12-31,90,settlement entered,unverified penalty,0
+2020,2021-12-31,90,settlement entered,zero,45
+2020,2021-12-31,90,settlement lodged,10000 to under 100000,1
+2020,2021-12-31,90,settlement lodged,100000 to 1000000,7
+2020,2021-12-31,90,settlement lodged,all bands,20
+2020,2021-12-31,90,settlement lodged,over 1000000,9
+2020,2021-12-31,90,settlement lodged,under 10000,0
+2020,2021-12-31,90,settlement lodged,unverified penalty,0
+2020,2021-12-31,90,settlement lodged,zero,3
+2021,2022-12-31,0,complaint filed,10000 to under 100000,58
+2021,2022-12-31,0,complaint filed,100000 to 1000000,28
+2021,2022-12-31,0,complaint filed,all bands,98
+2021,2022-12-31,0,complaint filed,over 1000000,12
+2021,2022-12-31,0,complaint filed,under 10000,18
+2021,2022-12-31,0,complaint filed,unverified penalty,0
+2021,2022-12-31,0,complaint filed,zero,14
+2021,2022-12-31,0,settlement entered,10000 to under 100000,62
+2021,2022-12-31,0,settlement entered,100000 to 1000000,30
+2021,2022-12-31,0,settlement entered,all bands,113
+2021,2022-12-31,0,settlement entered,over 1000000,11
+2021,2022-12-31,0,settlement entered,under 10000,19
+2021,2022-12-31,0,settlement entered,unverified penalty,0
+2021,2022-12-31,0,settlement entered,zero,35
+2021,2022-12-31,0,settlement lodged,10000 to under 100000,0
+2021,2022-12-31,0,settlement lodged,100000 to 1000000,7
+2021,2022-12-31,0,settlement lodged,all bands,20
+2021,2022-12-31,0,settlement lodged,over 1000000,11
+2021,2022-12-31,0,settlement lodged,under 10000,0
+2021,2022-12-31,0,settlement lodged,unverified penalty,0
+2021,2022-12-31,0,settlement lodged,zero,2
+2021,2022-12-31,90,complaint filed,10000 to under 100000,55
+2021,2022-12-31,90,complaint filed,100000 to 1000000,28
+2021,2022-12-31,90,complaint filed,all bands,95
+2021,2022-12-31,90,complaint filed,over 1000000,12
+2021,2022-12-31,90,complaint filed,under 10000,18
+2021,2022-12-31,90,complaint filed,unverified penalty,0
+2021,2022-12-31,90,complaint filed,zero,13
+2021,2022-12-31,90,settlement entered,10000 to under 100000,58
+2021,2022-12-31,90,settlement entered,100000 to 1000000,29
+2021,2022-12-31,90,settlement entered,all bands,109
+2021,2022-12-31,90,settlement entered,over 1000000,10
+2021,2022-12-31,90,settlement entered,under 10000,19
+2021,2022-12-31,90,settlement entered,unverified penalty,0
+2021,2022-12-31,90,settlement entered,zero,33
+2021,2022-12-31,90,settlement lodged,10000 to under 100000,0
+2021,2022-12-31,90,settlement lodged,100000 to 1000000,7
+2021,2022-12-31,90,settlement lodged,all bands,20
+2021,2022-12-31,90,settlement lodged,over 1000000,11
+2021,2022-12-31,90,settlement lodged,under 10000,0
+2021,2022-12-31,90,settlement lodged,unverified penalty,0
+2021,2022-12-31,90,settlement lodged,zero,2
+2022,2023-12-31,0,complaint filed,10000 to under 100000,46
+2022,2023-12-31,0,complaint filed,100000 to 1000000,32
+2022,2023-12-31,0,complaint filed,all bands,95
+2022,2023-12-31,0,complaint filed,over 1000000,10
+2022,2023-12-31,0,complaint filed,under 10000,20
+2022,2023-12-31,0,complaint filed,unverified penalty,0
+2022,2023-12-31,0,complaint filed,zero,13
+2022,2023-12-31,0,settlement entered,10000 to under 100000,52
+2022,2023-12-31,0,settlement entered,100000 to 1000000,37
+2022,2023-12-31,0,settlement entered,all bands,115
+2022,2023-12-31,0,settlement entered,over 1000000,8
+2022,2023-12-31,0,settlement entered,under 10000,23
+2022,2023-12-31,0,settlement entered,unverified penalty,0
+2022,2023-12-31,0,settlement entered,zero,42
+2022,2023-12-31,0,settlement lodged,10000 to under 100000,1
+2022,2023-12-31,0,settlement lodged,100000 to 1000000,3
+2022,2023-12-31,0,settlement lodged,all bands,11
+2022,2023-12-31,0,settlement lodged,over 1000000,9
+2022,2023-12-31,0,settlement lodged,under 10000,0
+2022,2023-12-31,0,settlement lodged,unverified penalty,0
+2022,2023-12-31,0,settlement lodged,zero,0
+2022,2023-12-31,90,complaint filed,10000 to under 100000,46
+2022,2023-12-31,90,complaint filed,100000 to 1000000,30
+2022,2023-12-31,90,complaint filed,all bands,92
+2022,2023-12-31,90,complaint filed,over 1000000,9
+2022,2023-12-31,90,complaint filed,under 10000,20
+2022,2023-12-31,90,complaint filed,unverified penalty,0
+2022,2023-12-31,90,complaint filed,zero,12
+2022,2023-12-31,90,settlement entered,10000 to under 100000,50
+2022,2023-12-31,90,settlement entered,100000 to 1000000,34
+2022,2023-12-31,90,settlement entered,all bands,109
+2022,2023-12-31,90,settlement entered,over 1000000,7
+2022,2023-12-31,90,settlement entered,under 10000,23
+2022,2023-12-31,90,settlement entered,unverified penalty,0
+2022,2023-12-31,90,settlement entered,zero,36
+2022,2023-12-31,90,settlement lodged,10000 to under 100000,1
+2022,2023-12-31,90,settlement lodged,100000 to 1000000,3
+2022,2023-12-31,90,settlement lodged,all bands,9
+2022,2023-12-31,90,settlement lodged,over 1000000,7
+2022,2023-12-31,90,settlement lodged,under 10000,0
+2022,2023-12-31,90,settlement lodged,unverified penalty,0
+2022,2023-12-31,90,settlement lodged,zero,0
+2023,2024-12-31,0,complaint filed,10000 to under 100000,43
+2023,2024-12-31,0,complaint filed,100000 to 1000000,44
+2023,2024-12-31,0,complaint filed,all bands,104
+2023,2024-12-31,0,complaint filed,over 1000000,9
+2023,2024-12-31,0,complaint filed,under 10000,26
+2023,2024-12-31,0,complaint filed,unverified penalty,1
+2023,2024-12-31,0,complaint filed,zero,12
+2023,2024-12-31,0,settlement entered,10000 to under 100000,50
+2023,2024-12-31,0,settlement entered,100000 to 1000000,47
+2023,2024-12-31,0,settlement entered,all bands,129
+2023,2024-12-31,0,settlement entered,over 1000000,12
+2023,2024-12-31,0,settlement entered,under 10000,30
+2023,2024-12-31,0,settlement entered,unverified penalty,0
+2023,2024-12-31,0,settlement entered,zero,46
+2023,2024-12-31,0,settlement lodged,10000 to under 100000,1
+2023,2024-12-31,0,settlement lodged,100000 to 1000000,4
+2023,2024-12-31,0,settlement lodged,all bands,12
+2023,2024-12-31,0,settlement lodged,over 1000000,8
+2023,2024-12-31,0,settlement lodged,under 10000,0
+2023,2024-12-31,0,settlement lodged,unverified penalty,0
+2023,2024-12-31,0,settlement lodged,zero,1
+2023,2024-12-31,90,complaint filed,10000 to under 100000,40
+2023,2024-12-31,90,complaint filed,100000 to 1000000,43
+2023,2024-12-31,90,complaint filed,all bands,99
+2023,2024-12-31,90,complaint filed,over 1000000,8
+2023,2024-12-31,90,complaint filed,under 10000,24
+2023,2024-12-31,90,complaint filed,unverified penalty,1
+2023,2024-12-31,90,complaint filed,zero,11
+2023,2024-12-31,90,settlement entered,10000 to under 100000,47
+2023,2024-12-31,90,settlement entered,100000 to 1000000,47
+2023,2024-12-31,90,settlement entered,all bands,123
+2023,2024-12-31,90,settlement entered,over 1000000,9
+2023,2024-12-31,90,settlement entered,under 10000,28
+2023,2024-12-31,90,settlement entered,unverified penalty,0
+2023,2024-12-31,90,settlement entered,zero,43
+2023,2024-12-31,90,settlement lodged,10000 to under 100000,1
+2023,2024-12-31,90,settlement lodged,100000 to 1000000,4
+2023,2024-12-31,90,settlement lodged,all bands,10
+2023,2024-12-31,90,settlement lodged,over 1000000,7
+2023,2024-12-31,90,settlement lodged,under 10000,0
+2023,2024-12-31,90,settlement lodged,unverified penalty,0
+2023,2024-12-31,90,settlement lodged,zero,0
+2024,2025-12-31,0,complaint filed,10000 to under 100000,47
+2024,2025-12-31,0,complaint filed,100000 to 1000000,41
+2024,2025-12-31,0,complaint filed,all bands,104
+2024,2025-12-31,0,complaint filed,over 1000000,7
+2024,2025-12-31,0,complaint filed,under 10000,32
+2024,2025-12-31,0,complaint filed,unverified penalty,2
+2024,2025-12-31,0,complaint filed,zero,11
+2024,2025-12-31,0,settlement entered,10000 to under 100000,48
+2024,2025-12-31,0,settlement entered,100000 to 1000000,43
+2024,2025-12-31,0,settlement entered,all bands,123
+2024,2025-12-31,0,settlement entered,over 1000000,10
+2024,2025-12-31,0,settlement entered,under 10000,34
+2024,2025-12-31,0,settlement entered,unverified penalty,0
+2024,2025-12-31,0,settlement entered,zero,46
+2024,2025-12-31,0,settlement lodged,10000 to under 100000,1
+2024,2025-12-31,0,settlement lodged,100000 to 1000000,4
+2024,2025-12-31,0,settlement lodged,all bands,10
+2024,2025-12-31,0,settlement lodged,over 1000000,6
+2024,2025-12-31,0,settlement lodged,under 10000,0
+2024,2025-12-31,0,settlement lodged,unverified penalty,0
+2024,2025-12-31,0,settlement lodged,zero,1
+2024,2025-12-31,90,complaint filed,10000 to under 100000,44
+2024,2025-12-31,90,complaint filed,100000 to 1000000,41
+2024,2025-12-31,90,complaint filed,all bands,102
+2024,2025-12-31,90,complaint filed,over 1000000,7
+2024,2025-12-31,90,complaint filed,under 10000,32
+2024,2025-12-31,90,complaint filed,unverified penalty,2
+2024,2025-12-31,90,complaint filed,zero,11
+2024,2025-12-31,90,settlement entered,10000 to under 100000,46
+2024,2025-12-31,90,settlement entered,100000 to 1000000,42
+2024,2025-12-31,90,settlement entered,all bands,119
+2024,2025-12-31,90,settlement entered,over 1000000,10
+2024,2025-12-31,90,settlement entered,under 10000,34
+2024,2025-12-31,90,settlement entered,unverified penalty,0
+2024,2025-12-31,90,settlement entered,zero,43
+2024,2025-12-31,90,settlement lodged,10000 to under 100000,1
+2024,2025-12-31,90,settlement lodged,100000 to 1000000,4
+2024,2025-12-31,90,settlement lodged,all bands,10
+2024,2025-12-31,90,settlement lodged,over 1000000,6
+2024,2025-12-31,90,settlement lodged,under 10000,0
+2024,2025-12-31,90,settlement lodged,unverified penalty,0
+2024,2025-12-31,90,settlement lodged,zero,1
