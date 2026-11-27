@@ -12,7 +12,7 @@ The tables report the preregistered statistics and decision outputs. NULL marks 
 
 - Stage 4, Robustness completed.
 
-- Stage 5, Placebo NOT STARTED.
+- Stage 5, Placebo completed.
 
 ## A1 tag and hashes
 
@@ -241,6 +241,17 @@ The full robustness CSV reports all 429 estimates and nulls with flags, factor b
 
 CSV SHA-256 `5a94bf68a8fb00138a8d2eb76738df315b6b7f33e631c0c0a319d2cdbef946b3`. [Full robustness CSV](../../outputs/analysis_4c/robustness.csv)
 
+## Stage 5. Placebo
+
+### Placebo distributions
+
+| fill_enabled | months | first_month | last_month | draws | estimated_draws | seed | mean_alpha_pct | sd_alpha_pct | median_alpha_pct | percentile_2_5_pct | percentile_97_5_pct |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| True | 177 | 2012-01-01 | 2026-09-01 | 1000 | 1000 | 20261127 | 0.00261133 | 0.333636 | 0.021841 | -0.653477 | 0.636735 |
+| False | 177 | 2012-01-01 | 2026-09-01 | 1000 | 1000 | 20261127 | -0.00753823 | 0.340308 | -0.00404211 | -0.651082 | 0.65072 |
+
+CSV SHA-256 `485b86f4bc47ad7c7157d07a04b2f186d4f9b8cac694c6f1c88976af090014e6`. [Full placebo CSV](../../outputs/analysis_4c/placebo.csv)
+
 ## Power statements
 
 The smallest detectable annual active return is reported beside every estimated regression. It uses residual volatility, sample length, two-sided 5 percent size and 80 percent power. T4 event-window means are descriptive. T5 is filings-only. Placebo summaries describe the 1,000 shuffled estimates in each fill setting.
@@ -251,6 +262,6 @@ Ran 80 tests in 8.313s. All tests passed. The reproducibility fixture re-rendere
 
 ## Run note
 
-Run started 2026-11-27T02:30:32.986996-08:00 Pacific time. Elapsed through the last checkpoint 17.6 seconds. Credit usage is NOT VERIFIED. The market loaders used the cache-only mode. No Yahoo, French Data Library or SEC requests were made by this analysis. WRDS and CRSP were not accessed. Delisting-aware analysis is NOT STARTED.
+Run started 2026-11-27T02:30:32.986996-08:00 Pacific time. Elapsed through the last checkpoint 18.8 seconds. Credit usage is NOT VERIFIED. The market loaders used the cache-only mode. No Yahoo, French Data Library or SEC requests were made by this analysis. WRDS and CRSP were not accessed. Delisting-aware analysis is NOT STARTED.
 
 T4 counts distinct issuer and settlement-entered date pairs in the common calendar with prior December comparison membership. If several linked cases share a date, each threshold includes the event when any available assessed component sum reaches it. Offset mean excess returns use available event-month observations.

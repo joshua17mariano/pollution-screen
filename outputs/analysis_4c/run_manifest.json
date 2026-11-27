@@ -2,7 +2,8 @@
   "complete": [
     2,
     3,
-    4
+    4,
+    5
   ],
   "hashes": {
     "2": {
@@ -17,6 +18,9 @@
     },
     "4": {
       "robustness.csv": "5a94bf68a8fb00138a8d2eb76738df315b6b7f33e631c0c0a319d2cdbef946b3"
+    },
+    "5": {
+      "placebo.csv": "485b86f4bc47ad7c7157d07a04b2f186d4f9b8cac694c6f1c88976af090014e6"
     }
   },
   "inputs": {
@@ -42,7 +46,7 @@
     "lock_tag": "prereg-lock-2026-11-27"
   },
   "tooling_sha256": "fa1950423b62c89480d459f8b05bcfd96c274f16e71a251c73af8f4a5b2b62b0",
-  "updated_utc": "2026-11-27T10:30:50.614122+00:00",
+  "updated_utc": "2026-11-27T10:30:51.739802+00:00",
   "validation": {
     "summary": "Ran 80 tests in 8.313s. All tests passed."
   }
