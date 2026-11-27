@@ -11,6 +11,11 @@ REVIEW_EXPORTS = {
     "s2_merged_groups": "formation_date, division",
     "s3_m3_coverage": "formation_date, m3_scenario",
     "s3_m3_first_100": "m3_scenario",
+    "s4_m2_dispersion": "formation_date, grouping",
+    "s4_m2_transitions": "formation_date, grouping, prior_partition, prior_bucket, current_partition, current_bucket",
+    "s4_m2_persistence": "formation_date, grouping",
+    "s4_m2_group_turnover": "formation_date, grouping",
+    "s4_m3_sign_persistence": "formation_date, m3_scenario",
 }
 
 
@@ -164,4 +169,93 @@ def report_m3_coverage(db, config: dict) -> None:
         SELECT m3_scenario,min(formation_date) FILTER (WHERE qualifying_issuers>=100) AS first_formation,
                config_sha256
         FROM s3_m3_coverage GROUP BY m3_scenario,config_sha256;
+    """)
+
+
+def report_persistence_and_dispersion(db) -> None:
+    db.execute("""
+        CREATE TABLE s4_m2_dispersion AS
+        WITH spread AS (
+            SELECT ry,grouping,group_key,stddev_samp(log_intensity ORDER BY cik) AS group_sd
+            FROM m2_review_membership GROUP BY ALL
+        ), summary AS (
+            SELECT ry,grouping,count(*) AS groups_used,median(group_sd) AS median_sd,
+                min(group_sd) AS minimum_sd,max(group_sd) AS maximum_sd
+            FROM spread GROUP BY ALL
+        )
+        SELECT c.ry,c.formation_date,s.grouping,coalesce(n.groups_used,0) AS groups_used,
+               round(n.median_sd,8) AS median_sd,round(n.minimum_sd,8) AS minimum_sd,
+               round(n.maximum_sd,8) AS maximum_sd,s.config_sha256
+        FROM reporting_calendar c CROSS JOIN m2_review_scenarios s LEFT JOIN summary n USING(ry,grouping);
+
+        CREATE TEMP VIEW consecutive_formations AS
+        SELECT b.ry,b.formation_date,a.formation_date AS prior_formation_date
+        FROM reporting_calendar a JOIN reporting_calendar b ON b.ry=a.ry+1;
+
+        CREATE TEMP TABLE m2_consecutive_members AS
+        SELECT b.ry,b.grouping,a.group_partition AS prior_partition,a.group_bucket AS prior_bucket,
+               b.group_partition AS current_partition,b.group_bucket AS current_bucket,count(*) AS issuers
+        FROM m2_review_membership a JOIN m2_review_membership b
+            ON a.grouping=b.grouping AND a.cik=b.cik AND b.ry=a.ry+1
+        GROUP BY ALL;
+
+        CREATE TABLE s4_m2_transitions AS
+        WITH categories AS (
+            SELECT * FROM (VALUES ('half',1),('half',2),('tercile',1),('tercile',2),('tercile',3))
+                v(partition,bucket)
+        )
+        SELECT f.ry,f.formation_date,f.prior_formation_date,s.grouping,
+               a.partition AS prior_partition,a.bucket AS prior_bucket,
+               b.partition AS current_partition,b.bucket AS current_bucket,
+               coalesce(n.issuers,0) AS issuers,s.config_sha256
+        FROM consecutive_formations f CROSS JOIN m2_review_scenarios s
+        CROSS JOIN categories a CROSS JOIN categories b LEFT JOIN m2_consecutive_members n
+            ON n.ry=f.ry AND n.grouping=s.grouping AND n.prior_partition=a.partition
+            AND n.prior_bucket=a.bucket AND n.current_partition=b.partition AND n.current_bucket=b.bucket;
+
+        CREATE TABLE s4_m2_persistence AS
+        WITH totals AS (
+            SELECT ry,grouping,sum(issuers)::BIGINT AS issuers_in_both,
+                sum(issuers) FILTER (WHERE prior_partition='tercile' AND current_partition='tercile')::BIGINT
+                    AS in_terciles_both,
+                sum(issuers) FILTER (WHERE prior_partition='tercile' AND current_partition='tercile'
+                    AND prior_bucket=current_bucket)::BIGINT AS same_tercile
+            FROM m2_consecutive_members GROUP BY ALL
+        )
+        SELECT f.ry,f.formation_date,f.prior_formation_date,s.grouping,
+               coalesce(n.issuers_in_both,0) AS issuers_in_both,
+               coalesce(n.in_terciles_both,0) AS in_terciles_both,
+               coalesce(n.same_tercile,0) AS same_tercile,
+               same_tercile::DOUBLE/nullif(in_terciles_both,0) AS same_tercile_share,s.config_sha256
+        FROM consecutive_formations f CROSS JOIN m2_review_scenarios s LEFT JOIN totals n USING(ry,grouping);
+
+        CREATE TABLE s4_m2_group_turnover AS
+        WITH used AS (
+            SELECT DISTINCT ry,grouping,group_key FROM m2_review_membership
+        ), presence AS (
+            SELECT c.ry,u.grouping,u.group_key,bool_or(u.ry=c.ry) AS now_used,
+                   bool_or(u.ry=c.ry-1) AS prior_used
+            FROM consecutive_formations c JOIN used u ON u.ry IN (c.ry,c.ry-1)
+            GROUP BY ALL
+        ), changes AS (
+            SELECT ry,grouping,count(*) FILTER (WHERE now_used AND NOT prior_used) AS entered,
+                   count(*) FILTER (WHERE prior_used AND NOT now_used) AS left
+            FROM presence GROUP BY ALL
+        )
+        SELECT f.ry,f.formation_date,f.prior_formation_date,s.grouping,
+               coalesce(n.entered,0) AS groups_entered,coalesce(n.left,0) AS groups_left,s.config_sha256
+        FROM consecutive_formations f CROSS JOIN m2_review_scenarios s LEFT JOIN changes n USING(ry,grouping);
+
+        CREATE TABLE s4_m3_sign_persistence AS
+        WITH changes AS (
+            SELECT b.ry,b.m3_scenario,count(*) AS issuers_in_both,
+                count(*) FILTER (WHERE sign(a.log_change)=sign(b.log_change)) AS same_sign
+            FROM m3_review_membership a JOIN m3_review_membership b
+                ON a.m3_scenario=b.m3_scenario AND a.cik=b.cik AND b.ry=a.ry+1
+            GROUP BY ALL
+        )
+        SELECT f.ry,f.formation_date,f.prior_formation_date,s.m3_scenario,
+               coalesce(n.issuers_in_both,0) AS issuers_in_both,coalesce(n.same_sign,0) AS same_sign,
+               same_sign::DOUBLE/nullif(issuers_in_both,0) AS same_sign_share,s.config_sha256
+        FROM consecutive_formations f CROSS JOIN m3_review_scenarios s LEFT JOIN changes n USING(ry,m3_scenario);
     """)
