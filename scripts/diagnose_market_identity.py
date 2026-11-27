@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import logging
 import sys
 from datetime import date
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0,str(ROOT/"src"))
 from load_real_market_data import security_inputs, write_reports
 from pollution_screener.backtest.identity_calibration import calibrate, reason_counts
 from pollution_screener.backtest.identity_dates import filing_bounds, read_cached_dates
+from pollution_screener.backtest.identity_retry import missing_counts, retry_missing_dates
 from pollution_screener.backtest.lock import assert_locked
 
 
@@ -24,7 +26,7 @@ def filing_summary(filings,ciks):
             "unknown_first_filing":sum(x.first_filing is None for x in rows)}
 
 
-def diagnostic(root):
+def diagnostic(root,*,retry_missing=False):
     assert_locked(root)
     candidates,memberships,_=security_inputs(root/"data/build/security_master.duckdb")
     previous=json.loads((root/"outputs/market_data_gate/summary.json").read_text())
@@ -37,7 +39,13 @@ def diagnostic(root):
     dates={symbol:history.dates for symbol,history in dated.items()}
     reasons,reason_summary=reason_counts(dates,candidates,filings,memberships,cutoff)
     rule_summary,coverage=calibrate(dates,candidates,filings,memberships,cutoff,baseline)
+    retry,blocks = [],[]
+    if retry_missing:
+        logging.getLogger("yfinance").setLevel(logging.CRITICAL)
+        retry,blocks = retry_missing_dates(root,missing,dated)
     return {
+        "missing_coverage":missing_counts(missing,candidates,memberships),
+        "retry_outcomes":retry,"blocked_hosts":blocks,
         "filing_evidence":[
             {"population":"completed issuer pool",**filing_summary(filings,filings)},
             {"population":"candidate issuers",**filing_summary(filings,ciks),"issuers_with_older_pages":with_older},
@@ -50,8 +58,11 @@ def diagnostic(root):
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    result=diagnostic(ROOT)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--retry-missing",action="store_true",
+                        help="Probe only absent histories once and retain no new series")
+    args=parser.parse_args()
+    result=diagnostic(ROOT,retry_missing=args.retry_missing)
     write_reports(result,ROOT/"outputs/market_identity_dates")
     print(f"Date-only diagnostics checked {result['date_cache'][0]['histories']} cached histories.")
 

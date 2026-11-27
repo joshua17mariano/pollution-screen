@@ -38,7 +38,7 @@ def proxy_block(host, error):
     return None
 
 
-def yahoo_batch_downloader(root):
+def yahoo_batch_downloader(root, *, dates_only=False):
     assert_locked(root)
     from importlib.metadata import version
     from curl_cffi.requests import Session
@@ -85,12 +85,14 @@ def yahoo_batch_downloader(root):
             if session.denial:
                 raise session.denial
             # A missing-history result without a proxy denial is an empty result.
-            return b"Date,Close,Adj Close\n"
+            return () if dates_only else b"Date,Close,Adj Close\n"
         finally:
             if session.denial:
                 raise session.denial
         if history.empty:
-            return b"Date,Close,Adj Close\n"
+            return () if dates_only else b"Date,Close,Adj Close\n"
+        if dates_only:
+            return tuple(timestamp.date() for timestamp in history.index)
         if "Adj Close" not in history.columns:
             raise ValueError("Yahoo response lacks adjusted close")
         return history.to_csv(index_label="Date").encode("utf-8")
