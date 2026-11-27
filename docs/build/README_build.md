@@ -87,3 +87,13 @@ python scripts/load_real_market_data.py --cache-only
 ```
 
 The last command verifies and reads existing files without making requests. Yahoo uses batches of up to 20 symbols with at least one second between symbol attempts, a five-second pause between batches and a ten-second pause before the single permitted retry. A proxy denial stops new requests to that provider. The other provider can be processed independently. Price pulls, factor ZIPs and their SHA-256 manifests stay under `data/backtest_cache/`. The gate writes aggregate tables under `outputs/market_data_gate/`. These local folders are Git-ignored. Personal-use Yahoo files stay private. Synthetic mode requires a separate cache-free checkout. [Phase 4b review](review_bundle_4b.md)
+
+## Phase 4b2 filing-year calibration
+
+Run the dates-only diagnostic after the Phase 4b cache-only report exists.
+
+```sh
+python scripts/diagnose_market_identity.py
+```
+
+The diagnostic verifies the lock, projects the Yahoo Date column, checks SEC filing-cache provenance and writes aggregate tables under the ignored `outputs/market_identity_dates/` path. The original rule and cached histories stay in place. A date present in the raw cache can differ from a previously usable quote date because this diagnostic does not inspect numerical fields. The optional `--retry-missing` flag contacts Yahoo through the pinned client for absent histories only. It records outcome counts and retains no new series. Original Phase 4b per-symbol exception types are NOT VERIFIED because the old capture saved only aggregate error counts. [Phase 4b2 review](review_bundle_4b2.md)
