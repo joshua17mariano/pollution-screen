@@ -1,0 +1,39 @@
+{
+  "complete": [
+    2
+  ],
+  "hashes": {
+    "2": {
+      "headline.csv": "8626e9ea290bb2cb13a853ea5564d42290fbd6c2b7a2f753eda5fce5ca1dec50",
+      "market_inputs.csv": "8dec878bf6d4679469cef877d03de8f43c1d1221e4c47b8294c254d7bc073ffe",
+      "universe_coverage.csv": "45540eea900707ab90f7f1b13874617f1144907270d6d481a86f15e8bf131336"
+    }
+  },
+  "inputs": {
+    "config_file_sha256": "c0464d68e8b727def62e0060c6c787df0e96ff333310a3f1a22117fc6b88f73e",
+    "config_sha256": "68f5688c1cb66abfe47522bc1f0a9a23130aeb02f43b5a77ff9ef19e509c07e5",
+    "ff5_last_modified": "Tue, 27 Oct 2026 15:18:47 GMT",
+    "ff5_sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+    "momentum_last_modified": "Tue, 27 Oct 2026 15:18:48 GMT",
+    "momentum_sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+    "pollution_database_sha256": "ebe0d9aa03d8c4952b4aa2132ba19e76345c9e7c0d3c5c18a9249242a4d50c4e",
+    "price_cutoff_exclusive": "2026-11-01",
+    "price_inputs_sha256": "e86731b06c7f66fe81594249a68545eacb77839edce753e2719d28f0e083ef28"
+  },
+  "stage_in_progress": null,
+  "started_pacific": "2026-11-27T02:30:32.986996-08:00",
+  "started_utc": "2026-11-27T10:30:32.986858+00:00",
+  "tags": {
+    "amendment_commit": "4cfed346f4c1994c2581529108e6301b96648128",
+    "amendment_sha256": "ccca12b68aef8b60e897b51202946ddcf75d621359e565f3e8cc703cfb35e148",
+    "amendment_tag": "prereg-A1-2026-11-27",
+    "lock_commit": "bb2069c649179f6e3030970bbaaff0271aff4413",
+    "lock_sha256": "b8b4e7a7cb39861ff0a17b60f725132b8f21cb21c73c3eff5148107c258672a3",
+    "lock_tag": "prereg-lock-2026-11-27"
+  },
+  "tooling_sha256": "fa1950423b62c89480d459f8b05bcfd96c274f16e71a251c73af8f4a5b2b62b0",
+  "updated_utc": "2026-11-27T10:30:47.184542+00:00",
+  "validation": {
+    "summary": "Ran 80 tests in 8.313s. All tests passed."
+  }
+}
