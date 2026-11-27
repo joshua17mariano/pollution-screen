@@ -115,3 +115,42 @@ def reason_counts(histories, candidates, filings, memberships, cutoff):
         "flagged_issuers_missing_earliest_filing":len({cik for _,cik in flagged if filings[cik].first_filing is None}),
     }
     return rows,summary
+
+
+def calibrate(histories, candidates, filings, memberships, cutoff, baseline):
+    index=index_memberships(memberships)
+    flagged={rule:set() for rule in RULES}
+    selected={rule:{} for rule in RULES}
+    for c in sorted(candidates,key=lambda c:(c.cik,c.national is not True,c.ticker)):
+        ds=histories.get(c.ticker,())
+        checked=flags(ds,filings[c.cik],cutoff)
+        if checked is None:
+            continue
+        for rule,conflict in checked.items():
+            if conflict:
+                flagged[rule].add((c.ticker,c.cik))
+            if not c.collision and (not conflict or rule=="R5"):
+                eligible = window(ds,cutoff) if rule in ("R6","R7") else tuple(d for d in ds if d<cutoff)
+                if eligible:
+                    selected[rule].setdefault(c.cik,set(eligible))
+    summaries=[]
+    for rule in RULES:
+        counts = {}
+        for g in GROUPINGS:
+            values=affected_counts(flagged[rule],index,g)
+            counts.update({f"{g}_{key}":value for key,value in values.items()})
+        relevant={pair for pair in flagged[rule] if any(fill for _,_,fill in index[pair[1]])}
+        summaries.append({"rule":rule,"histories":len({ticker for ticker,_ in relevant}),**counts,
+                          "date_based_holdout":"none" if rule=="R5" else "applied"})
+    coverage=[]
+    for (day,g,fill),ciks in sorted(memberships.items()):
+        if not fill:
+            continue
+        previous=baseline[day,g,fill]
+        dec=day.replace(day=1)
+        for rule in RULES:
+            cleared=sum(dec in selected[rule].get(cik,()) for cik in ciks)
+            coverage.append({"formation_date":day,"grouping":g,"rule":rule,"ticker_issuers":len(ciks),
+                             "usable_december":cleared,"share_pct":100*cleared/len(ciks) if ciks else None,
+                             "phase_4b":previous,"difference_from_4b":cleared-previous})
+    return summaries,coverage

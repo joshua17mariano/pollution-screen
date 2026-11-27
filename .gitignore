@@ -237,3 +237,6 @@ data/
 
 # Private market data gate outputs.
 /outputs/market_data_gate/
+
+# Local aggregate identity diagnostic outputs.
+/outputs/market_identity_dates/
