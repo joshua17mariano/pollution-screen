@@ -18,6 +18,7 @@ from .scenarios import build_fill_sensitivity, build_linked_signals, report_fill
 from .rules import config_hash, load_config
 from .scoring import SCORE_EXPORTS, build_metrics, build_score
 from .signals import build_signals, SIGNAL_EXPORTS
+from .survivorship import EXIT_EXPORTS, build_exited
 
 
 def export(db, table: str, target: Path, order: str) -> None:
@@ -86,6 +87,7 @@ def main() -> None:
                 build_altman(db)
                 report_altman(db, digest)
                 build_quality_diagnostic(db, config["link"]["fill_enabled"])
+                build_exited(db, config, alternate)
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
                 alternate_metadata = attach_metadata(db, {**alternate, "m3_active": m3_active}, schema="alternate_fill")
                 metadata["alternate_fill"] = alternate_metadata
@@ -104,6 +106,7 @@ def main() -> None:
                 exports.update(SCORE_EXPORTS)
                 exports.update(ALTMAN_EXPORTS)
                 exports.update(DIAGNOSTIC_EXPORTS)
+                exports.update(EXIT_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
