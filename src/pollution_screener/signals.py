@@ -10,8 +10,11 @@ SIGNAL_EXPORTS = {
     "signal_m3": "formation_date, sic2, cik",
     "signal_m4": "formation_date, m4_entry_lag_days, sic2, cik, date_definition, penalty_band",
     "m2_groups_excluded": "formation_date, sic2",
-    "signal_group_coverage": "formation_date, signal, sic2",
-    "signal_formation_counts": "formation_date, signal",
+    "signal_group_coverage": "formation_date, signal, m4_entry_lag_days, sic2",
+    "signal_formation_counts": "formation_date, signal, m4_entry_lag_days",
+    "m2_formation_summary": "formation_date",
+    "m3_formation_summary": "formation_date",
+    "m4_formation_summary": "formation_date, m4_entry_lag_days, date_definition, penalty_band",
 }
 
 
@@ -203,29 +206,77 @@ def build_signals(db, config: dict) -> None:
     build_same_plant(db, config)
     build_enforcement(db, config)
     assert_no_lookahead(db)
-    db.execute("""
+    report_signal_coverage(db, config)
+
+
+def report_signal_coverage(db, config: dict) -> None:
+    groups = config["groups"]
+    minimum = int(groups["minimum_issuers"])
+    tercile_min = int(groups["terciles_from"])
+    db.execute(f"""
+        CREATE TEMP TABLE signal_scenarios AS
+        SELECT * FROM (VALUES ('M2',NULL::INTEGER),('M3',NULL::INTEGER)) s(signal,m4_entry_lag_days)
+        UNION ALL SELECT 'M4',m4_entry_lag_days FROM m4_lag_scenarios;
+
         CREATE TABLE signal_group_coverage AS
         WITH grid AS (
             SELECT formation_date,sic2 FROM issuer_year
             UNION SELECT formation_date,sic2 FROM signal_m4
-        ), signals AS (SELECT * FROM (VALUES ('M2'),('M3'),('M4')) s(signal)),
-        n AS (
-            SELECT 'M2' AS signal,formation_date,sic2,count(DISTINCT cik) AS issuers FROM signal_m2 GROUP BY ALL
-            UNION ALL SELECT 'M3',formation_date,sic2,count(DISTINCT cik) FROM signal_m3 GROUP BY ALL
-            UNION ALL SELECT 'M4',formation_date,sic2,count(DISTINCT cik) FROM signal_m4 GROUP BY ALL
+        ), n AS (
+            SELECT 'M2' AS signal,formation_date,sic2,NULL::INTEGER AS m4_entry_lag_days,
+                   count(DISTINCT cik) AS issuers FROM signal_m2 GROUP BY ALL
+            UNION ALL SELECT 'M3',formation_date,sic2,NULL::INTEGER,count(DISTINCT cik) FROM signal_m3 GROUP BY ALL
+            UNION ALL SELECT 'M4',formation_date,sic2,m4_entry_lag_days,count(DISTINCT cik) FROM signal_m4 GROUP BY ALL
         )
-        SELECT g.*,s.signal,coalesce(n.issuers,0) AS eligible_issuers
-        FROM grid g CROSS JOIN signals s LEFT JOIN n
-            ON g.formation_date=n.formation_date AND g.sic2 IS NOT DISTINCT FROM n.sic2 AND s.signal=n.signal;
+        SELECT g.*,s.signal,s.m4_entry_lag_days,coalesce(n.issuers,0) AS eligible_issuers
+        FROM grid g CROSS JOIN signal_scenarios s LEFT JOIN n
+            ON g.formation_date=n.formation_date AND g.sic2 IS NOT DISTINCT FROM n.sic2 AND s.signal=n.signal
+            AND s.m4_entry_lag_days IS NOT DISTINCT FROM n.m4_entry_lag_days;
 
         CREATE TABLE signal_formation_counts AS
-        WITH signals AS (SELECT * FROM (VALUES ('M2'),('M3'),('M4')) s(signal)),
-        n AS (
-            SELECT 'M2' AS signal,formation_date,count(*) AS rows,count(DISTINCT cik) AS issuers
-                FROM signal_m2 GROUP BY ALL
-            UNION ALL SELECT 'M3',formation_date,count(*),count(DISTINCT cik) FROM signal_m3 GROUP BY ALL
-            UNION ALL SELECT 'M4',formation_date,count(*),count(DISTINCT cik) FROM signal_m4 GROUP BY ALL
+        WITH n AS (
+            SELECT 'M2' AS signal,formation_date,NULL::INTEGER AS m4_entry_lag_days,
+                   count(*) AS rows,count(DISTINCT cik) AS issuers FROM signal_m2 GROUP BY ALL
+            UNION ALL SELECT 'M3',formation_date,NULL::INTEGER,count(*),count(DISTINCT cik) FROM signal_m3 GROUP BY ALL
+            UNION ALL SELECT 'M4',formation_date,m4_entry_lag_days,count(*),count(DISTINCT cik) FROM signal_m4 GROUP BY ALL
         )
-        SELECT c.ry,c.formation_date,s.signal,coalesce(n.rows,0) AS rows,coalesce(n.issuers,0) AS issuers
-        FROM reporting_calendar c CROSS JOIN signals s LEFT JOIN n ON c.formation_date=n.formation_date AND s.signal=n.signal;
+        SELECT c.ry,c.formation_date,s.signal,s.m4_entry_lag_days,
+               coalesce(n.rows,0) AS rows,coalesce(n.issuers,0) AS issuers
+        FROM reporting_calendar c CROSS JOIN signal_scenarios s LEFT JOIN n
+            ON c.formation_date=n.formation_date AND s.signal=n.signal
+            AND s.m4_entry_lag_days IS NOT DISTINCT FROM n.m4_entry_lag_days;
+
+        CREATE TABLE m2_formation_summary AS
+        SELECT c.ry,c.formation_date,
+               coalesce(sum(g.eligible_issuers),0)::BIGINT AS eligible_issuers,
+               count(*) FILTER (WHERE g.eligible_issuers>={minimum}) AS groups_used,
+               count(*) FILTER (WHERE g.eligible_issuers BETWEEN 1 AND {minimum}-1) AS groups_excluded_for_size,
+               count(*) FILTER (WHERE g.eligible_issuers=0) AS groups_with_zero_eligible,
+               count(*) FILTER (WHERE g.eligible_issuers>={tercile_min}) AS tercile_groups,
+               count(*) FILTER (WHERE g.eligible_issuers BETWEEN {minimum} AND {tercile_min}-1) AS half_groups
+        FROM reporting_calendar c LEFT JOIN m2_group_coverage g USING(ry,formation_date)
+        GROUP BY c.ry,c.formation_date;
+
+        CREATE TABLE m3_formation_summary AS
+        SELECT c.ry,c.formation_date,count(s.cik) AS qualifying_issuers,
+               coalesce(sum(s.qualifying_plants),0)::BIGINT AS qualifying_plants
+        FROM reporting_calendar c LEFT JOIN signal_m3 s USING(ry,formation_date)
+        GROUP BY c.ry,c.formation_date;
+
+        CREATE TABLE m4_formation_summary AS
+        WITH definitions AS (
+            SELECT * FROM (VALUES ('complaint filed'),('settlement entered'),('settlement lodged')) d(date_definition)
+        ), bands AS (
+            SELECT * FROM (VALUES ('all bands'),('zero'),('under 10000'),('10000 to under 100000'),
+                ('100000 to 1000000'),('over 1000000'),('unverified penalty')) b(penalty_band)
+        )
+        SELECT c.ry,c.formation_date,l.m4_entry_lag_days,d.date_definition,b.penalty_band,
+               count(DISTINCT s.cik) AS issuers_with_cases
+        FROM reporting_calendar c CROSS JOIN m4_lag_scenarios l CROSS JOIN definitions d CROSS JOIN bands b
+        LEFT JOIN signal_m4 s
+            ON c.formation_date=s.formation_date AND l.m4_entry_lag_days=s.m4_entry_lag_days
+            AND d.date_definition=s.date_definition AND (b.penalty_band='all bands' OR b.penalty_band=s.penalty_band)
+        GROUP BY c.ry,c.formation_date,l.m4_entry_lag_days,d.date_definition,b.penalty_band;
+
+        DROP TABLE signal_scenarios;
     """)

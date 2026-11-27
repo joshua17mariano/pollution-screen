@@ -346,6 +346,45 @@ One count comparison for a cached TRI or ICIS measure.
 | `built_count` | `BIGINT` | Count under the build rules. |
 | `difference` | `BIGINT` | Build count minus audit count. |
 
+### `m2_formation_summary`
+
+Coverage by formation.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | TRI reporting year. |
+| `formation_date` | `DATE` | Signal decision date. |
+| `eligible_issuers` | `BIGINT` | Issuers meeting the input criteria in valid SIC groups before the group minimum. |
+| `groups_used` | `BIGINT` | SIC groups meeting the group minimum. |
+| `groups_excluded_for_size` | `BIGINT` | SIC groups with at least one eligible issuer and fewer than the minimum. |
+| `groups_with_zero_eligible` | `BIGINT` | Observed SIC groups without eligible issuers. |
+| `tercile_groups` | `BIGINT` | Groups used with at least 12 eligible issuers under the default. |
+| `half_groups` | `BIGINT` | Groups used with 10 or 11 eligible issuers under the default. |
+
+### `m3_formation_summary`
+
+Coverage by formation.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | TRI reporting year. |
+| `formation_date` | `DATE` | Signal decision date. |
+| `qualifying_issuers` | `BIGINT` | Issuers with a qualifying same-plant measure. |
+| `qualifying_plants` | `BIGINT` | Plants in those issuers’ fixed cohorts. |
+
+### `m4_formation_summary`
+
+Coverage by formation, event definition, penalty band and lag.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `ry` | `INTEGER` | TRI reporting year. |
+| `formation_date` | `DATE` | Signal decision date. |
+| `m4_entry_lag_days` | `INTEGER` | Enforcement lag in calendar days. |
+| `date_definition` | `VARCHAR` | Observed enforcement event definition. |
+| `penalty_band` | `VARCHAR` | Assessed penalty band, or the distinct issuer total across all bands. |
+| `issuers_with_cases` | `BIGINT` | Distinct issuers with at least one qualifying case. |
+
 ### `m2_group_coverage`
 
 One valid two-digit SIC and formation with eligible and pre-TRI-cutoff candidate counts.
@@ -621,6 +660,7 @@ One date and signal count, including zero-count dates.
 | `ry` | `INTEGER` | Calendar TRI reporting year. |
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
 | `signal` | `VARCHAR` | Signal identifier M2, M3 or M4. |
+| `m4_entry_lag_days` | `INTEGER` | Enforcement lag in days. Null for M2 and M3. |
 | `rows` | `BIGINT` | Number of rows for the indicated signal and date. |
 | `issuers` | `BIGINT` | Number of distinct CIKs. |
 
@@ -633,6 +673,7 @@ One observed SIC group, formation and signal count.
 | `formation_date` | `DATE` | Configured decision date for the signal, or associated date in the issuer-year calendar. |
 | `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
 | `signal` | `VARCHAR` | Signal identifier M2, M3 or M4. |
+| `m4_entry_lag_days` | `INTEGER` | Enforcement lag in days. Null for M2 and M3. |
 | `eligible_issuers` | `BIGINT` | Count of eligible issuers for the table's group and formation. |
 
 ### `signal_m2`
