@@ -87,8 +87,8 @@ def build_metrics(db):
         SELECT ry,formation_date,cik,fiscal_period_end,
                date_sub('month',fiscal_period_end,formation_date) AS staleness_months,
                availability_date,derived_liabilities,
-               coalesce(share_growth_method='cover_page_fallback',false) AS fallback_shares,
                fallback_shares_previous,tag_variants,{", ".join(ratios)},{share_growth_sql()},
+               coalesce(share_growth_method='cover_page_fallback',false) AS fallback_shares,
                CASE WHEN revenue>0 THEN coalesce(operating_income,operating_income_fallback)/revenue END AS a6,
                CASE WHEN revenue>0 THEN operating_income/revenue END AS a6_strict,
                CASE WHEN coalesce(operating_income,operating_income_fallback) IS NULL OR revenue IS NULL

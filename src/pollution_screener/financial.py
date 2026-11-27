@@ -101,7 +101,8 @@ def build_financial_inputs(db):
 
         CREATE TABLE financial_candidates AS
         WITH annual_periods AS (
-            SELECT cik,observation_end AS period_end FROM financial_observations WHERE period_start IS NOT NULL
+            SELECT cik,observation_end AS period_end FROM financial_observations
+            WHERE period_start IS NOT NULL AND field NOT IN ('pretax_income','interest_expense','costs_expenses')
             UNION SELECT cik,report_date FROM sec_annual_filings WHERE report_date IS NOT NULL
         ), base AS (
             SELECT o.cik,CASE WHEN o.field='diluted_shares' THEN 'shares' ELSE o.field END AS field,
@@ -163,7 +164,9 @@ def build_financial_inputs(db):
         CREATE TABLE financial_inputs AS
         WITH eligible AS (
             SELECT cal.ry,cal.formation_date,f.*,
-                   max(period_end) OVER (PARTITION BY cal.ry,f.cik,f.fiscal_year) AS fiscal_end
+                   max(period_end) FILTER (WHERE field NOT IN ('pretax_income','interest_expense','costs_expenses',
+                       'operating_income_fallback','shares_diluted','shares_cover'))
+                       OVER (PARTITION BY cal.ry,f.cik,f.fiscal_year) AS fiscal_end
             FROM reporting_calendar cal JOIN financial_candidates f
               ON f.fiscal_year BETWEEN cal.ry-1 AND cal.ry AND f.filed<=cal.formation_date
         )

@@ -62,3 +62,9 @@ The annual coverage reports include all 15 December 31 formations from 2011 thro
 The unchanged link and panel rules produce both fill variants at the active offset. The opposite fill setting has its own resolved links, panel, signals and review tables in the `alternate_fill` schema. The link and grouping config hashes retain their prior scope. The metadata sidecar additionally records the active M3 choice and the alternate fill digest. [Counts by fill and formation](../../outputs/b1_fill_counts.csv)
 
 Financial ratios use the latest qualifying observations filed on or before formation, within the selected fiscal period end in the calendar year. Prior revenue and shares use the immediately preceding fiscal-end calendar year. Restated facts become available on their own filing dates. Financial scores use complete cases in groups formed by M2, and a group needs two complete cases for its percentile denominator. [Financial metric coverage](../../outputs/b3_metrics_coverage.csv) · [Phase 3b review](review_bundle_3b.md)
+
+## Phase 3c
+
+The A10 default now prefers a consecutive diluted-share pair. The cover-page fallback uses that basis for both periods. A6 retains reported income as the first choice and uses same-filing component pairs for each fallback. The sensitivity counts hold the other financial metric definition fixed. The active financial score, input lineage and downstream financial-coverage and survivorship tables reflect the new rules. Altman retains its reported operating-income input.
+
+The release scenarios run at the active fill setting in separate schemas and report movements against the active comparison set. The active M2, M3 and M4 CSVs must match their Phase 3b hashes. The ticker coverage counts current symbols from the cached Phase 1b sources. A cached symbol collision says two CIKs claim the same symbol in scope. Historical reuse and vendor history are NOT VERIFIED. [Phase 3c review](review_bundle_3c.md)

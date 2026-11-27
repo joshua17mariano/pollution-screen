@@ -11,7 +11,7 @@ import duckdb
 from pollution_screener.altman import ALTMAN_EXPORTS, build_altman
 from pollution_screener.diagnostics import DIAGNOSTIC_EXPORTS
 from pollution_screener.financial import FINANCIAL_EXPORTS, build_financial_inputs
-from pollution_screener.scoring import SCORE_EXPORTS, build_scores_from_comparison
+from pollution_screener.scoring import SCORE_EXPORTS, build_metrics, build_scores_from_comparison
 from pollution_screener.survivorship import EXIT_EXPORTS
 
 
@@ -94,6 +94,34 @@ class FinancialRuleTests(unittest.TestCase):
         self.assertAlmostEqual(results[0][3], .4)
         self.assertAlmostEqual(results[0][4], 1 / 3)
         self.assertAlmostEqual(results[0][5], .5)
+
+    def test_operating_fallback_is_flagged_and_yields_to_reported_income(self):
+        self.prepare_facts()
+        self.db.execute("INSERT INTO reporting_calendar VALUES (2022,'2023-12-31')")
+        for year in (2020, 2021, 2022):
+            common = {
+                "accession": str(year), "day": f"{year+1}-03-01",
+                "start": f"{year}-01-01", "end": f"{year}-12-31",
+            }
+            self.fact("revenue", "Revenues", 100, **common)
+            self.fact("costs_expenses", "CostsAndExpenses", 80, **common)
+            if year < 2022:
+                self.fact("pretax_income",
+                          "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                          10, **common)
+                self.fact("interest_expense", "InterestExpense", 5, **common)
+            if year == 2020:
+                self.fact("operating_income", "OperatingIncomeLoss", 30, **common)
+        build_financial_inputs(self.db)
+        build_metrics(self.db)
+        self.assertEqual(self.db.sql("""
+            SELECT ry,a6,a6_strict,operating_income_derived,operating_income_rule
+            FROM financial_metrics ORDER BY ry
+        """).fetchall(), [
+            (2020,.30,.30,False,"reported"),
+            (2021,.15,None,True,"pretax_plus_interest"),
+            (2022,.20,None,True,"revenue_minus_costs"),
+        ])
 
     def test_altman_matches_hand_calculation(self):
         self.db.execute("""

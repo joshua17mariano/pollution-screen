@@ -48,3 +48,11 @@ make rebuild ARGS='--no-fill --database /tmp/no-fill.duckdb --outputs /tmp/no-fi
 ```
 
 The build reads cached Company Facts and annual filing metadata from cached SEC submissions. The financial cutoff includes filings dated on the formation day. The technical score, benchmark and exited-registrant tables stay in DuckDB. The review exports contain aggregate counts. The five permitted diagnostic observations appear in B5 of the review bundle. [Phase 3b review](review_bundle_3b.md) · [Financial schema](data_dictionary.md#phase-3b-financial-and-survivorship-tables)
+
+## Phase 3c measurement refinements
+
+The active financial score uses year-over-year growth from a complete pair of annual diluted share observations. It uses a complete pair of cover-page share observations as the flagged fallback. A6 uses reported operating income when available and otherwise tests two same-filing derivations. The prior A10 and strict A6 sensitivities are scored separately so each has its own complete-case peer group.
+
+The active M2 and M3 definitions and CSVs are unchanged from Phase 3b. The release-unit and one-pound sensitivities live in separate DuckDB schemas named `exclude_gram_records` and `min_pounds_floor`. Both regenerate their panel, group tables and financial scores at the active fill setting. Their effective config hashes are in the metadata sidecar.
+
+Ticker feasibility uses the frozen November 24, 2026 submissions and exchange cache. It measures whether a current symbol could plausibly be passed to a vendor. Availability of vendor history and historical ticker reuse are NOT VERIFIED. [Phase 3c review](review_bundle_3c.md) · [Measurement schemas](data_dictionary.md#phase-3c-measurement-refinements)
