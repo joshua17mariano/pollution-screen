@@ -17,6 +17,7 @@ REVIEW_EXPORTS = {
     "s4_m2_group_turnover": "formation_date, grouping",
     "s4_m3_sign_persistence": "formation_date, m3_scenario",
     "s5_screen_population": "formation_date, grouping",
+    "s6_enforcement_comparison": "formation_date, grouping, m4_entry_lag_days, date_definition",
 }
 
 
@@ -298,3 +299,35 @@ def report_screen_population(db) -> None:
         FROM s2_grouping_summary g JOIN m2_formation_summary n USING(ry,formation_date)
         LEFT JOIN counted c USING(ry,grouping);
     """)
+
+
+def report_enforcement_comparison(db, config: dict) -> None:
+    db.execute("""
+        CREATE TEMP TABLE m4_review_scenarios(
+            grouping VARCHAR,m4_entry_lag_days INTEGER,config_sha256 VARCHAR
+        );
+    """)
+    groups = db.sql("SELECT grouping,config_sha256 FROM m2_review_scenarios").fetchall()
+    lags = db.sql("SELECT m4_entry_lag_days FROM m4_lag_scenarios").fetchall()
+    db.executemany("INSERT INTO m4_review_scenarios VALUES (?,?,?)", [
+        (grouping, lag, review_hash(config, signal="M4", m2_config_sha256=group_hash, m4_entry_lag_days=lag))
+        for grouping, group_hash in groups for (lag,) in lags
+    ])
+    db.execute("""
+        CREATE TABLE s6_enforcement_comparison AS
+        WITH definitions AS (
+            SELECT DISTINCT date_definition FROM m4_formation_summary
+        ), with_cases AS (
+            SELECT DISTINCT m.ry,m.grouping,m.cik,e.m4_entry_lag_days,e.date_definition
+            FROM m2_review_membership m JOIN signal_m4 e USING(ry,cik)
+        ), counted AS (
+            SELECT ry,grouping,m4_entry_lag_days,date_definition,count(*) AS issuers_with_case
+            FROM with_cases GROUP BY ALL
+        )
+        SELECT p.ry,p.formation_date,p.grouping,s.m4_entry_lag_days,d.date_definition,
+               p.comparison_issuers,coalesce(n.issuers_with_case,0) AS issuers_with_case,
+               p.comparison_issuers-issuers_with_case AS issuers_without_case,
+               ?::DATE AS snapshot_date,s.config_sha256
+        FROM s5_screen_population p JOIN m4_review_scenarios s USING(grouping)
+        CROSS JOIN definitions d LEFT JOIN counted n USING(ry,grouping,m4_entry_lag_days,date_definition);
+    """, [config["signals"]["echo_and_frs_snapshot_date"]])
