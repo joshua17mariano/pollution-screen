@@ -60,6 +60,13 @@ def sql_string(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
+def submission_tickers(cik, submission):
+    symbols = submission.get("tickers") or []
+    exchanges = submission.get("exchanges") or []
+    aligned = len(symbols) == len(exchanges)
+    return [(cik, symbol, exchanges[i] if aligned else None) for i, symbol in enumerate(symbols) if symbol]
+
+
 class Loader:
     def __init__(self, db, cache: Path, pool: Path, config: dict, workspace: Path, *, phase3b: bool = False):
         self.db = db
@@ -191,16 +198,20 @@ class Loader:
         filing_stage = (self.stage("sec_financial_filing_cache", filing_fields,
                                   {"filed": "DATE", "report_date": "DATE"})
                         if self.phase3b else nullcontext())
+        ticker_stage = (self.stage("sec_submission_tickers", ("cik", "ticker", "exchange"))
+                        if self.phase3b else nullcontext())
         filing_count = 0
         with zipfile.ZipFile(path) as archive, self.stage("sec_issuers", issuer_fields) as issuers, self.stage(
             "sec_names", name_fields,
-        ) as names, filing_stage as filings_out:
+        ) as names, filing_stage as filings_out, ticker_stage as tickers_out:
             name_count = 0
             for cik, label in sorted(pool.items()):
                 main = f"CIK{cik}.json"
                 if main not in archive.NameToInfo:
                     raise ValueError(f"NOT VERIFIED: cached SEC submission missing for CIK {cik}; no network request made")
                 j = json.loads(archive.read(main))
+                if tickers_out is not None:
+                    tickers_out.writerows(submission_tickers(cik, j))
                 filings = j["filings"]
                 blocks = [filings["recent"]]
                 for page in filings["files"]:

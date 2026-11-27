@@ -20,6 +20,7 @@ from .rules import config_hash, load_config
 from .scoring import SCORE_EXPORTS, build_metrics, build_score
 from .signals import build_signals, SIGNAL_EXPORTS
 from .survivorship import EXIT_EXPORTS, build_exited
+from .tickers import TICKER_EXPORTS, report_ticker_feasibility
 
 
 def export(db, table: str, target: Path, order: str) -> None:
@@ -90,6 +91,7 @@ def main() -> None:
                 report_altman(db, digest)
                 build_quality_diagnostic(db, config["link"]["fill_enabled"])
                 build_exited(db, config, alternate)
+                report_ticker_feasibility(db, config)
                 pounds_metadata = build_pounds_scenarios(db, config, m3_active)
                 metadata = attach_metadata(db, {**config, "m3_active": m3_active})
                 metadata["pounds_scenarios"] = pounds_metadata
@@ -112,6 +114,7 @@ def main() -> None:
                 exports.update(DIAGNOSTIC_EXPORTS)
                 exports.update(EXIT_EXPORTS)
                 exports.update(POUNDS_EXPORTS)
+                exports.update(TICKER_EXPORTS)
                 exports["b1_fill_counts"] = "formation_date, fill_enabled, grouping"
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
