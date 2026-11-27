@@ -9,7 +9,8 @@ import duckdb
 
 from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
-from .panel import panel_for_scenario, prepare_panel
+from .panel import apply_currency_policy, panel_for_scenario, prepare_panel
+from .review import REVIEW_EXPORTS, report_currency
 from .rules import load_config
 from .signals import build_signals, SIGNAL_EXPORTS
 
@@ -30,6 +31,7 @@ def arguments():
     parser.add_argument("--ledger", type=Path, default=Path("ledger/alias_ledger.csv"))
     parser.add_argument("--lower-offset", type=int, choices=(0, 1))
     parser.add_argument("--fill", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--f6-compat", action="store_true", help="Replay the pre-review formation build")
     return parser.parse_args()
 
 
@@ -39,6 +41,10 @@ def main() -> None:
         args.database.unlink(missing_ok=True)
         return
     config = load_config(args.config)
+    if args.f6_compat:
+        if args.database == Path("data/build/pollution.duckdb") or args.outputs == Path("outputs"):
+            raise SystemExit("--f6-compat requires separate --database and --outputs paths")
+        config.pop("usd_only")
     if args.lower_offset is not None:
         config["link"]["lower_offset"] = args.lower_offset
     if args.fill is not None:
@@ -58,7 +64,11 @@ def main() -> None:
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
             prepare_panel(db, config)
             build_links(db, config, args.ledger, baselines, on_scenario=panel_for_scenario)
+            if not args.f6_compat:
+                apply_currency_policy(db, config["usd_only"])
             build_signals(db, config)
+            if not args.f6_compat:
+                report_currency(db, config)
             metadata = attach_metadata(db, config)
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
@@ -69,6 +79,8 @@ def main() -> None:
                 "panel_scenarios": "scenario, lower_offset, fill_enabled",
                 **SIGNAL_EXPORTS,
             }
+            if not args.f6_compat:
+                exports.update(REVIEW_EXPORTS)
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)
             metadata["csv_tables"] = {f"{table}.csv": metadata["config_sha256"] for table in exports}

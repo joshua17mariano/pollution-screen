@@ -86,3 +86,11 @@ def panel_for_scenario(db, config: dict, diagnostic: bool) -> None:
         "phase2e_diagnostic" if diagnostic else "build", link["lower_offset"], link["fill_enabled"],
         not diagnostic, config_hash(config), *counts,
     ])
+
+
+def apply_currency_policy(db, usd_only: bool) -> None:
+    # Preserve the matched fact and its provenance for coverage and sensitivity.
+    db.execute("ALTER TABLE issuer_year ADD COLUMN revenue_non_usd BOOLEAN")
+    db.execute("UPDATE issuer_year SET revenue_non_usd=coalesce(revenue_unit<>'USD',false)")
+    if usd_only:
+        db.execute("UPDATE issuer_year SET intensity=NULL, log_intensity=NULL WHERE revenue_non_usd")

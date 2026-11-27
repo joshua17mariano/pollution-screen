@@ -1,4 +1,5 @@
 {
+  "usd_only": true,
   "availability": {
     "usable_month_day": "12-01",
     "formation_month_day": "12-31",

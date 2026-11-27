@@ -10,6 +10,9 @@ from pathlib import Path
 def load_config(path: Path) -> dict:
     # The configuration uses JSON syntax, a subset of YAML 1.2.
     config = json.loads(path.read_text())
+    config.setdefault("usd_only", True)
+    if not isinstance(config["usd_only"], bool):
+        raise ValueError("usd_only must be a boolean")
     reporting_dates(config)
     enforcement_lags(config)
     return config
