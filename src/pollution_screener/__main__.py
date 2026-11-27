@@ -50,7 +50,8 @@ def main() -> None:
         return
     config = load_config(args.config)
     if args.f6_compat:
-        if args.database == Path("data/build/pollution.duckdb") or args.outputs == Path("outputs"):
+        if (args.database.resolve() == Path("data/build/pollution.duckdb").resolve()
+                or args.outputs.resolve() == Path("outputs").resolve()):
             raise SystemExit("--f6-compat requires separate --database and --outputs paths")
         config.pop("usd_only")
     if args.lower_offset is not None:

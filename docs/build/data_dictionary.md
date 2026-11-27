@@ -875,3 +875,29 @@ One raw TRI Type 4 facility record with selected submitted fields.
 | `config_sha256` | SHA-256 of the effective configuration used for this report. |
 
 Sources for raw field definitions. [TRI Basic Plus](https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-plus-data-files-calendar-years-1987-present) · [ICIS-FE&C dictionary](https://echo.epa.gov/tools/data-downloads/icis-fec-download-summary) · [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+
+## Review scenarios
+
+The active `issuer_year` table adds `revenue_non_usd` (BOOLEAN). It is true when a matched revenue fact is in a currency other than USD. With `usd_only=true`, `intensity` and `log_intensity` are null for those rows. The matched fact, currency, filing date, accession and historical coverage flags are retained. Currency conversion is NOT VERIFIED. The panel's historical `analysis_eligible` flag continues to measure fact and positive-release coverage.
+
+`m2_review_membership` is an internal DuckDB table, one row per qualifying issuer, formation and grouping scenario. It carries the two-digit or merged division group key, size, log intensity, partition, bucket and scenario hash. `m3_relaxed_plants` and `signal_m3_relaxed` have the same layouts as their strict equivalents. A plant must report and have the same resolved CIK in each of the six consecutive reporting years. The relaxed cohort has no ten-year history requirement.
+
+The review tables below are also exported to CSV. Counts are integers. Dates are ISO 8601. A blank share means its denominator is zero. A blank threshold date means no audited formation met the threshold. Each row's `config_sha256` records the effective build and scenario settings. The top-level metadata hash identifies the build that generated the reports.
+
+| Table | Grain and fields |
+| --- | --- |
+| `s1_currency_coverage` | Non-USD matched `issuer_years` and distinct `issuers` by `currency` and reporting year (`ry`). A blank year gives a currency subtotal. Blank currency and year give the grand total. |
+| `s1_currency_eligibility` | Eligible issuers by formation and `usd_only`. Eligibility precedes the group-size minimum. |
+| `s2_grouping_summary` | Per formation and grouping, counts of used groups, issuers in and outside used groups, and tercile and half groups. |
+| `s2_merged_groups` | One attempted pool per formation and division with at least two undersized groups with eligible issuers. `components` encodes two-digit SIC and eligible count as `SIC=count`. `used` indicates the pool met the minimum size. |
+| `s3_m3_coverage` | Per formation and strict or relaxed scenario, issuers with a qualifying change measure and plants in those issuers' cohorts. |
+| `s3_m3_first_100` | First audited formation with at least 100 qualifying issuers for each M3 scenario. |
+| `s4_m2_dispersion` | Per formation and grouping, the median, minimum and maximum sample standard deviation of log intensity across used groups. |
+| `s4_m2_transitions` | Per pair of consecutive formations and grouping, counts of overlapping issuers in each prior and current half or tercile bucket pair. Zero cells are explicit. |
+| `s4_m2_persistence` | Counts of overlapping issuers, issuers in tercile groups at both dates and issuers staying in the same tercile. The share uses the issuers in tercile groups at both dates as its denominator. |
+| `s4_m2_group_turnover` | Per pair of consecutive formations and grouping, counts of distinct group keys entering and leaving the set of used groups. |
+| `s4_m3_sign_persistence` | Per pair of consecutive formations and M3 scenario, counts of overlapping issuers and issuers with the same sign of change, plus their share. Zero is a separate sign. |
+| `s5_screen_population` | Per formation and grouping, eligible, comparison, highest-bucket, retained and outside-group issuer counts and the outside-group share. Comparison-set flag counts cover Type 1A fill, ambiguous plant-years held out, a different revenue filing and unverified filing comparison. |
+| `s6_enforcement_comparison` | Per formation, grouping, lag and event definition, comparison-set issuers with at least one eligible case and issuers with none. `snapshot_date` is the ECHO and FRS snapshot. |
+
+The S5 filing flag compares the selected revenue accession with the most recent qualifying annual revenue-fact accession filed strictly before formation for the same issuer and fiscal-end year in the cache. Same-day ties use the accession string. This measures the effect of the fact selection rule. Coverage of annual filings with no qualifying cached revenue fact is NOT VERIFIED. The division merge uses the published SIC major group mapping. Unmapped and nonclassifiable codes cannot enter a division pool. [OSHA SIC Manual](https://www.osha.gov/data/sic-manual)

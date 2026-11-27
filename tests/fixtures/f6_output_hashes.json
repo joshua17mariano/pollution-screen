@@ -1,0 +1,18 @@
+{
+  "issuer_year.csv": "45f7fa6d9b6c4d2c4fdde3055eecc1bb114ef59ba333fff423da8c7795857935",
+  "link_reconciliation.csv": "dd4750351930d73dea2c009b3d9ed14d2c78b0a83e81ad139bc9e5ff4aa24856",
+  "link_summary.csv": "08c743309f7d90e58dafc952b516fd9ee37099ae45bf9d2debd02c0a42c1f4a4",
+  "load_manifest.csv": "daf2bdeb11fe5dc5b1d94749ad7e7a41305225762666909d004d15c893037b46",
+  "load_reconciliation.csv": "3a68fee3d887e63a59049387613f6f4cd870b1573a7a57e4c8438b1ff1081d21",
+  "m2_formation_summary.csv": "e74d43f7c2fc1d2b0de53dc8d7c36ff8bdb80b9919894494ef001b7a0f12a83a",
+  "m2_groups_excluded.csv": "eb4a66c6b5c307191ebf7c8bae0492d158ed709afb6718c266f01e261ee0fc86",
+  "m3_formation_summary.csv": "048979cd309b7353253ffa9e5f2fadcac3d3a1e7d94a2929a9f9ae7a9e223f12",
+  "m4_formation_summary.csv": "8cca7e8f0ae83d6876375f12c8b8ed5213e2df048ed2232e0395c6420e8090f4",
+  "panel_scenarios.csv": "ff8020f5be25669e49258ae1adef8f9829aa7161d8bba71903ff3363443a764f",
+  "signal_formation_counts.csv": "71d9b876802c3cd301d54983012748c24c585ac8cb4d60cc94e1d2a7bdec4ac0",
+  "signal_group_coverage.csv": "ff3bd8c57b85bebf1ae684c12563a9fc2064ab0d985a3a9de65fd85e17fa131a",
+  "signal_m2.csv": "d0bed8006b23a7f874879fd41bf622d51708f82d737d281cfb930cc84e8ebd30",
+  "signal_m3.csv": "c44d25f45757e6d02c75424bceb6c800b13e87ec6599695d357d77f5eebc3076",
+  "signal_m4.csv": "709dcc185b13708e3e92d12c1e93e2ae192ab713f9863ef33658e6ac77b948e6",
+  "table_metadata.json": "6980ff9db01af4ab6bedc0cf156a55004fc0367e3f13ee7cda1ee5821c8658fe"
+}

@@ -287,7 +287,10 @@ def load_reconciliation(db, baselines: dict) -> list[tuple]:
 
 def attach_metadata(db, config: dict) -> dict:
     digest = config_hash(config)
-    tables = [row[0] for row in db.sql("SELECT table_name FROM information_schema.tables WHERE table_schema='main' ORDER BY 1").fetchall()]
+    tables = [row[0] for row in db.sql("""
+        SELECT table_name FROM information_schema.tables
+        WHERE table_schema='main' AND table_type='BASE TABLE' ORDER BY 1
+    """).fetchall()]
     for table in tables:
         db.execute(f"COMMENT ON TABLE {table} IS {sql_string('config_sha256=' + digest)}")
     return {"config_sha256": digest, "effective_config": config, "database_tables": tables}

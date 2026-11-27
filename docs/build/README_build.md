@@ -25,3 +25,16 @@ POLLUTION_REPLAY_OUTPUTS=/tmp/replay-pollution make test-build
 ```
 
 DuckDB tables store the active config SHA-256 in table comments. Rebuild CSVs carry the hash through [table metadata](../../outputs/table_metadata.json), and scenario rows also record their scenario hash. Housekeeping CSVs include their own config hash column.
+
+## Review scenarios
+
+The active build applies `usd_only: true` to M2. It keeps the original matched fact and sets `revenue_non_usd` on the panel. A selected non-USD fact supplies no intensity under the default. Set `usd_only` to false in a copy of the config and pass it with `--config` to use reported currencies without conversion. The default grouping uses two-digit SIC. The division merge and six-year M3 cohort are sensitivity scenarios. M4 reports both 0-day and 90-day lags using the November 25, 2026 snapshot. Historical case entry timing is NOT VERIFIED. [Review bundle](review_bundle_s4.md) · [Review report schemas](data_dictionary.md#review-scenarios)
+
+The review CSVs are aggregates and carry an effective scenario hash in each row. M2, M3 and M4 keep their existing technical tables for downstream build operations. The review bundle reports only aggregate counts, shares and dispersion.
+
+The USD-only change affects M2 eligibility in the 2023 formation. The affected issuer-year was outside the primary used groups. The three active signal CSVs match their F6 versions byte for byte. The pre-review replay recreates the F6 output contract and writes to separate paths. The test suite compares those files with the SHA-256 hashes recorded from the F6 commit.
+
+```sh
+make rebuild ARGS='--f6-compat --database /tmp/f6.duckdb --outputs /tmp/f6-outputs'
+POLLUTION_REPLAY_OUTPUTS=/tmp/replay-pollution POLLUTION_F6_OUTPUTS=/tmp/f6-outputs make test-build
+```
