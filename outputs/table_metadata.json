@@ -1,20 +1,18 @@
 {
-  "config_sha256": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
+  "config_sha256": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
   "csv_tables": {
-    "ambiguity_by_ry.csv": null,
-    "ambiguity_dropped_issuers.csv": null,
-    "ambiguity_parent_candidates.csv": null,
-    "ambiguity_parent_counts.csv": null,
-    "companyfacts_gaps.csv": null,
-    "companyfacts_issuer_year_coverage.csv": null,
-    "companyfacts_requests.csv": null,
-    "issuer_year.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "link_reconciliation.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "link_summary.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "load_manifest.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "load_reconciliation.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "panel_scenarios.csv": "6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15",
-    "unrecognized_tri_units.csv": null
+    "issuer_year.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "link_reconciliation.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "link_summary.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "load_manifest.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "load_reconciliation.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "m2_groups_excluded.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "panel_scenarios.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "signal_formation_counts.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "signal_group_coverage.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "signal_m2.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "signal_m3.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864",
+    "signal_m4.csv": "c1fb10d229423bf101e7d67964a0b4aabdc7055b9cf7dfb37184b935f4229864"
   },
   "database_tables": [
     "alias_ledger",
@@ -26,6 +24,8 @@
     "echo_facilities",
     "echo_milestones",
     "echo_penalties",
+    "enforcement_case_events",
+    "enforcement_case_links",
     "fiscal_revenue_choice",
     "frs_tris",
     "issuer_master",
@@ -35,6 +35,10 @@
     "link_summary",
     "load_manifest",
     "load_reconciliation",
+    "m2_group_coverage",
+    "m2_groups_excluded",
+    "m3_qualified_plants",
+    "m4_case_formation",
     "normalized_sec_names",
     "panel_scenarios",
     "plant_company_links",
@@ -48,6 +52,11 @@
     "sec_names",
     "sec_revenue_cache_gaps",
     "sec_revenue_facts",
+    "signal_formation_counts",
+    "signal_group_coverage",
+    "signal_m2",
+    "signal_m3",
+    "signal_m4",
     "tri_type1a",
     "tri_type4"
   ],
@@ -153,6 +162,12 @@
       "include_transfers": false,
       "keep_zeros": true,
       "measure": "on_site_total"
+    },
+    "signals": {
+      "echo_and_frs_snapshot_available": "2026-11-25",
+      "enforcement_lookback_years": 3,
+      "m3_minimum_plants": 3,
+      "m3_minimum_reporting_years": 10
     }
   }
 }

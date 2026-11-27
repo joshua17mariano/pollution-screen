@@ -11,6 +11,7 @@ from .links import build_links
 from .loaders import Loader, attach_metadata, load_reconciliation
 from .panel import panel_for_scenario, prepare_panel
 from .rules import load_config
+from .signals import build_signals, SIGNAL_EXPORTS
 
 
 def export(db, table: str, target: Path, order: str) -> None:
@@ -57,6 +58,7 @@ def main() -> None:
             db.executemany("INSERT INTO load_reconciliation VALUES (?, ?, ?, ?)", load_reconciliation(db, baselines))
             prepare_panel(db, config)
             build_links(db, config, args.ledger, baselines, on_scenario=panel_for_scenario)
+            build_signals(db, config)
             metadata = attach_metadata(db, config)
             exports = {
                 "load_manifest": "table_name, source_file, source_member",
@@ -65,6 +67,7 @@ def main() -> None:
                 "link_reconciliation": "population, measure",
                 "issuer_year": "ry, cik",
                 "panel_scenarios": "scenario, lower_offset, fill_enabled",
+                **SIGNAL_EXPORTS,
             }
             for table, order in exports.items():
                 export(db, table, stage / f"{table}.csv", order)

@@ -33,6 +33,12 @@
     "legal_suffixes": ["INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "LLC", "LP", "PLC", "THE"],
     "placeholders": ["NA", "NONE", "NIL", "UNKNOWN", "NOT APPLICABLE", "NOT AVAILABLE", "NOT REPORTED", "NOT PROVIDED", "NOT REQUIRED", "NOT KNOWN", "NULL", "NO PARENT", "NO US PARENT", "NO U S PARENT", "NO FOREIGN PARENT", "NO DOMESTIC PARENT"]
   },
+  "signals": {
+    "m3_minimum_reporting_years": 10,
+    "m3_minimum_plants": 3,
+    "enforcement_lookback_years": 3,
+    "echo_and_frs_snapshot_available": "2026-11-25"
+  },
   "raw": {
     "first_ry": 2010,
     "last_ry": 2024,
