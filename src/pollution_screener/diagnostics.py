@@ -3,13 +3,15 @@
 DIAGNOSTIC_EXPORTS = {
     "b5_group_diagnostic": "group_key",
     "b5_group_quantiles": "group_key,quantile",
-    "b5_annual_anomalies": "ry",
+    "b5_annual_anomalies": "ry,fill_enabled",
+    "b5_group_sensitivity": "fill_enabled,grouping",
 }
 
 
 def build_quality_diagnostic(db, fill_enabled):
     # The reported anomaly comes from the approved fill-on build even when --no-fill is used.
     source = "main" if fill_enabled else "alternate_fill"
+    other = "alternate_fill" if fill_enabled else "main"
     db.execute(f"""
         CREATE TEMP VIEW b5_investigated_group AS
         WITH stats AS (
@@ -70,19 +72,32 @@ def build_quality_diagnostic(db, fill_enabled):
         JOIN tri_type1a t USING(ry,trifid)
         WHERE e.onsite_lb<1 GROUP BY e.cik;
 
+        CREATE TABLE b5_group_sensitivity AS
+        WITH members AS (
+            SELECT TRUE AS fill_enabled,* FROM {source}.m2_review_membership
+            UNION ALL SELECT FALSE,* FROM {other}.m2_review_membership
+        )
+        SELECT fill_enabled,grouping,group_key,count(*) AS group_size,
+               stddev_samp(log_intensity ORDER BY cik) AS log_intensity_sd,config_sha256
+        FROM members JOIN b5_group_diagnostic USING(group_key,formation_date)
+        GROUP BY ALL;
+
         CREATE TABLE b5_annual_anomalies AS
-        WITH adjacent AS (
-            SELECT p.ry,p.cik,
+        WITH panels AS (
+            SELECT TRUE AS fill_enabled,* FROM {source}.issuer_year
+            UNION ALL SELECT FALSE,* FROM {other}.issuer_year
+        ), adjacent AS (
+            SELECT p.ry,p.cik,p.fill_enabled,
                    bool_or(p.revenue_unit='USD' AND n.revenue_unit='USD' AND n.revenue>0
                            AND p.revenue>50*n.revenue) AS revenue_high,
                    bool_or(p.revenue_unit='USD' AND n.revenue_unit='USD' AND n.revenue>0
                            AND p.revenue>=0 AND p.revenue<n.revenue/50) AS revenue_low,
                    bool_or(n.onsite_lb>0 AND p.onsite_lb>50*n.onsite_lb) AS pounds_high,
                    bool_or(n.onsite_lb>0 AND p.onsite_lb>=0 AND p.onsite_lb<n.onsite_lb/50) AS pounds_low
-            FROM {source}.issuer_year p JOIN {source}.issuer_year n ON n.cik=p.cik AND n.ry IN (p.ry-1,p.ry+1)
-            GROUP BY p.ry,p.cik
+            FROM panels p JOIN panels n ON n.cik=p.cik AND n.fill_enabled=p.fill_enabled AND n.ry IN (p.ry-1,p.ry+1)
+            GROUP BY p.ry,p.cik,p.fill_enabled
         )
-        SELECT p.ry,count(*) AS issuer_years,
+        SELECT p.ry,p.fill_enabled,count(*) AS issuer_years,
                count(*) FILTER(WHERE p.revenue_unit='USD' AND p.revenue<1000000) AS revenue_under_million,
                count(*) FILTER(WHERE p.onsite_lb<1) AS pounds_under_one,
                count(*) FILTER(WHERE a.revenue_high) AS revenue_over_50x,
@@ -90,5 +105,5 @@ def build_quality_diagnostic(db, fill_enabled):
                count(*) FILTER(WHERE a.pounds_high) AS pounds_over_50x,
                count(*) FILTER(WHERE a.pounds_low) AS pounds_under_1_50,
                count(*) FILTER(WHERE a.revenue_high OR a.revenue_low OR a.pounds_high OR a.pounds_low) AS any_jump
-        FROM {source}.issuer_year p LEFT JOIN adjacent a USING(ry,cik) GROUP BY p.ry;
+        FROM panels p LEFT JOIN adjacent a USING(ry,cik,fill_enabled) GROUP BY p.ry,p.fill_enabled;
     """)

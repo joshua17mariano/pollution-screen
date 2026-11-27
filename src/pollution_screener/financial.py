@@ -86,7 +86,8 @@ def build_financial_inputs(db):
                     WHEN count(DISTINCT value)>1 THEN 'share class breakdown NOT VERIFIED'
                     ELSE 'usable entity-wide cover fact' END AS status,
                CASE WHEN count(DISTINCT value)=1 THEN min(value) END AS value
-        FROM matched GROUP BY ALL;
+        FROM matched
+        GROUP BY cik,accession,filed,form,report_date,observation_end,taxonomy,tag,tag_priority,unit;
 
         CREATE TABLE financial_candidates AS
         WITH annual_periods AS (

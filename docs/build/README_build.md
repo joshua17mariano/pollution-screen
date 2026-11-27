@@ -28,13 +28,23 @@ DuckDB tables store the active config SHA-256 in table comments. Rebuild CSVs ca
 
 ## Review scenarios
 
-The active build applies `usd_only: true` to M2. It keeps the original matched fact and sets `revenue_non_usd` on the panel. A selected non-USD fact supplies no intensity under the default. Set `usd_only` to false in a copy of the config and pass it with `--config` to use reported currencies without conversion. The default grouping uses two-digit SIC. The division merge and six-year M3 cohort are sensitivity scenarios. M4 reports both 0-day and 90-day lags using the November 25, 2026 snapshot. Historical case entry timing is NOT VERIFIED. [Review bundle](review_bundle_s4.md) · [Review report schemas](data_dictionary.md#review-scenarios)
+The active build applies `usd_only: true` to M2. It keeps the original matched fact and sets `revenue_non_usd` on the panel. A selected non-USD fact supplies no intensity under the default. Set `usd_only` to false in a copy of the config and pass it with `--config` to use reported currencies without conversion. The default grouping uses two-digit SIC. The division merge is a sensitivity scenario. M3 now defaults to the six-year relaxed cohort. The strict ten-year history rule remains a sensitivity scenario. M4 reports both 0-day and 90-day lags using the November 25, 2026 snapshot. Historical case entry timing is NOT VERIFIED. [Review bundle](review_bundle_s4.md) · [Review report schemas](data_dictionary.md#review-scenarios)
 
 The review CSVs are aggregates and carry an effective scenario hash in each row. M2, M3 and M4 keep their existing technical tables for downstream build operations. The review bundle reports only aggregate counts, shares and dispersion.
 
-The USD-only change affects M2 eligibility in the 2023 formation. The affected issuer-year was outside the primary used groups. The three active signal CSVs match their F6 versions byte for byte. The pre-review replay recreates the F6 output contract and writes to separate paths. The test suite compares those files with the SHA-256 hashes recorded from the F6 commit.
+The USD-only change affects M2 eligibility in the 2023 formation. The affected issuer-year was outside the primary used groups. The active M2 and M4 signal CSVs match their F6 versions byte for byte. The strict M3 sensitivity reproduces the F6 M3 export. The pre-review replay recreates the F6 output contract and writes to separate paths. The test suite compares those files with the SHA-256 hashes recorded from the F6 commit.
 
 ```sh
 make rebuild ARGS='--f6-compat --database /tmp/f6.duckdb --outputs /tmp/f6-outputs'
 POLLUTION_REPLAY_OUTPUTS=/tmp/replay-pollution POLLUTION_F6_OUTPUTS=/tmp/f6-outputs make test-build
 ```
+
+## Phase 3b financial build
+
+The default comparison set is eligible issuers in used two-digit SIC groups with at least ten eligible issuers, using USD revenue and the approved blank-parent fill. The division merge and alternate fill calculations use the same financial rules. The default database stores the no-fill replay in `alternate_fill`, with its own effective config hash in the metadata sidecar. The existing flag can make no fill active and retain the fill-on replay in that schema.
+
+```sh
+make rebuild ARGS='--no-fill --database /tmp/no-fill.duckdb --outputs /tmp/no-fill'
+```
+
+The build reads cached Company Facts and annual filing metadata from cached SEC submissions. The financial cutoff includes filings dated on the formation day. The technical score, benchmark and exited-registrant tables stay in DuckDB. The review exports contain aggregate counts. The five permitted diagnostic observations appear in B5 of the review bundle. [Phase 3b review](review_bundle_3b.md) · [Financial schema](data_dictionary.md#phase-3b-financial-and-survivorship-tables)

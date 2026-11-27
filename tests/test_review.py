@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import os
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -147,10 +148,17 @@ class ReviewBuildTests(unittest.TestCase):
         for name, digest in expected.items():
             with self.subTest(file=name):
                 self.assertEqual(hashlib.sha256((replay / name).read_bytes()).hexdigest(), digest)
-        for name in ("signal_m2.csv", "signal_m3.csv", "signal_m4.csv"):
+        for name in ("signal_m2.csv", "signal_m4.csv"):
             with self.subTest(active_signal=name):
                 active = ROOT / "outputs" / name
                 self.assertEqual(hashlib.sha256(active.read_bytes()).hexdigest(), expected[name])
+        with tempfile.TemporaryDirectory() as tmp, duckdb.connect(
+            str(ROOT / "data/build/pollution.duckdb"), read_only=True
+        ) as db:
+            strict = Path(tmp) / "strict.csv"
+            db.execute("COPY (SELECT * FROM signal_m3_strict ORDER BY formation_date,sic2,cik) TO ? (HEADER)",
+                       [str(strict)])
+            self.assertEqual(hashlib.sha256(strict.read_bytes()).hexdigest(), expected["signal_m3.csv"])
 
     def test_coverage_and_signal_scenarios_reconcile(self):
         with duckdb.connect(str(ROOT / "data/build/pollution.duckdb"), read_only=True) as db:
