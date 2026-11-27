@@ -1,12 +1,18 @@
 {
   "complete": [
-    2
+    2,
+    3
   ],
   "hashes": {
     "2": {
       "headline.csv": "8626e9ea290bb2cb13a853ea5564d42290fbd6c2b7a2f753eda5fce5ca1dec50",
       "market_inputs.csv": "8dec878bf6d4679469cef877d03de8f43c1d1221e4c47b8294c254d7bc073ffe",
       "universe_coverage.csv": "45540eea900707ab90f7f1b13874617f1144907270d6d481a86f15e8bf131336"
+    },
+    "3": {
+      "enforcement_event_windows.csv": "911832ee802939eda6e8985a239fafebecf0491a81d193fe99d984abb1856780",
+      "secondary.csv": "ff3a1f1c29b876fed2d8b479db7e951d4382f0bb89bb384e1fceb9fd5ffb9037",
+      "t5_filings_only.csv": "eb77083a34f94a1cadaf1defe06406f067954fd19f0fd43afa30af0c48cb3f74"
     }
   },
   "inputs": {
@@ -32,7 +38,7 @@
     "lock_tag": "prereg-lock-2026-11-27"
   },
   "tooling_sha256": "fa1950423b62c89480d459f8b05bcfd96c274f16e71a251c73af8f4a5b2b62b0",
-  "updated_utc": "2026-11-27T10:30:47.184542+00:00",
+  "updated_utc": "2026-11-27T10:30:47.347035+00:00",
   "validation": {
     "summary": "Ran 80 tests in 8.313s. All tests passed."
   }
