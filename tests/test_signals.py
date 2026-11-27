@@ -73,7 +73,6 @@ class SignalRuleTests(unittest.TestCase):
         self.assertAlmostEqual(change, math.log(2))
 
     def test_m4_latest_prior_link_snapshot_and_distinct_case(self):
-        self.config["signals"]["echo_and_frs_snapshot_available"] = "2020-01-01"
         self.db.execute("""
             CREATE TABLE reporting_calendar(ry INTEGER, formation_date DATE, availability_date DATE, hold_start DATE, hold_end DATE);
             INSERT INTO reporting_calendar VALUES (2018,'2019-12-31','2019-12-01','2020-01-01','2020-12-31'),
@@ -99,9 +98,10 @@ class SignalRuleTests(unittest.TestCase):
             CREATE TABLE frs_tris(registry_id VARCHAR,trifid VARCHAR);
             INSERT INTO frs_tris VALUES ('reg1','a'),('reg1','b'),('reg2','c');
         """)
-        build_enforcement(self.db, self.config)
+        with self.assertWarnsRegex(UserWarning, "Historical case entry timing is NOT VERIFIED"):
+            build_enforcement(self.db, self.config)
         rows = self.db.sql("""
-            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 ORDER BY date_definition,ry
+            SELECT ry,cik,date_definition,penalty_band,cases,fill_used FROM signal_m4 WHERE m4_entry_lag_days=0 ORDER BY date_definition,ry
         """).fetchall()
         self.assertEqual(rows, [
             (ry, "new", definition, "10000 to under 100000", 1, True)

@@ -37,7 +37,9 @@
     "m3_minimum_reporting_years": 10,
     "m3_minimum_plants": 3,
     "enforcement_lookback_years": 3,
-    "echo_and_frs_snapshot_available": "2026-11-25"
+    "m4_entry_lag_days": 0,
+    "m4_sensitivity_lag_days": 90,
+    "echo_and_frs_snapshot_date": "2026-11-25"
   },
   "raw": {
     "first_ry": 2010,

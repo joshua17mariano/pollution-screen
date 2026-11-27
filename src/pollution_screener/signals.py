@@ -1,11 +1,14 @@
 """Formation-time signals from the issuer-year panel and resolved plant links."""
 
+import warnings
 from datetime import date
+
+from .rules import enforcement_lags
 
 SIGNAL_EXPORTS = {
     "signal_m2": "formation_date, sic2, cik",
     "signal_m3": "formation_date, sic2, cik",
-    "signal_m4": "formation_date, sic2, cik, date_definition, penalty_band",
+    "signal_m4": "formation_date, m4_entry_lag_days, sic2, cik, date_definition, penalty_band",
     "m2_groups_excluded": "formation_date, sic2",
     "signal_group_coverage": "formation_date, signal, sic2",
     "signal_formation_counts": "formation_date, signal",
@@ -100,7 +103,16 @@ def build_same_plant(db, config: dict) -> None:
 
 def build_enforcement(db, config: dict) -> None:
     signals = config["signals"]
-    available = date.fromisoformat(signals["echo_and_frs_snapshot_available"])
+    snapshot = date.fromisoformat(signals["echo_and_frs_snapshot_date"])
+    default_lag, sensitivity_lag = enforcement_lags(config)
+    if db.execute("SELECT min(formation_date) < ? FROM reporting_calendar", [snapshot]).fetchone()[0]:
+        warnings.warn(
+            f"M4 uses the ECHO and FRS snapshot of {snapshot} for earlier formations. "
+            "Historical case entry timing is NOT VERIFIED.",
+            stacklevel=2,
+        )
+    db.execute("CREATE TABLE m4_lag_scenarios(m4_entry_lag_days INTEGER)")
+    db.executemany("INSERT INTO m4_lag_scenarios VALUES (?)", [(default_lag,), (sensitivity_lag,)])
     db.execute("""
         CREATE TABLE enforcement_case_events AS
         WITH dated AS (
@@ -130,11 +142,11 @@ def build_enforcement(db, config: dict) -> None:
                     WHEN p.assessed_penalty>=100000 AND p.assessed_penalty<=1000000 THEN '100000 to 1000000'
                     WHEN p.assessed_penalty>1000000 THEN 'over 1000000'
                     ELSE 'unverified penalty' END AS penalty_band,
-               ?::DATE AS snapshot_available_date
+               ?::DATE AS snapshot_date
         FROM events e JOIN echo_cases c USING(activity_id,case_number)
         LEFT JOIN case_penalty p USING(activity_id,case_number)
         WHERE event_date IS NOT NULL
-    """, [available])
+    """, [snapshot])
     db.execute(f"""
         CREATE TABLE enforcement_case_links AS
         WITH facilities AS (
@@ -149,22 +161,27 @@ def build_enforcement(db, config: dict) -> None:
             FROM events_at_facility e ASOF LEFT JOIN plant_company_links l
                 ON e.trifid=l.trifid AND e.event_year>l.ry
         )
-        SELECT d.*,cal.availability_date AS tri_available_date,
-               greatest(d.event_date,d.snapshot_available_date,cal.availability_date) AS latest_input_date
+        SELECT d.*,cal.availability_date AS tri_available_date
         FROM dated_link d JOIN reporting_calendar cal ON cal.ry=d.linked_ry WHERE d.cik IS NOT NULL;
 
         CREATE TABLE m4_case_formation AS
+        WITH available_links AS (
+            SELECT e.*,l.m4_entry_lag_days,e.event_date+l.m4_entry_lag_days AS case_available_date,
+                   greatest(case_available_date,e.tri_available_date) AS latest_input_date
+            FROM enforcement_case_links e CROSS JOIN m4_lag_scenarios l
+        )
         SELECT f.ry,f.formation_date,e.cik,e.activity_id,e.case_number,e.date_definition,e.event_date,e.penalty_band,
-               min(e.latest_input_date) AS latest_input_date,
-               bool_or(e.fill_used) AS fill_used
-        FROM reporting_calendar f JOIN enforcement_case_links e
-          ON e.event_date<=f.formation_date
-          AND e.event_date>f.formation_date - INTERVAL '{int(signals["enforcement_lookback_years"])} years'
+               e.m4_entry_lag_days,e.snapshot_date,e.case_available_date,
+               min(e.latest_input_date) AS latest_input_date,bool_or(e.fill_used) AS fill_used
+        FROM reporting_calendar f JOIN available_links e
+          ON e.event_date>f.formation_date - INTERVAL '{int(signals["enforcement_lookback_years"])} years'
           AND e.latest_input_date<f.formation_date
-        GROUP BY f.ry,f.formation_date,e.cik,e.activity_id,e.case_number,e.date_definition,e.event_date,e.penalty_band;
+        GROUP BY ALL;
 
         CREATE TABLE signal_m4 AS
-        SELECT c.ry,c.formation_date,f.hold_start,f.hold_end,c.cik,i.sic2,c.date_definition,c.penalty_band,count(*) AS cases,
+        SELECT c.ry,c.formation_date,f.hold_start,f.hold_end,c.cik,i.sic2,c.date_definition,c.penalty_band,
+               c.m4_entry_lag_days,c.snapshot_date,count(*) AS cases,
+               max(c.case_available_date) AS latest_case_available_date,
                max(c.latest_input_date) AS latest_input_date,bool_or(c.fill_used) AS fill_used
         FROM m4_case_formation c JOIN issuer_master i USING(cik) JOIN reporting_calendar f USING(ry,formation_date)
         GROUP BY ALL;

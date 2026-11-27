@@ -11,6 +11,7 @@ def load_config(path: Path) -> dict:
     # The configuration uses JSON syntax, a subset of YAML 1.2.
     config = json.loads(path.read_text())
     reporting_dates(config)
+    enforcement_lags(config)
     return config
 
 
@@ -31,6 +32,14 @@ def reporting_dates(config: dict) -> list[tuple]:
             raise ValueError(f"Formation {formation} must be before hold_start {hold_start} for RY {ry}")
         rows.append((ry, formation, tri_available, hold_start, hold_end))
     return rows
+
+
+def enforcement_lags(config: dict) -> tuple[int, int]:
+    signals = config["signals"]
+    lags = (signals["m4_entry_lag_days"], signals["m4_sensitivity_lag_days"])
+    if any(type(lag) is not int or lag < 0 for lag in lags) or lags[0] == lags[1]:
+        raise ValueError("M4 lag scenarios must be distinct nonnegative integers")
+    return lags
 
 
 def config_hash(config: dict) -> str:

@@ -177,7 +177,7 @@ One earliest observed date per formal case and event definition, with case penal
 | `event_date` | `DATE` | Earliest observed date per case and event definition. |
 | `assessed_penalty` | `DECIMAL(25,4)` | Sum of the recorded federal and state or local assessed amounts when both are numeric and unambiguous. |
 | `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
-| `snapshot_available_date` | `DATE` | Known availability date of the cached ECHO and FRS extracts. |
+| `snapshot_date` | `DATE` | Date of the cached ECHO and FRS snapshot. Historical case entry timing is NOT VERIFIED. |
 
 ### `enforcement_case_links`
 
@@ -191,14 +191,13 @@ One observed event-to-TRIFID edge with resolved prior-year CIK and availability.
 | `event_date` | `DATE` | Earliest observed date per case and event definition. |
 | `assessed_penalty` | `DECIMAL(25,4)` | Sum of the recorded federal and state or local assessed amounts when both are numeric and unambiguous. |
 | `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
-| `snapshot_available_date` | `DATE` | Known availability date of the cached ECHO and FRS extracts. |
+| `snapshot_date` | `DATE` | Date of the cached ECHO and FRS snapshot. Historical case entry timing is NOT VERIFIED. |
 | `trifid` | `VARCHAR` | TRI facility identifier. |
 | `event_year` | `BIGINT` | Calendar year of that event date. |
 | `linked_ry` | `INTEGER` | Most recent plant RY strictly before the event year. |
 | `cik` | `VARCHAR` | SEC Central Index Key, with leading zeros preserved. |
 | `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
 | `tri_available_date` | `DATE` | Availability date of the TRI measure or attributed prior-year link. |
-| `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
 
 ### `fiscal_revenue_choice`
 
@@ -386,9 +385,17 @@ One available same-CIK plant in the six-year window, per formation.
 | `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
 | `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
 
+### `m4_lag_scenarios`
+
+One configured enforcement entry lag per row.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `m4_entry_lag_days` | `INTEGER` | Calendar days added to the event date. |
+
 ### `m4_case_formation`
 
-One date-eligible case per CIK, formation and date definition.
+One date-eligible case per CIK, formation, date definition and lag.
 
 | Column | DuckDB type | Meaning |
 | --- | --- | --- |
@@ -400,6 +407,9 @@ One date-eligible case per CIK, formation and date definition.
 | `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
 | `event_date` | `DATE` | Earliest observed date per case and event definition. |
 | `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `m4_entry_lag_days` | `INTEGER` | Scenario lag in calendar days after the event. |
+| `snapshot_date` | `DATE` | Date of the cached ECHO and FRS snapshot. Historical case entry timing is NOT VERIFIED. |
+| `case_available_date` | `DATE` | Event date plus the scenario entry lag. |
 | `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
 | `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
 
@@ -671,7 +681,7 @@ One eligible fixed-cohort on-site change observation per CIK and formation.
 
 ### `signal_m4`
 
-One dated enforcement count per CIK, formation, event definition and penalty band.
+One dated enforcement count per CIK, formation, event definition, penalty band and lag.
 
 | Column | DuckDB type | Meaning |
 | --- | --- | --- |
@@ -683,6 +693,9 @@ One dated enforcement count per CIK, formation, event definition and penalty ban
 | `sic2` | `VARCHAR` | Two-character SIC industry grouping. |
 | `date_definition` | `VARCHAR` | Settlement entered, settlement lodged or complaint filed. |
 | `penalty_band` | `VARCHAR` | Category from the numeric penalty sum, or unverified penalty. |
+| `m4_entry_lag_days` | `INTEGER` | Scenario lag in calendar days after the event. |
+| `snapshot_date` | `DATE` | Date of the cached ECHO and FRS snapshot. Historical case entry timing is NOT VERIFIED. |
+| `latest_case_available_date` | `DATE` | Latest event-plus-lag date across counted cases. |
 | `cases` | `BIGINT` | Distinct cases for this CIK, date, event definition and penalty band. |
 | `latest_input_date` | `DATE` | Latest relevant input availability date for the signal or its qualifying evidence. |
 | `fill_used` | `BOOLEAN` | At least one selected link used the permitted R5 source, at the table's grain. |
