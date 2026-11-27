@@ -22,7 +22,7 @@ FILES = {
 FIVE = FILES["ff5"][1][:-1]
 
 
-def monthly_factors(raw, expected):
+def monthly_factor_rows(raw, expected):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         members = [entry for entry in archive.namelist() if entry.lower().endswith(".csv")]
         if len(members) != 1:
@@ -45,15 +45,20 @@ def monthly_factors(raw, expected):
         if len(row) != len(expected) + 1:
             raise ValueError("Wrong number of monthly factor columns")
         period = date(int(row[0][:4]), int(row[0][4:]), 1)
-        values = [float(v) for v in row[1:]]
-        if any(not np.isfinite(v) or v in (-99.99, -999, -999.99) for v in values):
-            continue
+        values = [float(v) if v.upper() not in ("", "NA", "N/A") else float("nan") for v in row[1:]]
         if period in result:
             raise ValueError("Duplicate calendar month in factor file")
-        result[period] = dict(zip(columns, (v / 100 for v in values)))
+        result[period] = dict(zip(columns, (
+            v / 100 if np.isfinite(v) and v not in (-99.99, -999, -999.99) else None for v in values
+        )))
     if not columns or not result:
         raise ValueError("Missing expected monthly factor section")
     return result
+
+
+def monthly_factors(raw, expected):
+    return {period: row for period, row in monthly_factor_rows(raw, expected).items()
+            if all(value is not None for value in row.values())}
 
 
 def align_factors(five, momentum, market_months=None):
@@ -80,7 +85,7 @@ def load_real_factors(root, market_months=None, *, fetch=None):
             raw, last_modified = downloader(url)
             return raw, {"url": url, "last_modified": last_modified or "NOT VERIFIED"}
 
-        raw, vintage = cached_blob(cache / filename, pull)
+        raw, vintage = cached_blob(cache / filename, pull, root=root)
         if vintage.get("url") != url:
             raise ValueError("Wrong factor source in cache manifest")
         observations[name] = monthly_factors(raw, columns)

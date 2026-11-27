@@ -31,7 +31,7 @@ class LoaderFixtureTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.repo = Path(scratch.name)
         self.git("init", "-q")
-        for path in ("lock.yaml", "lock_manifest.json"):
+        for path in ("lock.yaml", "lock_manifest.json", ".gitignore"):
             shutil.copyfile(ROOT / path, self.repo / path)
         self.git("add", ".")
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "lock")

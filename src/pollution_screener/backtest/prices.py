@@ -116,7 +116,7 @@ def load_real_prices(root, candidates, *, fetch=None):
 
         filename = digest(ticker.encode()) + ".csv"
         try:
-            raw, meta = cached_blob(cache / filename, pull)
+            raw, meta = cached_blob(cache / filename, pull, root=root)
         except PriceDownloadError:
             errors += 1
             continue
