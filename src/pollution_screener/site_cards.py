@@ -141,7 +141,7 @@ def card_record(row, penalty_counts):
         display_name_changed=display_name != row["name"],
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
         cases_prior_3y=cases, cases_total=sum(cases.values()),
-        financial=financial, flags=flags, held_out_identity_r6=NOT_VERIFIED,
+        financial=financial, flags=flags,
         sec_filings_url=f'https://www.sec.gov/edgar/browse/?CIK={int(row["cik"])}',
         epa_tri_program_url=TRI_PROGRAM,
     )

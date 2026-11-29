@@ -145,7 +145,6 @@
                 "ambiguous_held_out",
                 "derived_operating_income",
                 "shares_fallback",
-                "held_out_identity_r6",
                 "revenue_filing_date",
                 "very_small_reported_total"
               ],
@@ -166,10 +165,6 @@
           "group_size": {
             "minimum": 10,
             "type": "integer"
-          },
-          "held_out_identity_r6": {
-            "const": "NOT VERIFIED",
-            "type": "string"
           },
           "industry_label": {
             "type": "string"
@@ -277,7 +272,6 @@
           "form_a_share",
           "group_key",
           "group_size",
-          "held_out_identity_r6",
           "industry_label",
           "intensity_percentile_in_group",
           "lb_per_million_usd",
