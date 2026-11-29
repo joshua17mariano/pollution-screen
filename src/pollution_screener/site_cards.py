@@ -106,9 +106,11 @@ def card_record(row, penalty_counts):
     for field in ("name", "ticker"):
         if row[field] and EVALUATIVE.search(row[field]):
             row[field] = None
+    bands = POSITION_BANDS[row.pop("group_partition")]
+    position_band = bands[row.pop("group_bucket") - 1]
     return dict(
         row, group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
-        position_band=POSITION_BANDS[row.pop("group_partition")][row.pop("group_bucket") - 1],
+        position_band=position_band,
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
         cases_prior_3y={band: penalty_counts[band] for band in PENALTY_BANDS},
         financial=financial, flags=flags, held_out_identity_r6=NOT_VERIFIED,

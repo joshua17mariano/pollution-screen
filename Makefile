@@ -15,3 +15,7 @@ clean:
 .PHONY: test-build
 test-build:
 	POLLUTION_VERIFY_BUILD=1 $(PYTHON) -m unittest discover -s tests -v
+
+.PHONY: site-data
+site-data:
+	$(PYTHON) -m pollution_screener.site_cli $(ARGS)

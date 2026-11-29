@@ -122,7 +122,21 @@ def results_exports(run):
     return exports
 
 
-def write_exports(exports):
-    DESTINATION.mkdir(parents=True, exist_ok=True)
+def write_exports(exports, destination=DESTINATION):
+    destination.mkdir(parents=True, exist_ok=True)
     for name, payload in exports.items():
-        (DESTINATION / f"{name}.json").write_bytes(json_bytes(payload))
+        (destination / f"{name}.json").write_bytes(json_bytes(payload))
+
+
+def build_exports():
+    from .site_cards import FORMATION, cards_export
+    from .site_support import support_exports
+
+    run = manifest()
+    exports = results_exports(run)
+    coverage = [row for row in exports["coverage_by_formation"]["records"]
+                if row["formation"] == FORMATION]
+    if len(coverage) != 1:
+        raise ValueError("Requested formation is absent or duplicated in frozen coverage")
+    cards = cards_export(run, coverage[0]["comparison_set"])
+    return {**exports, "cards_2025": cards, **support_exports(run, cards)}

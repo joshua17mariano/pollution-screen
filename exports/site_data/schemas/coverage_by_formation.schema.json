@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "S_formation_price_drops": {
+            "type": "integer"
+          },
+          "S_gap_exits": {
+            "type": "integer"
+          },
+          "S_included": {
+            "type": "integer"
+          },
+          "S_priced_at_formation": {
+            "type": "integer"
+          },
+          "S_series_end_exits": {
+            "type": "integer"
+          },
+          "U_formation_price_drops": {
+            "type": "integer"
+          },
+          "U_gap_exits": {
+            "type": "integer"
+          },
+          "U_included": {
+            "type": "integer"
+          },
+          "U_priced_at_formation": {
+            "type": "integer"
+          },
+          "U_series_end_exits": {
+            "type": "integer"
+          },
+          "comparison_set": {
+            "type": "integer"
+          },
+          "data_mode": {
+            "type": "string"
+          },
+          "enforcement_lag_days": {
+            "type": "integer"
+          },
+          "ff5_last_modified": {
+            "type": "string"
+          },
+          "fill_enabled": {
+            "type": "boolean"
+          },
+          "first_formation_year": {
+            "type": "integer"
+          },
+          "first_month": {
+            "type": "string"
+          },
+          "formation": {
+            "type": "string"
+          },
+          "grouping": {
+            "type": "string"
+          },
+          "held_out_by_r6": {
+            "type": "integer"
+          },
+          "last_month": {
+            "type": "string"
+          },
+          "last_return_year": {
+            "type": "integer"
+          },
+          "link_rule": {
+            "type": "string"
+          },
+          "m3_rule": {
+            "type": "string"
+          },
+          "maximum_form_a": {
+            "type": "number"
+          },
+          "minimum_plants": {
+            "type": "integer"
+          },
+          "momentum_last_modified": {
+            "type": "string"
+          },
+          "months": {
+            "type": "integer"
+          },
+          "quintiles": {
+            "type": "boolean"
+          },
+          "r6_flagged_candidate_issuers": {
+            "type": "integer"
+          },
+          "release": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "ticker_holders": {
+            "type": "integer"
+          },
+          "unpriced_no_ticker_or_history": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "S_formation_price_drops",
+          "S_gap_exits",
+          "S_included",
+          "S_priced_at_formation",
+          "S_series_end_exits",
+          "U_formation_price_drops",
+          "U_gap_exits",
+          "U_included",
+          "U_priced_at_formation",
+          "U_series_end_exits",
+          "comparison_set",
+          "data_mode",
+          "enforcement_lag_days",
+          "ff5_last_modified",
+          "fill_enabled",
+          "first_formation_year",
+          "first_month",
+          "formation",
+          "grouping",
+          "held_out_by_r6",
+          "last_month",
+          "last_return_year",
+          "link_rule",
+          "m3_rule",
+          "maximum_form_a",
+          "minimum_plants",
+          "momentum_last_modified",
+          "months",
+          "quintiles",
+          "r6_flagged_candidate_issuers",
+          "release",
+          "scenario",
+          "ticker_holders",
+          "unpriced_no_ticker_or_history"
+        ],
+        "type": "object"
+      },
+      "maxItems": 15,
+      "minItems": 15,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "records",
+    "schema_version",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "coverage_by_formation",
+  "type": "object"
+}
