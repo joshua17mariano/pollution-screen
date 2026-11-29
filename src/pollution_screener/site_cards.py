@@ -6,7 +6,7 @@ import re
 
 import duckdb
 
-from .site_data import NOT_VERIFIED, ROOT, envelope
+from .site_data import FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, envelope
 
 FORMATION = "2025-12-31"
 REPORTING_YEAR = 2024
@@ -168,6 +168,7 @@ def cards_export(run, expected_count):
         raise ValueError("A case belongs to a penalty band outside the card contract")
     return envelope(
         DATABASE.name, db_sha, formation_date=FORMATION, reporting_year=REPORTING_YEAR,
-        fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
+        fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, build_timestamp=FIXUP_TIMESTAMP,
+        industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
         records=[card_record(row, penalties.get(row["cik"], Counter())) for row in rows],
     )

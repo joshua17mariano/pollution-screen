@@ -2,7 +2,7 @@
   "amendment_commit": "4cfed346f4c1994c2581529108e6301b96648128",
   "amendment_sha256": "ccca12b68aef8b60e897b51202946ddcf75d621359e565f3e8cc703cfb35e148",
   "amendment_tag": "prereg-A1-2026-11-27",
-  "build_timestamp": "2026-11-29T10:28:56Z",
+  "build_timestamp": "2026-11-29T10:43:08Z",
   "card_identity_r6": {
     "detail": "Build 4c preserved counts only.",
     "status": "NOT VERIFIED"

@@ -3,7 +3,7 @@
 from collections import Counter
 
 from .site_cards import SIC_SOURCE, SIC_TITLES
-from .site_data import ANALYSIS, NOT_VERIFIED, ROOT, digest, envelope
+from .site_data import ANALYSIS, FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, digest, envelope
 
 # Commit that publishes the completed Build 4c manifest and final checkpoint.
 PIPELINE_COMMIT = "7a29ccb438c572100a5f8f7a6a98e6dd59477b46"
@@ -86,7 +86,8 @@ def support_exports(run, cards):
         raise ValueError("Configuration differs from the committed analysis manifest")
     manifest_sha = digest((ANALYSIS / "run_manifest.json").read_bytes())
     provenance = envelope(
-        "run_manifest.json", manifest_sha, **run["tags"], pipeline_commit=PIPELINE_COMMIT,
+        "run_manifest.json", manifest_sha, build_timestamp=FIXUP_TIMESTAMP, **run["tags"],
+        pipeline_commit=PIPELINE_COMMIT,
         config_sha256=inputs["config_sha256"], config_file_sha256=inputs["config_file_sha256"],
         data_vintages=dict(
             tri_file_vintage=dict(reporting_year=2024, basic_plus_update_date="2025-11-17",
@@ -109,6 +110,6 @@ def support_exports(run, cards):
         "sources": envelope("run_manifest.json", manifest_sha, records=[
             dict(name=name, url=url, supplies=supplies, terms_url=terms_url, terms_note=note)
             for name, url, supplies, terms_url, note in SOURCES]),
-        "glossary": envelope("lock.yaml", run["tags"]["lock_sha256"], records=[
+        "glossary": envelope("lock.yaml", run["tags"]["lock_sha256"], build_timestamp=FIXUP_TIMESTAMP, records=[
             dict(term=term, definition=text) for term, text in GLOSSARY.items()]),
     }

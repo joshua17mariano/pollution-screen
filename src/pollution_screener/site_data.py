@@ -15,6 +15,7 @@ DESTINATION = ROOT / "exports/site_data"
 SCHEMA_VERSION = "1.0.0"
 # Fixed release timestamp so another checkout can reproduce the same bytes.
 BUILD_TIMESTAMP = "2026-11-29T10:28:56Z"
+FIXUP_TIMESTAMP = "2026-11-29T10:43:08Z"
 NOT_VERIFIED = "NOT VERIFIED"
 PLACEBO_EXPORT = "placebo_draws"
 PLACEBO_EXPORT_SHA256 = "8a607a6b69247eb79018ae8c5f964ec4f099d8285fca0b0a3726528daae1eb8f"
@@ -67,9 +68,10 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode()
 
 
-def envelope(source, source_sha256, *, schema_version=SCHEMA_VERSION, **fields):
+def envelope(source, source_sha256, *, schema_version=SCHEMA_VERSION,
+             build_timestamp=BUILD_TIMESTAMP, **fields):
     return dict(schema_version=schema_version, source_file=source, source_sha256=source_sha256,
-                build_timestamp=BUILD_TIMESTAMP, **fields)
+                build_timestamp=build_timestamp, **fields)
 
 
 def manifest():

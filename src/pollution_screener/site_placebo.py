@@ -107,10 +107,8 @@ def replay():
     if errors:
         raise ValueError("\n".join(errors))
 
-    payload = envelope(summary["source_file"], summary["source_sha256"],
-                       seed=PLACEBO_SEED, records=rows)
-    payload["build_timestamp"] = REPLAY_TIMESTAMP
-    return payload
+    return envelope(summary["source_file"], summary["source_sha256"],
+                    build_timestamp=REPLAY_TIMESTAMP, seed=PLACEBO_SEED, records=rows)
 
 
 if __name__ == "__main__":

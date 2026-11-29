@@ -8,8 +8,14 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from pollution_screener.site_cards import CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS
+import duckdb
+import numpy as np
+
+from pollution_screener.site_cards import (
+    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, company_display_name,
+)
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
+from pollution_screener.site_placebo import differences
 from pollution_screener.site_validation import EXPORT_NAMES, load_schemas, validate_directory, validate_exports
 
 
@@ -85,6 +91,84 @@ class SiteDataTests(unittest.TestCase):
                     filename = f"{name}.json"
                     self.assertTrue((output / filename).read_bytes() == (DESTINATION / filename).read_bytes(),
                                     name)
+
+    @unittest.skipUnless(DATABASE.is_file(), "Frozen offline database unavailable")
+    def test_financial_percentile_coverage_matches_source(self):
+        records = self.exports["cards_2025"]["records"]
+        with duckdb.connect(str(DATABASE), read_only=True) as db:
+            scored = {cik for (cik,) in db.execute("""
+                SELECT cik FROM financial_score
+                WHERE formation_date = ? AND grouping = 'primary' AND fill_enabled AND score IS NOT NULL
+            """, [FORMATION]).fetchall()}
+        published = {r["cik"] for r in records if r["financial"]["score_percentile_in_group"] is not None}
+        self.assertEqual(len(scored), 350)
+        self.assertTrue(published == scored, "Published score membership differs from source")
+        self.assertTrue(all(0 <= r["financial"]["score_percentile_in_group"] <= 100
+                            for r in records if r["cik"] in published))
+
+    def test_financial_reason_codes_match_coverage(self):
+        reason_counts = {}
+        for card in self.exports["cards_2025"]["records"]:
+            financial = card["financial"]
+            reason = financial["score_percentile_reason"]
+            self.assertIn(reason, {None, "missing_metric", "insufficient_scored_peers"})
+            self.assertEqual(financial["score_percentile_in_group"] is None, reason is not None)
+            reason_counts[reason] = reason_counts.get(reason, 0) + 1
+        self.assertEqual(reason_counts, {None: 350, "missing_metric": 32})
+
+    @unittest.skipUnless(DATABASE.is_file(), "Frozen offline database unavailable")
+    def test_source_name_is_present_and_exact(self):
+        with duckdb.connect(str(DATABASE), read_only=True) as db:
+            expected = dict(db.execute("""
+                SELECT cik, issuer FROM signal_m2 JOIN issuer_master USING (cik)
+                WHERE formation_date = ?
+            """, [FORMATION]).fetchall())
+        actual = {r["cik"]: r["name"] for r in self.exports["cards_2025"]["records"]}
+        self.assertTrue(all(actual.values()), "A card is missing its source name")
+        self.assertTrue(actual == expected, "Published names differ from the cached SEC names")
+
+    def test_display_name_fixtures(self):
+        examples = (
+            ("ONEOK INC", "OKE", "ONEOK Inc"),
+            ("AAR CORP", "AIR", "AAR Corp"),
+            ("DANAHER CORP /DE/", "DHR", "Danaher Corp"),
+            ("CLEAN SERVICES INC /NEW/", None, "Clean Services Inc"),
+            ("Clean Services Inc /DE/", None, "Clean Services Inc"),
+            ("ABCD SYSTEMS LLC", "ABCD", "ABCD Systems LLC"),
+        )
+        for source, ticker, expected in examples:
+            self.assertEqual(company_display_name(source, ticker), expected)
+        for card in self.exports["cards_2025"]["records"]:
+            self.assertEqual(card["display_name_changed"], card["display_name"] != card["name"])
+
+    def test_cases_total_matches_relabelled_bands(self):
+        for card in self.exports["cards_2025"]["records"]:
+            cases = card["cases_prior_3y"]
+            self.assertNotIn("zero", cases)
+            self.assertIn("no penalty assessed", cases)
+            self.assertEqual(card["cases_total"], sum(cases.values()))
+
+    def test_small_reported_total_uses_unrounded_pounds(self):
+        cards = self.exports["cards_2025"]["records"]
+        self.assertTrue(any(row["onsite_lb"] < 1 for row in cards))
+        for row in cards:
+            self.assertEqual("very_small_reported_total" in row["flags"], row["onsite_lb"] < 1)
+
+    def test_identity_holdout_is_not_an_issuer_field(self):
+        for row in self.exports["cards_2025"]["records"]:
+            self.assertNotIn("held_out_identity_r6", row)
+            self.assertNotIn("held_out_identity_r6", row["flags"])
+        self.assertEqual(self.exports["provenance"]["card_identity_r6"]["status"], "NOT VERIFIED")
+
+    def test_placebo_draws_match_the_locked_summary(self):
+        exported = self.exports["placebo_draws"]
+        summary = self.exports["placebo_summary"]
+        self.assertEqual(exported["source_sha256"], summary["source_sha256"])
+        for expected in summary["records"]:
+            rows = [r for r in exported["records"] if r["fill_enabled"] == expected["fill_enabled"]]
+            self.assertEqual(exported["seed"], expected["seed"])
+            self.assertEqual([r["draw"] for r in rows], list(range(1, 1001)))
+            self.assertEqual(differences(np.array([r["annual_alpha_pct"] for r in rows]), expected), [])
 
     def test_headline_numbers_equal_source_decimals(self):
         headline = json.loads((DESTINATION / "results_headline.json").read_bytes(), parse_float=Decimal)
