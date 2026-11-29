@@ -1,0 +1,143 @@
+"""Project the public regulatory cards from the existing, read-only database."""
+
+from collections import Counter
+from hashlib import file_digest
+import re
+
+import duckdb
+
+from .site_data import NOT_VERIFIED, ROOT, envelope
+
+FORMATION = "2025-12-31"
+REPORTING_YEAR = 2024
+CARD_COUNT = 382
+DATABASE = ROOT / "data/build/pollution.duckdb"
+TRI_PROGRAM = "https://www.epa.gov/toxics-release-inventory-tri-program"
+SIC_SOURCE = "https://www.osha.gov/data/sic-manual"
+# Standard SIC major group titles. The SEC's exact two-digit wording is unverified.
+SIC_TITLES = {
+    "20": "Food and Kindred Products",
+    "26": "Paper and Allied Products",
+    "28": "Chemicals and Allied Products",
+    "29": "Petroleum Refining and Related Industries",
+    "33": "Primary Metal Industries",
+    "34": "Fabricated Metal Products, Except Machinery and Transportation Equipment",
+    "35": "Industrial and Commercial Machinery and Computer Equipment",
+    "36": "Electronic and Other Electrical Equipment and Components, Except Computer Equipment",
+    "37": "Transportation Equipment",
+    "38": "Measuring, Analyzing, and Controlling Instruments; Photographic, Medical and Optical Goods; Watches and Clocks",
+    "49": "Electric, Gas, and Sanitary Services",
+    "51": "Wholesale Trade, Nondurable Goods",
+}
+PENALTY_BANDS = ("zero", "under 10000", "10000 to under 100000",
+                 "100000 to 1000000", "over 1000000")
+POSITION_BANDS = {
+    "tercile": ("lowest third", "middle third", "highest third"),
+    "half": ("lower half", "upper half"),
+}
+EVALUATIVE = re.compile(r"\b(?:polluter|offender|clean|dirty|good|bad|best|worst)\b", re.IGNORECASE)
+
+CARD_QUERY = """
+WITH intensity AS (
+    SELECT m.*,
+        100.0 * (rank() OVER (PARTITION BY sic2 ORDER BY log_intensity) - 1
+               + (count(*) OVER (PARTITION BY sic2, log_intensity) - 1) / 2.0)
+            / (group_size - 1) AS intensity_percentile_in_group
+    FROM signal_m2 m WHERE m.formation_date = ? AND m.ry = ?
+), scores AS (
+    SELECT cik, group_key,
+        100.0 * (rank() OVER (PARTITION BY group_key ORDER BY score) - 1
+               + (count(*) OVER (PARTITION BY group_key, score) - 1) / 2.0)
+            / nullif(scored_group_size - 1, 0) AS score_percentile_in_group
+    FROM financial_score WHERE formation_date = ? AND grouping = 'primary' AND fill_enabled
+), latest_revenue AS (
+    SELECT cik, fiscal_year, accession
+    FROM sec_revenue_facts WHERE fiscal_year = ? AND cast(filed AS DATE) < ?
+    QUALIFY row_number() OVER (PARTITION BY cik, fiscal_year
+        ORDER BY cast(filed AS DATE) DESC, accession) = 1
+), tickers AS (
+    SELECT cik, CASE WHEN count(DISTINCT ticker) = 1 THEN min(ticker) END AS ticker
+    FROM sec_submission_tickers GROUP BY cik
+)
+SELECT m.cik, i.issuer AS name, t.ticker, m.sic2, m.group_size, m.ry AS reporting_year,
+       m.group_partition, m.group_bucket, m.intensity_percentile_in_group, m.fill_used,
+       p.onsite_lb::DOUBLE AS onsite_lb, p.revenue AS revenue_usd, 1000000 * p.intensity AS lb_per_million_usd,
+       p.plant_count AS plants, p.form_a_share,
+       p.fill_used_plant_year_count AS fill_used_plant_years, p.ambiguous_plant_years_held_out,
+       p.revenue_accession <> r.accession AS revenue_filing_date_flag,
+       s.qualifying_plants, s.log_change AS log_ratio, f.score_percentile_in_group,
+       CASE WHEN fm.cik IS NULL THEN 'NOT VERIFIED'
+            WHEN f.cik IS NOT NULL AND f.score_percentile_in_group IS NULL THEN 'insufficient_scored_peers'
+            WHEN f.cik IS NULL AND (fm.a5 IS NULL OR fm.a6 IS NULL OR fm.a7 IS NULL
+                 OR fm.a8 IS NULL OR fm.a9 IS NULL OR fm.a10 IS NULL) THEN 'missing_metric'
+            WHEN f.cik IS NULL THEN 'insufficient_scored_peers'
+       END AS score_percentile_reason,
+       fm.operating_income_derived, fm.fallback_shares AS shares_fallback, fm.staleness_months,
+       a.zdp IS NOT NULL AS altman_covered
+FROM intensity m
+JOIN issuer_master i USING (cik)
+JOIN issuer_year p USING (cik, ry, formation_date)
+LEFT JOIN tickers t USING (cik)
+LEFT JOIN latest_revenue r ON r.cik = m.cik AND r.fiscal_year = m.ry
+LEFT JOIN signal_m3 s USING (cik, ry, formation_date)
+LEFT JOIN scores f ON f.cik = m.cik AND f.group_key = m.sic2
+LEFT JOIN financial_metrics fm USING (cik, ry, formation_date)
+LEFT JOIN altman_zdp a USING (cik, ry, formation_date)
+ORDER BY m.cik
+"""
+
+
+def card_record(row, penalty_counts):
+    log_ratio = row.pop("log_ratio")
+    qualifying_plants = row.pop("qualifying_plants")
+    direction = None
+    if log_ratio:
+        direction = "increase" if log_ratio > 0 else "decrease"
+    financial = {key: row.pop(key) for key in (
+        "score_percentile_in_group", "score_percentile_reason", "operating_income_derived",
+        "shares_fallback", "staleness_months", "altman_covered")}
+    flags = [key for key, value in (
+        ("fill_used", row.pop("fill_used")),
+        ("ambiguous_held_out", row["ambiguous_plant_years_held_out"]),
+        ("derived_operating_income", financial["operating_income_derived"]),
+        ("shares_fallback", financial["shares_fallback"]),
+        ("revenue_filing_date", row.pop("revenue_filing_date_flag")),
+    ) if value]
+    for field in ("name", "ticker"):
+        if row[field] and EVALUATIVE.search(row[field]):
+            row[field] = None
+    return dict(
+        row, group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
+        position_band=POSITION_BANDS[row.pop("group_partition")][row.pop("group_bucket") - 1],
+        same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
+        cases_prior_3y={band: penalty_counts[band] for band in PENALTY_BANDS},
+        financial=financial, flags=flags, held_out_identity_r6=NOT_VERIFIED,
+        sec_filings_url=f'https://www.sec.gov/edgar/browse/?CIK={int(row["cik"])}',
+        epa_tri_program_url=TRI_PROGRAM,
+    )
+
+
+def cards_export(run, expected_count):
+    with DATABASE.open("rb") as db_file:
+        db_sha = file_digest(db_file, "sha256").hexdigest()
+    if db_sha != run["inputs"]["pollution_database_sha256"]:
+        raise ValueError("Read-only database differs from frozen Build 4c input")
+    with duckdb.connect(str(DATABASE), read_only=True) as db:
+        result = db.execute(CARD_QUERY, [FORMATION, REPORTING_YEAR, FORMATION, REPORTING_YEAR, FORMATION])
+        columns = [col[0] for col in result.description]
+        rows = [dict(zip(columns, values)) for values in result.fetchall()]
+        penalties = {}
+        for cik, band, cases in db.execute("""
+            SELECT cik, penalty_band, cases FROM signal_m4
+            WHERE formation_date = ? AND date_definition = 'settlement entered' AND m4_entry_lag_days = 0
+        """, [FORMATION]).fetchall():
+            penalties.setdefault(cik, Counter())[band] += cases
+    if expected_count != CARD_COUNT or len(rows) != expected_count or len({r["cik"] for r in rows}) != expected_count:
+        raise ValueError("Card population does not reconcile to frozen comparison coverage")
+    if any(set(penalties.get(row["cik"], {})) - set(PENALTY_BANDS) for row in rows):
+        raise ValueError("A case belongs to a penalty band outside the card contract")
+    return envelope(
+        DATABASE.name, db_sha, formation_date=FORMATION, reporting_year=REPORTING_YEAR,
+        fill_enabled=True, industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
+        records=[card_record(row, penalties.get(row["cik"], Counter())) for row in rows],
+    )
