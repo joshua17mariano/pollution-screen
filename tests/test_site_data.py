@@ -1,5 +1,6 @@
 """Check the frozen 5a export contract and the offline projection."""
 
+from collections import Counter
 import copy
 import csv
 from decimal import Decimal
@@ -15,7 +16,10 @@ from pollution_screener.site_cards import (
     CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS,
 )
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
-from pollution_screener.site_names import company_display_name
+from pollution_screener.site_names import (
+    APPROVED_ACRONYMS, DISPLAY_NAME_OVERRIDES, TOKEN, company_display_name, normalize_display_name,
+    require_unique_override_matches,
+)
 from pollution_screener.site_placebo import differences
 from pollution_screener.site_validation import EXPORT_NAMES, load_schemas, validate_directory, validate_exports
 
@@ -141,6 +145,49 @@ class SiteDataTests(unittest.TestCase):
             self.assertEqual(company_display_name(source), expected)
         for card in self.exports["cards_2025"]["records"]:
             self.assertEqual(card["display_name_changed"], card["display_name"] != card["name"])
+
+    def test_display_names_have_no_slash_or_double_space(self):
+        names = (row["display_name"] for row in self.exports["cards_2025"]["records"])
+        self.assertTrue(all("/" not in name and "  " not in name for name in names))
+
+    def test_caps_require_an_approved_acronym_or_exact_spelling(self):
+        for row in self.exports["cards_2025"]["records"]:
+            source = row["name"]
+            if source in DISPLAY_NAME_OVERRIDES:
+                self.assertTrue(row["display_name"] == DISPLAY_NAME_OVERRIDES[source],
+                                "An override spelling was changed")
+            allowed = APPROVED_ACRONYMS | ({"PLC"} if "PLC" in TOKEN.findall(source) else set())
+            normalized = normalize_display_name(source)
+            for token in TOKEN.findall(normalized):
+                if token.isupper() and sum(char.isalpha() for char in token) >= 2:
+                    self.assertTrue(token in allowed, "Unexpected uppercase token in normalized name")
+
+    def test_each_override_matches_exactly_one_card(self):
+        rows = self.exports["cards_2025"]["records"]
+        counts = Counter(row["name"] for row in rows)
+        self.assertEqual(len(DISPLAY_NAME_OVERRIDES), 33)
+        self.assertTrue(all(counts[key] == 1 for key in DISPLAY_NAME_OVERRIDES))
+        by_name = {row["name"]: row for row in rows}
+        override_row = by_name[next(iter(DISPLAY_NAME_OVERRIDES))]
+        for invalid in ([row for row in rows if row is not override_row], [*rows, override_row]):
+            with self.assertRaisesRegex(ValueError, "1 display name override"):
+                require_unique_override_matches(invalid)
+
+    def test_display_name_override_and_mixed_case_fixtures(self):
+        examples = (
+            ("SEALED AIR CORP/DE", "Sealed Air Corp"),
+            ("PLUG POWER INC", "Plug Power Inc"),
+            ("DOW INC.", "Dow Inc."),
+            ("AMETEK INC/", "AMETEK, Inc."),
+            ("ONEOK INC /NEW/", "ONEOK Inc"),
+            ("Huntsman CORP", "Huntsman Corp"),
+            ("PROCTER & GAMBLE Co", "Procter & Gamble Co"),
+            ("DONALDSON Co INC", "Donaldson Co Inc"),
+            ("EXAMPLE HOLDINGS PLC /OR/", "Example Holdings PLC"),
+            ("EXAMPLE HOLDINGS plc", "Example Holdings plc"),
+        )
+        for name, expected in examples:
+            self.assertEqual(company_display_name(name), expected)
 
     def test_cases_total_matches_relabelled_bands(self):
         for card in self.exports["cards_2025"]["records"]:
