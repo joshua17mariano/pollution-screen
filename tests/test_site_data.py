@@ -165,7 +165,7 @@ class SiteDataTests(unittest.TestCase):
     def test_each_override_matches_exactly_one_card(self):
         rows = self.exports["cards_2025"]["records"]
         counts = Counter(row["name"] for row in rows)
-        self.assertEqual(len(DISPLAY_NAME_OVERRIDES), 33)
+        self.assertEqual(len(DISPLAY_NAME_OVERRIDES), 34)
         self.assertTrue(all(counts[key] == 1 for key in DISPLAY_NAME_OVERRIDES))
         by_name = {row["name"]: row for row in rows}
         override_row = by_name[next(iter(DISPLAY_NAME_OVERRIDES))]
@@ -188,6 +188,15 @@ class SiteDataTests(unittest.TestCase):
         )
         for name, expected in examples:
             self.assertEqual(company_display_name(name), expected)
+
+    def test_possessive_s_stays_lowercase(self):
+        for source, expected in (
+            ("EXAMPLE'S CORP", "Example's Corp"),
+            ("Example’s Corp", "Example’s Corp"),
+            ("EXAMPLE’S CORP", "Example’s Corp"),
+        ):
+            self.assertEqual(normalize_display_name(source), expected)
+        self.assertEqual(company_display_name("CAMPBELL'S Co"), "Campbell's Co")
 
     def test_cases_total_matches_relabelled_bands(self):
         for card in self.exports["cards_2025"]["records"]:

@@ -19,6 +19,8 @@ def normalize_display_name(name):
 
     def display_word(match):
         word = match.group()
+        if word in {"s", "S"} and match.start() and shortened[match.start() - 1] in "'’":
+            return "s"
         if word.upper() in LEGAL_SUFFIXES:
             return LEGAL_SUFFIXES[word.upper()]
         if word == "PLC" or word in APPROVED_ACRONYMS or not word.isupper():
