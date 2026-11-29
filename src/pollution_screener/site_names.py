@@ -1,5 +1,7 @@
 """Deterministic display formatting for the cached company card names."""
 
+from collections import Counter
+import csv
 from pathlib import Path
 import re
 
@@ -11,7 +13,7 @@ TOKEN = re.compile(r"[^\W_]+")
 LEGAL_SUFFIXES = {"INC": "Inc", "CORP": "Corp", "CO": "Co"}
 
 
-def company_display_name(name):
+def normalize_display_name(name):
     shortened = FILING_SUFFIX.sub("", name)
     shortened = " ".join(shortened.replace("/", " ").split())
 
@@ -24,3 +26,29 @@ def company_display_name(name):
         return word.title()
 
     return TOKEN.sub(display_word, shortened)
+
+
+def load_overrides():
+    overrides = {}
+    with (SOURCE_DIR / "display_name_overrides.tsv").open(encoding="utf-8", newline="") as source:
+        for name, display in csv.reader(source, delimiter="\t"):
+            if not name or not display or name in overrides:
+                raise ValueError("Display name overrides require unique, nonempty source keys and values")
+            overrides[name] = display
+    return overrides
+
+
+DISPLAY_NAME_OVERRIDES = load_overrides()
+
+
+def require_unique_override_matches(cards):
+    counts = Counter(card["name"] for card in cards)
+    invalid_count = sum(counts[name] != 1 for name in DISPLAY_NAME_OVERRIDES)
+    if invalid_count:
+        raise ValueError(f"{invalid_count} display name override keys lack exactly one card")
+
+
+def company_display_name(name):
+    if name in DISPLAY_NAME_OVERRIDES:
+        return DISPLAY_NAME_OVERRIDES[name]
+    return normalize_display_name(name)

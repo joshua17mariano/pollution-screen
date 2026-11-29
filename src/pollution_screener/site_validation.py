@@ -10,7 +10,7 @@ from .site_cards import (
 from .site_data import (
     DESTINATION, PLACEBO_EXPORT, RESULTS, SCHEMA_VERSION, approved_placebo_draws, manifest, results_exports,
 )
-from .site_names import company_display_name
+from .site_names import company_display_name, require_unique_override_matches
 from .site_support import support_exports
 
 EXPORT_NAMES = set(RESULTS) | {PLACEBO_EXPORT, "cards_2025", "industries", "provenance", "sources", "glossary"}
@@ -101,6 +101,7 @@ def validate_exports(exports, schemas, run=None):
     rows = cards["records"]
     if len({row["cik"] for row in rows}) != CARD_COUNT:
         raise ValueError("Duplicate or missing card identifier")
+    require_unique_override_matches(rows)
     for row in rows:
         display_name = company_display_name(row["name"])
         if row["display_name"] != display_name or row["display_name_changed"] != (display_name != row["name"]):

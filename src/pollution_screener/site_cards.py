@@ -7,7 +7,7 @@ import re
 import duckdb
 
 from .site_data import FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, envelope
-from .site_names import company_display_name
+from .site_names import company_display_name, require_unique_override_matches
 
 FORMATION = "2025-12-31"
 REPORTING_YEAR = 2024
@@ -146,6 +146,7 @@ def cards_export(run, expected_count):
         raise ValueError("Card population does not reconcile to frozen comparison coverage")
     if any(set(penalties.get(row["cik"], {})) - set(PENALTY_BANDS) for row in rows):
         raise ValueError("A case belongs to a penalty band outside the card contract")
+    require_unique_override_matches(rows)
     return envelope(
         DATABASE.name, db_sha, formation_date=FORMATION, reporting_year=REPORTING_YEAR,
         fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, build_timestamp=FIXUP_TIMESTAMP,
