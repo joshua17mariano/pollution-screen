@@ -26,6 +26,10 @@
       "term": "same-plant change"
     },
     {
+      "definition": "Cases with a settlement entered in the prior three years are counted by assessed penalty in dollars. No penalty assessed is the zero-dollar band. Cases total is the sum across the bands.",
+      "term": "enforcement penalty bands"
+    },
+    {
       "definition": "December 31 of the year after the TRI reporting year. The holding period covers the following calendar year.",
       "term": "formation"
     },

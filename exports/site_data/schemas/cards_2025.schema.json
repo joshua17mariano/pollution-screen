@@ -36,6 +36,10 @@
                 "minimum": 0,
                 "type": "integer"
               },
+              "no penalty assessed": {
+                "minimum": 0,
+                "type": "integer"
+              },
               "over 1000000": {
                 "minimum": 0,
                 "type": "integer"
@@ -43,20 +47,21 @@
               "under 10000": {
                 "minimum": 0,
                 "type": "integer"
-              },
-              "zero": {
-                "minimum": 0,
-                "type": "integer"
               }
             },
             "required": [
               "10000 to under 100000",
               "100000 to 1000000",
+              "no penalty assessed",
               "over 1000000",
-              "under 10000",
-              "zero"
+              "under 10000"
             ],
             "type": "object"
+          },
+          "cases_total": {
+            "description": "Sum of cases_prior_3y bands.",
+            "minimum": 0,
+            "type": "integer"
           },
           "cik": {
             "pattern": "^[0-9]{10}$",
@@ -260,6 +265,7 @@
         "required": [
           "ambiguous_plant_years_held_out",
           "cases_prior_3y",
+          "cases_total",
           "cik",
           "display_name",
           "display_name_changed",
@@ -296,7 +302,7 @@
       "type": "integer"
     },
     "schema_version": {
-      "const": "1.0.0",
+      "const": "2.0.0",
       "type": "string"
     },
     "sec_two_digit_sic_labels": {

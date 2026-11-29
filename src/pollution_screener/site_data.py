@@ -65,8 +65,8 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode()
 
 
-def envelope(source, source_sha256, **fields):
-    return dict(schema_version=SCHEMA_VERSION, source_file=source, source_sha256=source_sha256,
+def envelope(source, source_sha256, *, schema_version=SCHEMA_VERSION, **fields):
+    return dict(schema_version=schema_version, source_file=source, source_sha256=source_sha256,
                 build_timestamp=BUILD_TIMESTAMP, **fields)
 
 

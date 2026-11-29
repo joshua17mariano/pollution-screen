@@ -4,7 +4,9 @@ import json
 import math
 import re
 
-from .site_cards import CARD_COUNT, EVALUATIVE, FORMATION, POSITION_BANDS, company_display_name
+from .site_cards import (
+    CARD_COUNT, CARD_SCHEMA_VERSION, EVALUATIVE, FORMATION, POSITION_BANDS, company_display_name,
+)
 from .site_data import DESTINATION, RESULTS, SCHEMA_VERSION, manifest, results_exports
 from .site_support import support_exports
 
@@ -86,7 +88,8 @@ def validate_exports(exports, schemas, run=None):
     for name, value in exports.items():
         validate_content(value, name)
         validate_schema(value, schemas[name], name)
-        if value["schema_version"] != SCHEMA_VERSION:
+        version = CARD_SCHEMA_VERSION if name == "cards_2025" else SCHEMA_VERSION
+        if value["schema_version"] != version:
             raise ValueError(f"{name}: schema version")
         if name in FIXED_RECORD_COUNTS and len(value["records"]) != FIXED_RECORD_COUNTS[name]:
             raise ValueError(f"{name}: record count")
@@ -102,6 +105,8 @@ def validate_exports(exports, schemas, run=None):
         partition = "half" if row["group_size"] <= 11 else "tercile"
         if row["position_band"] not in POSITION_BANDS[partition]:
             raise ValueError("Position band differs from group size")
+        if row["cases_total"] != sum(row["cases_prior_3y"].values()):
+            raise ValueError("Case total differs from the penalty band sum")
         financial = row["financial"]
         if (financial["score_percentile_in_group"] is None) != (financial["score_percentile_reason"] is not None):
             raise ValueError("Financial score and reason do not agree")

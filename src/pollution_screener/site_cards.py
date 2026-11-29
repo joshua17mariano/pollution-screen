@@ -11,6 +11,7 @@ from .site_data import NOT_VERIFIED, ROOT, envelope
 FORMATION = "2025-12-31"
 REPORTING_YEAR = 2024
 CARD_COUNT = 382
+CARD_SCHEMA_VERSION = "2.0.0"
 DATABASE = ROOT / "data/build/pollution.duckdb"
 TRI_PROGRAM = "https://www.epa.gov/toxics-release-inventory-tri-program"
 SIC_SOURCE = "https://www.osha.gov/data/sic-manual"
@@ -129,6 +130,8 @@ def card_record(row, penalty_counts):
     if row["ticker"] and EVALUATIVE.search(row["ticker"]):
         row["ticker"] = None
     display_name = company_display_name(row["name"], row["ticker"])
+    cases = {("no penalty assessed" if band == "zero" else band): penalty_counts[band]
+             for band in PENALTY_BANDS}
     bands = POSITION_BANDS[row.pop("group_partition")]
     position_band = bands[row.pop("group_bucket") - 1]
     return dict(
@@ -136,7 +139,7 @@ def card_record(row, penalty_counts):
         position_band=position_band, display_name=display_name,
         display_name_changed=display_name != row["name"],
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
-        cases_prior_3y={band: penalty_counts[band] for band in PENALTY_BANDS},
+        cases_prior_3y=cases, cases_total=sum(cases.values()),
         financial=financial, flags=flags, held_out_identity_r6=NOT_VERIFIED,
         sec_filings_url=f'https://www.sec.gov/edgar/browse/?CIK={int(row["cik"])}',
         epa_tri_program_url=TRI_PROGRAM,
@@ -164,6 +167,6 @@ def cards_export(run, expected_count):
         raise ValueError("A case belongs to a penalty band outside the card contract")
     return envelope(
         DATABASE.name, db_sha, formation_date=FORMATION, reporting_year=REPORTING_YEAR,
-        fill_enabled=True, industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
+        fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
         records=[card_record(row, penalties.get(row["cik"], Counter())) for row in rows],
     )

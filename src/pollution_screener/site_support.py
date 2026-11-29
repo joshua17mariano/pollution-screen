@@ -51,6 +51,9 @@ GLOSSARY = {
                      "Groups of at least 12 use thirds.",
     "same-plant change": "Natural log of the ratio of mean on-site pounds in 2022 to 2024 "
                          "to mean pounds in 2019 to 2021 for the same qualifying plants.",
+    "enforcement penalty bands": "Cases with a settlement entered in the prior three years are "
+                                 "counted by assessed penalty in dollars. No penalty assessed is the "
+                                 "zero-dollar band. Cases total is the sum across the bands.",
     "formation": "December 31 of the year after the TRI reporting year. "
                  "The holding period covers the following calendar year.",
     "alpha": "The regression intercept after accounting for the stated factors, expressed here "
