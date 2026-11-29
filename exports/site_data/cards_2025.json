@@ -62,8 +62,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 96.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -107,8 +107,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.89285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -150,8 +150,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 77.77777777777777,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -195,8 +195,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 94.11764705882354,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -241,8 +241,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -286,8 +286,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 12.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -331,8 +331,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 4.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -374,8 +374,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 80.55555555555556,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 13
       },
@@ -417,8 +417,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 5.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -463,8 +463,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 23.80952380952381,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -551,8 +551,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 68.18181818181819,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 22
       },
@@ -596,8 +596,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 93.93939393939394,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -641,8 +641,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 87.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -727,8 +727,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 9.090909090909092,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -770,8 +770,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 36.36363636363637,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -813,8 +813,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 48.484848484848484,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -856,8 +856,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -901,8 +901,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 64.28571428571429,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -946,8 +946,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 16.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -991,8 +991,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.89285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -1034,8 +1034,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 17
       },
@@ -1077,8 +1077,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 52.94117647058823,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -1120,8 +1120,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 68.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1165,8 +1165,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.285714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -1211,8 +1211,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 77.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1256,8 +1256,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 80.35714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1299,8 +1299,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 64.70588235294117,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 16
       },
@@ -1345,8 +1345,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 35.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 19
       },
@@ -1390,8 +1390,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1435,8 +1435,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 47.05882352941177,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1480,8 +1480,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 97.22222222222223,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1523,8 +1523,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 38.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1568,8 +1568,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1611,8 +1611,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 9.523809523809524,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1656,8 +1656,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 38.888888888888886,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1699,8 +1699,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 80.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 17
       },
@@ -1742,8 +1742,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 86.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1787,8 +1787,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.952380952380953,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1877,8 +1877,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1920,8 +1920,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 69.64285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -1963,8 +1963,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 69.6969696969697,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2051,8 +2051,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.85714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -2098,8 +2098,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 51.785714285714285,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2141,8 +2141,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 26.19047619047619,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2186,8 +2186,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 88.88888888888889,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2231,8 +2231,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 78.57142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2276,8 +2276,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 95.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 19
       },
@@ -2364,8 +2364,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -2409,8 +2409,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 96.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2497,8 +2497,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -2540,8 +2540,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.85714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -2583,8 +2583,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -2628,8 +2628,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2673,8 +2673,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 76.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2718,8 +2718,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 36.36363636363637,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -2761,8 +2761,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 19.444444444444443,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2804,8 +2804,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 32.142857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2849,8 +2849,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 28.571428571428573,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -2895,8 +2895,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 10.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -2940,8 +2940,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 48.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -2985,8 +2985,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 71.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3073,8 +3073,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 54.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3118,8 +3118,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 48.214285714285715,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3161,8 +3161,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3204,8 +3204,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 45.45454545454545,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3249,8 +3249,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.705882352941176,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -3294,8 +3294,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 7.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3337,8 +3337,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 24.242424242424242,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3382,8 +3382,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 27.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3425,8 +3425,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 26.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -3468,8 +3468,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 46.25,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3513,8 +3513,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 28.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -3558,8 +3558,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 25.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3603,8 +3603,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 79.41176470588235,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3649,8 +3649,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 35.714285714285715,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3739,8 +3739,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3784,8 +3784,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 64.28571428571429,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -3829,8 +3829,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 4.545454545454546,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3872,8 +3872,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 81.81818181818181,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -3917,8 +3917,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 47.61904761904762,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -3962,8 +3962,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 72.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4005,8 +4005,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 55.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4050,8 +4050,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 85.71428571428571,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4140,8 +4140,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -4186,8 +4186,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.85714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -4231,8 +4231,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 71.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4274,8 +4274,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 12.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4317,8 +4317,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 58.92857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4360,8 +4360,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -4406,8 +4406,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 63.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4451,8 +4451,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 20.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -4494,8 +4494,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4539,8 +4539,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 19.047619047619047,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -4582,8 +4582,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 15.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 20
       },
@@ -4628,8 +4628,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4673,8 +4673,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.285714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4718,8 +4718,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4763,8 +4763,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.857142857142854,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4806,8 +4806,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.85714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4852,8 +4852,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4898,8 +4898,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 25.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4943,8 +4943,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 72.72727272727273,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -4986,8 +4986,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 28.571428571428573,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5029,8 +5029,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 22.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5074,8 +5074,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 61.111111111111114,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5117,8 +5117,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 54.54545454545455,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5162,8 +5162,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 34.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5207,8 +5207,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 47.61904761904762,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5252,8 +5252,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -5297,8 +5297,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 88.0952380952381,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5342,8 +5342,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 37.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -5385,8 +5385,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 54.54545454545455,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5430,8 +5430,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 36.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5473,8 +5473,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 16.666666666666668,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5518,8 +5518,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 8.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -5561,8 +5561,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 8.333333333333334,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5604,8 +5604,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 72.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5649,8 +5649,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 47.61904761904762,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 16
       },
@@ -5694,8 +5694,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 41.1764705882353,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 19
       },
@@ -5737,8 +5737,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 62.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 19
       },
@@ -5828,8 +5828,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5918,8 +5918,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 95.23809523809524,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -5963,8 +5963,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 66.07142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6051,8 +6051,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 58.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -6094,8 +6094,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 51.515151515151516,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6137,8 +6137,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 87.87878787878788,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6182,8 +6182,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 89.28571428571429,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6225,8 +6225,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 44.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -6270,8 +6270,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 67.85714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6315,8 +6315,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6358,8 +6358,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6401,8 +6401,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6446,8 +6446,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -6491,8 +6491,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 46.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 19
       },
@@ -6534,8 +6534,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 45.45454545454545,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -6577,8 +6577,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 55.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6622,8 +6622,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 94.64285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6665,8 +6665,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 62.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -6708,8 +6708,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 41.666666666666664,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6751,8 +6751,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 72.22222222222223,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 16
       },
@@ -6839,8 +6839,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 52.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -6884,8 +6884,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 68.75,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6929,8 +6929,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 57.142857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -6974,8 +6974,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 35.294117647058826,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -7020,8 +7020,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 38.75,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7063,8 +7063,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7108,8 +7108,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 83.33333333333333,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7153,8 +7153,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 76.19047619047619,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7196,8 +7196,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 10.714285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7239,8 +7239,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 61.25,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7284,8 +7284,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 32.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7327,8 +7327,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 34.72222222222222,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -7370,8 +7370,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 12.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7413,8 +7413,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 20.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7458,8 +7458,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 95.45454545454545,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7501,8 +7501,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7546,8 +7546,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 22.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7589,8 +7589,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 70.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7634,8 +7634,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 27.272727272727273,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7677,8 +7677,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 58.333333333333336,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7722,8 +7722,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 3.0303030303030303,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -7812,8 +7812,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 68.75,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7902,8 +7902,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 57.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -7945,8 +7945,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 16.071428571428573,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -7988,8 +7988,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 20.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8033,8 +8033,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 66.66666666666667,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -8076,8 +8076,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 88.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8121,8 +8121,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8164,8 +8164,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 38.095238095238095,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8207,8 +8207,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 31.818181818181817,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8250,8 +8250,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 22.727272727272727,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8296,8 +8296,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 13.88888888888889,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8341,8 +8341,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 6.0606060606060606,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8384,8 +8384,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 91.66666666666667,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -8429,8 +8429,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 85.71428571428571,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8472,8 +8472,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 10.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8518,8 +8518,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 83.92857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8563,8 +8563,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 16.666666666666668,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8608,8 +8608,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 6.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8694,8 +8694,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 18.181818181818183,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8737,8 +8737,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 63.63636363636363,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8780,8 +8780,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 84.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8825,8 +8825,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 51.388888888888886,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8868,8 +8868,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 73.21428571428571,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8911,8 +8911,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 2.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8954,8 +8954,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 63.63636363636363,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -8999,8 +8999,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 5.555555555555555,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -9042,8 +9042,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9087,8 +9087,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 34.72222222222222,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -9132,8 +9132,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 25.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 16
       },
@@ -9175,8 +9175,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 5.882352941176471,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9220,8 +9220,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 66.66666666666667,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9265,8 +9265,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 70.58823529411765,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9310,8 +9310,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 46.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 23
       },
@@ -9398,8 +9398,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.357142857142858,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9443,8 +9443,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 25.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9488,8 +9488,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9533,8 +9533,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 65.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9576,8 +9576,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 54.76190476190476,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 16
       },
@@ -9619,8 +9619,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 61.904761904761905,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9664,8 +9664,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 11.904761904761905,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9709,8 +9709,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 2.7777777777777777,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9752,8 +9752,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 15.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9797,8 +9797,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 71.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9842,8 +9842,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -9885,8 +9885,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 97.61904761904762,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9930,8 +9930,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 23.529411764705884,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -9973,8 +9973,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 85.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10016,8 +10016,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10061,8 +10061,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 59.09090909090909,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10104,8 +10104,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 33.92857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -10147,8 +10147,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 88.23529411764706,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10190,8 +10190,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 52.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10233,8 +10233,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 21.428571428571427,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10276,8 +10276,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 5.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10319,8 +10319,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 58.8235294117647,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10362,8 +10362,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 59.523809523809526,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -10407,8 +10407,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 82.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10450,8 +10450,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 56.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10495,8 +10495,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 79.41176470588235,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10540,8 +10540,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 18.181818181818183,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10585,8 +10585,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 17.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10628,8 +10628,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 40.90909090909091,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10671,8 +10671,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 69.04761904761905,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10714,8 +10714,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.857142857142854,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10759,8 +10759,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10804,8 +10804,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.555555555555557,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -10847,8 +10847,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 46.25,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10892,8 +10892,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10937,8 +10937,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 77.27272727272727,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -10980,8 +10980,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.857142857142854,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11025,8 +11025,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 77.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11070,8 +11070,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.285714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11113,8 +11113,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 66.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11158,8 +11158,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 33.333333333333336,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11201,8 +11201,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 23.214285714285715,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -11246,8 +11246,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 63.888888888888886,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11332,8 +11332,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 75.75757575757575,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -11377,8 +11377,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.9090909090909,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 20
       },
@@ -11422,8 +11422,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11465,8 +11465,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 78.78787878787878,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11510,8 +11510,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 53.57142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -11556,8 +11556,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 94.44444444444444,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11601,8 +11601,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 96.96969696969697,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11644,8 +11644,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 77.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11687,8 +11687,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 9.090909090909092,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11732,8 +11732,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 61.25,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11775,8 +11775,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.303030303030305,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11820,8 +11820,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 22.22222222222222,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11865,8 +11865,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.705882352941176,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11908,8 +11908,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 37.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11953,8 +11953,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 12.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -11996,8 +11996,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12039,8 +12039,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.42424242424242,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12084,8 +12084,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.9090909090909,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12129,8 +12129,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12172,8 +12172,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 10.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12217,8 +12217,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 13.636363636363637,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12262,8 +12262,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 44.642857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12307,8 +12307,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12352,8 +12352,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 35.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -12398,8 +12398,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 91.07142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12443,8 +12443,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 55.357142857142854,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12488,8 +12488,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 24.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12531,8 +12531,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 51.388888888888886,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -12574,8 +12574,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 7.142857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12617,8 +12617,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 21
       },
@@ -12663,8 +12663,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 8.928571428571429,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12708,8 +12708,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 39.285714285714285,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12753,8 +12753,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12796,8 +12796,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 73.80952380952381,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12841,8 +12841,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 4.761904761904762,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12884,8 +12884,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 25.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -12930,8 +12930,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 82.14285714285714,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -12975,8 +12975,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 82.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -13020,8 +13020,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 85.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13063,8 +13063,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 41.07142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13106,8 +13106,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 86.36363636363636,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -13151,8 +13151,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 2.380952380952381,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13194,8 +13194,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 14.285714285714286,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13282,8 +13282,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 45.833333333333336,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -13325,8 +13325,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 38.75,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13368,8 +13368,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 18.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13413,8 +13413,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 57.142857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13458,8 +13458,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 90.47619047619048,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13501,8 +13501,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 97.5,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -13546,8 +13546,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 98.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13589,8 +13589,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 85.71428571428571,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13634,8 +13634,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 72.72727272727273,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13680,8 +13680,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 92.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13725,8 +13725,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 80.95238095238095,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13770,8 +13770,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 83.33333333333333,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13813,8 +13813,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 63.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13858,8 +13858,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 69.44444444444444,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -13903,8 +13903,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 28.571428571428573,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13946,8 +13946,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 95.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -13991,8 +13991,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 57.142857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14036,8 +14036,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 29.41176470588235,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14079,8 +14079,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 3.5714285714285716,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14124,8 +14124,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 70.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14167,8 +14167,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 26.785714285714285,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14212,8 +14212,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 30.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -14257,8 +14257,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 28.571428571428573,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14347,8 +14347,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 60.714285714285715,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14478,8 +14478,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14523,8 +14523,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 7.142857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14609,8 +14609,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 71.42857142857143,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14654,8 +14654,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 21.428571428571427,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -14699,8 +14699,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 42.857142857142854,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14787,8 +14787,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 59.09090909090909,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -14830,8 +14830,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 40.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -14875,8 +14875,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 86.11111111111111,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -14920,8 +14920,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 11.11111111111111,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -14963,8 +14963,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 65.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15006,8 +15006,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 66.66666666666667,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 20
       },
@@ -15096,8 +15096,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 57.142857142857146,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15182,8 +15182,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 1.7857142857142858,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15227,8 +15227,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 60.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15270,8 +15270,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 35.714285714285715,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 18
       },
@@ -15313,8 +15313,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 17.857142857142858,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15358,8 +15358,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 84.84848484848484,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15491,8 +15491,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 87.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -15536,8 +15536,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 60.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15581,8 +15581,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 27.77777777777778,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -15626,8 +15626,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 40.476190476190474,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 14
       },
@@ -15671,8 +15671,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 100.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15714,8 +15714,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 80.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15759,8 +15759,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 0.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15802,8 +15802,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 98.21428571428571,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15847,8 +15847,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 78.57142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15890,8 +15890,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 87.5,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15933,8 +15933,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 94.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -15978,8 +15978,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 78.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16023,8 +16023,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 19.642857142857142,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16068,8 +16068,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 55.55555555555556,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 13
       },
@@ -16113,8 +16113,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 59.09090909090909,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16203,8 +16203,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 15.151515151515152,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16246,8 +16246,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 81.81818181818181,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 21
       },
@@ -16291,8 +16291,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 27.272727272727273,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16334,8 +16334,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": true,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 2.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -16381,8 +16381,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 45.833333333333336,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16469,8 +16469,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 33.333333333333336,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16512,8 +16512,8 @@
       "financial": {
         "altman_covered": false,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 50.0,
+        "score_percentile_reason": null,
         "shares_fallback": true,
         "staleness_months": 12
       },
@@ -16557,8 +16557,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 74.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16602,8 +16602,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 12.121212121212121,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 15
       },
@@ -16647,8 +16647,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 32.0,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16690,8 +16690,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 5.357142857142857,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16733,8 +16733,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 52.38095238095238,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16776,8 +16776,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 21.21212121212121,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },
@@ -16819,8 +16819,8 @@
       "financial": {
         "altman_covered": true,
         "operating_income_derived": false,
-        "score_percentile_in_group": null,
-        "score_percentile_reason": "insufficient_scored_peers",
+        "score_percentile_in_group": 39.39393939393939,
+        "score_percentile_reason": null,
         "shares_fallback": false,
         "staleness_months": 12
       },

@@ -45,11 +45,15 @@ WITH intensity AS (
             / (group_size - 1) AS intensity_percentile_in_group
     FROM signal_m2 m WHERE m.formation_date = ? AND m.ry = ?
 ), scores AS (
-    SELECT cik, group_key,
-        100.0 * (rank() OVER (PARTITION BY group_key ORDER BY score) - 1
-               + (count(*) OVER (PARTITION BY group_key, score) - 1) / 2.0)
-            / nullif(scored_group_size - 1, 0) AS score_percentile_in_group
-    FROM financial_score WHERE formation_date = ? AND grouping = 'primary' AND fill_enabled
+    SELECT cik, group_key, count(*) OVER peers AS scored_peers,
+        CASE WHEN scored_peers >= 3 THEN
+            100.0 * (rank() OVER (PARTITION BY group_key ORDER BY score) - 1
+                   + (count(*) OVER (PARTITION BY group_key, score) - 1) / 2.0)
+                / (scored_peers - 1)
+        END AS score_percentile_in_group
+    FROM financial_score
+    WHERE formation_date = ? AND grouping = 'primary' AND fill_enabled AND score IS NOT NULL
+    WINDOW peers AS (PARTITION BY group_key)
 ), latest_revenue AS (
     SELECT cik, fiscal_year, accession
     FROM sec_revenue_facts WHERE fiscal_year = ? AND cast(filed AS DATE) < ?
@@ -66,11 +70,9 @@ SELECT m.cik, i.issuer AS name, t.ticker, m.sic2, m.group_size, m.ry AS reportin
        p.fill_used_plant_year_count AS fill_used_plant_years, p.ambiguous_plant_years_held_out,
        p.revenue_accession <> r.accession AS revenue_filing_date_flag,
        s.qualifying_plants, s.log_change AS log_ratio, f.score_percentile_in_group,
-       CASE WHEN fm.cik IS NULL THEN 'NOT VERIFIED'
-            WHEN f.cik IS NOT NULL AND f.score_percentile_in_group IS NULL THEN 'insufficient_scored_peers'
-            WHEN f.cik IS NULL AND (fm.a5 IS NULL OR fm.a6 IS NULL OR fm.a7 IS NULL
-                 OR fm.a8 IS NULL OR fm.a9 IS NULL OR fm.a10 IS NULL) THEN 'missing_metric'
-            WHEN f.cik IS NULL THEN 'insufficient_scored_peers'
+       CASE WHEN fm.a5 IS NULL OR fm.a6 IS NULL OR fm.a7 IS NULL
+                 OR fm.a8 IS NULL OR fm.a9 IS NULL OR fm.a10 IS NULL THEN 'missing_metric'
+            WHEN f.scored_peers < 3 THEN 'insufficient_scored_peers'
        END AS score_percentile_reason,
        fm.operating_income_derived, fm.fallback_shares AS shares_fallback, fm.staleness_months,
        a.zdp IS NOT NULL AS altman_covered
@@ -80,7 +82,7 @@ JOIN issuer_year p USING (cik, ry, formation_date)
 LEFT JOIN tickers t USING (cik)
 LEFT JOIN latest_revenue r ON r.cik = m.cik AND r.fiscal_year = m.ry
 LEFT JOIN signal_m3 s USING (cik, ry, formation_date)
-LEFT JOIN scores f ON f.cik = m.cik AND f.group_key = m.sic2
+LEFT JOIN scores f ON f.cik = m.cik AND f.group_key = 'SIC:' || m.sic2
 LEFT JOIN financial_metrics fm USING (cik, ry, formation_date)
 LEFT JOIN altman_zdp a USING (cik, ry, formation_date)
 ORDER BY m.cik

@@ -94,8 +94,7 @@
                 "enum": [
                   null,
                   "missing_metric",
-                  "insufficient_scored_peers",
-                  "NOT VERIFIED"
+                  "insufficient_scored_peers"
                 ],
                 "type": [
                   "string",
