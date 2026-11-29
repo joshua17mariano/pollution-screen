@@ -5,11 +5,12 @@ import math
 import re
 
 from .site_cards import (
-    CARD_COUNT, CARD_SCHEMA_VERSION, EVALUATIVE, FORMATION, POSITION_BANDS, company_display_name,
+    CARD_COUNT, CARD_SCHEMA_VERSION, EVALUATIVE, FORMATION, POSITION_BANDS,
 )
 from .site_data import (
     DESTINATION, PLACEBO_EXPORT, RESULTS, SCHEMA_VERSION, approved_placebo_draws, manifest, results_exports,
 )
+from .site_names import company_display_name
 from .site_support import support_exports
 
 EXPORT_NAMES = set(RESULTS) | {PLACEBO_EXPORT, "cards_2025", "industries", "provenance", "sources", "glossary"}
@@ -101,7 +102,7 @@ def validate_exports(exports, schemas, run=None):
     if len({row["cik"] for row in rows}) != CARD_COUNT:
         raise ValueError("Duplicate or missing card identifier")
     for row in rows:
-        display_name = company_display_name(row["name"], row["ticker"])
+        display_name = company_display_name(row["name"])
         if row["display_name"] != display_name or row["display_name_changed"] != (display_name != row["name"]):
             raise ValueError("Display name differs from the formatting rules")
         partition = "half" if row["group_size"] <= 11 else "tercile"

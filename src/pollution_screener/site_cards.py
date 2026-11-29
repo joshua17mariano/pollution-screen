@@ -7,6 +7,7 @@ import re
 import duckdb
 
 from .site_data import FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, envelope
+from .site_names import company_display_name
 
 FORMATION = "2025-12-31"
 REPORTING_YEAR = 2024
@@ -37,27 +38,6 @@ POSITION_BANDS = {
     "half": ("lower half", "upper half"),
 }
 EVALUATIVE = re.compile(r"\b(?:polluter|offender|clean|dirty|good|bad|best|worst)\b", re.IGNORECASE)
-
-FILING_SUFFIX = re.compile(r"(?:\s*/[A-Z]{2,4}/?)+\s*$")
-TITLE_WORDS = {"AND", "CO", "CORP", "INC", "LTD", "NEW", "OF", "THE"}
-CAPITALIZED_INITIALISMS = {"LLC", "LLP", "LP", "ONEOK", "PLC"}
-
-
-def company_display_name(name, ticker):
-    shortened = FILING_SUFFIX.sub("", name).strip()
-    if not shortened.isupper():
-        return shortened
-
-    def display_word(match):
-        word = match.group()
-        if word in TITLE_WORDS:
-            return word.title()
-        if len(word) <= 5 and (word == ticker or word in CAPITALIZED_INITIALISMS
-                               or len(word) <= 3 or not set(word) & set("AEIOU")):
-            return word
-        return word.title()
-
-    return re.sub(r"[A-Z]+", display_word, shortened)
 
 CARD_QUERY = """
 WITH intensity AS (
@@ -130,7 +110,7 @@ def card_record(row, penalty_counts):
     ) if value]
     if row["ticker"] and EVALUATIVE.search(row["ticker"]):
         row["ticker"] = None
-    display_name = company_display_name(row["name"], row["ticker"])
+    display_name = company_display_name(row["name"])
     cases = {("no penalty assessed" if band == "zero" else band): penalty_counts[band]
              for band in PENALTY_BANDS}
     bands = POSITION_BANDS[row.pop("group_partition")]

@@ -12,9 +12,10 @@ import duckdb
 import numpy as np
 
 from pollution_screener.site_cards import (
-    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, company_display_name,
+    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS,
 )
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
+from pollution_screener.site_names import company_display_name
 from pollution_screener.site_placebo import differences
 from pollution_screener.site_validation import EXPORT_NAMES, load_schemas, validate_directory, validate_exports
 
@@ -129,15 +130,15 @@ class SiteDataTests(unittest.TestCase):
 
     def test_display_name_fixtures(self):
         examples = (
-            ("ONEOK INC", "OKE", "ONEOK Inc"),
-            ("AAR CORP", "AIR", "AAR Corp"),
-            ("DANAHER CORP /DE/", "DHR", "Danaher Corp"),
-            ("CLEAN SERVICES INC /NEW/", None, "Clean Services Inc"),
-            ("Clean Services Inc /DE/", None, "Clean Services Inc"),
-            ("ABCD SYSTEMS LLC", "ABCD", "ABCD Systems LLC"),
+            ("ONEOK INC", "ONEOK Inc"),
+            ("AAR CORP", "AAR Corp"),
+            ("DANAHER CORP /DE/", "Danaher Corp"),
+            ("CLEAN SERVICES INC /NEW/", "Clean Services Inc"),
+            ("Clean Services Inc /DE/", "Clean Services Inc"),
+            ("ABCD SYSTEMS LLC", "Abcd Systems Llc"),
         )
-        for source, ticker, expected in examples:
-            self.assertEqual(company_display_name(source, ticker), expected)
+        for source, expected in examples:
+            self.assertEqual(company_display_name(source), expected)
         for card in self.exports["cards_2025"]["records"]:
             self.assertEqual(card["display_name_changed"], card["display_name"] != card["name"])
 
