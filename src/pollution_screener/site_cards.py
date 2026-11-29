@@ -125,6 +125,7 @@ def card_record(row, penalty_counts):
         ("ambiguous_held_out", row["ambiguous_plant_years_held_out"]),
         ("derived_operating_income", financial["operating_income_derived"]),
         ("shares_fallback", financial["shares_fallback"]),
+        ("very_small_reported_total", row["onsite_lb"] < 1),
         ("revenue_filing_date", row.pop("revenue_filing_date_flag")),
     ) if value]
     if row["ticker"] and EVALUATIVE.search(row["ticker"]):

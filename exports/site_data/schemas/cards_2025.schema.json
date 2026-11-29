@@ -146,7 +146,8 @@
                 "derived_operating_income",
                 "shares_fallback",
                 "held_out_identity_r6",
-                "revenue_filing_date"
+                "revenue_filing_date",
+                "very_small_reported_total"
               ],
               "type": "string"
             },

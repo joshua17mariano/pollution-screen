@@ -66,6 +66,7 @@ GLOSSARY = {
                       "that meet the minimum size for the formation.",
     "survivors-only": "The locked market sample uses histories tied to issuers with available "
                       "current ticker mappings. Companies lacking usable histories may be absent.",
+    "very_small_reported_total": "The on-site TRI total is under one pound before display rounding.",
     "fill": "From reporting year 2021, eligible blank submitted-parent entries can use the reported "
             "parent on Type 1A. The resulting links retain a flag.",
 }

@@ -107,6 +107,8 @@ def validate_exports(exports, schemas, run=None):
             raise ValueError("Position band differs from group size")
         if row["cases_total"] != sum(row["cases_prior_3y"].values()):
             raise ValueError("Case total differs from the penalty band sum")
+        if ("very_small_reported_total" in row["flags"]) != (row["onsite_lb"] < 1):
+            raise ValueError("Small-total flag differs from reported pounds")
         financial = row["financial"]
         if (financial["score_percentile_in_group"] is None) != (financial["score_percentile_reason"] is not None):
             raise ValueError("Financial score and reason do not agree")

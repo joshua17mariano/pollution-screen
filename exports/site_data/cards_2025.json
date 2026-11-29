@@ -9007,7 +9007,9 @@
         "shares_fallback": false,
         "staleness_months": 12
       },
-      "flags": [],
+      "flags": [
+        "very_small_reported_total"
+      ],
       "form_a_share": 0.0,
       "group_key": "37",
       "group_size": 47,
@@ -9522,7 +9524,9 @@
         "shares_fallback": false,
         "staleness_months": 12
       },
-      "flags": [],
+      "flags": [
+        "very_small_reported_total"
+      ],
       "form_a_share": 0.0,
       "group_key": "49",
       "group_size": 43,
@@ -9711,7 +9715,8 @@
         "staleness_months": 15
       },
       "flags": [
-        "fill_used"
+        "fill_used",
+        "very_small_reported_total"
       ],
       "form_a_share": 0.0,
       "group_key": "36",
@@ -9758,7 +9763,9 @@
         "shares_fallback": false,
         "staleness_months": 16
       },
-      "flags": [],
+      "flags": [
+        "very_small_reported_total"
+      ],
       "form_a_share": 0.0,
       "group_key": "36",
       "group_size": 39,
@@ -10796,7 +10803,9 @@
         "shares_fallback": false,
         "staleness_months": 18
       },
-      "flags": [],
+      "flags": [
+        "very_small_reported_total"
+      ],
       "form_a_share": 0.0,
       "group_key": "28",
       "group_size": 65,
@@ -11544,7 +11553,9 @@
         "shares_fallback": false,
         "staleness_months": 18
       },
-      "flags": [],
+      "flags": [
+        "very_small_reported_total"
+      ],
       "form_a_share": 0.0,
       "group_key": "36",
       "group_size": 39,
@@ -15468,7 +15479,8 @@
         "staleness_months": 12
       },
       "flags": [
-        "derived_operating_income"
+        "derived_operating_income",
+        "very_small_reported_total"
       ],
       "form_a_share": 0.0,
       "group_key": "28",
@@ -17688,7 +17700,8 @@
         "staleness_months": 12
       },
       "flags": [
-        "fill_used"
+        "fill_used",
+        "very_small_reported_total"
       ],
       "form_a_share": 0.0,
       "group_key": "35",

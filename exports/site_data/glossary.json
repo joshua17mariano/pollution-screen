@@ -54,6 +54,10 @@
       "term": "survivors-only"
     },
     {
+      "definition": "The on-site TRI total is under one pound before display rounding.",
+      "term": "very_small_reported_total"
+    },
+    {
       "definition": "From reporting year 2021, eligible blank submitted-parent entries can use the reported parent on Type 1A. The resulting links retain a flag.",
       "term": "fill"
     }
