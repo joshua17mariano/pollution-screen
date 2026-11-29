@@ -4,7 +4,7 @@ import json
 import math
 import re
 
-from .site_cards import CARD_COUNT, EVALUATIVE, FORMATION, POSITION_BANDS
+from .site_cards import CARD_COUNT, EVALUATIVE, FORMATION, POSITION_BANDS, company_display_name
 from .site_data import DESTINATION, RESULTS, SCHEMA_VERSION, manifest, results_exports
 from .site_support import support_exports
 
@@ -56,7 +56,7 @@ def validate_schema(value, schema, path):
             raise ValueError(f"{path}: numeric bounds")
 
 
-def validate_content(value, export_name):
+def validate_content(value, export_name, path=()):
     """Reject protected keys and evaluative words without printing any value."""
     if isinstance(value, dict):
         keys = {key.casefold() for key in value}
@@ -64,13 +64,17 @@ def validate_content(value, export_name):
             raise ValueError(f"{export_name}: prohibited field")
         if export_name != "cards_2025" and keys & IDENTIFIER_FIELDS:
             raise ValueError(f"{export_name}: issuer identifier field")
-        for item in value.values():
-            validate_content(item, export_name)
+        for key, item in value.items():
+            validate_content(item, export_name, (*path, key))
     elif isinstance(value, list):
-        for item in value:
-            validate_content(item, export_name)
+        for index, item in enumerate(value):
+            validate_content(item, export_name, (*path, index))
     elif isinstance(value, str):
-        if "\u2014" in value or EVALUATIVE.search(value):
+        company_name = (
+            export_name == "cards_2025" and len(path) == 3 and path[0] == "records"
+            and isinstance(path[1], int) and path[2] in {"name", "display_name"}
+        )
+        if "\u2014" in value or (not company_name and EVALUATIVE.search(value)):
             raise ValueError(f"{export_name}: prohibited wording")
         if export_name != "cards_2025" and re.fullmatch(r"[0-9]{10}", value):
             raise ValueError(f"{export_name}: issuer identifier value")
@@ -92,6 +96,9 @@ def validate_exports(exports, schemas, run=None):
     if len({row["cik"] for row in rows}) != CARD_COUNT:
         raise ValueError("Duplicate or missing card identifier")
     for row in rows:
+        display_name = company_display_name(row["name"], row["ticker"])
+        if row["display_name"] != display_name or row["display_name_changed"] != (display_name != row["name"]):
+            raise ValueError("Display name differs from the formatting rules")
         partition = "half" if row["group_size"] <= 11 else "tercile"
         if row["position_band"] not in POSITION_BANDS[partition]:
             raise ValueError("Position band differs from group size")

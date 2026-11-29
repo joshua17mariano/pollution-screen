@@ -14,6 +14,8 @@
         "zero": 1
       },
       "cik": "0000001750",
+      "display_name": "AAR Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -57,6 +59,8 @@
         "zero": 0
       },
       "cik": "0000001800",
+      "display_name": "Abbott Laboratories",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -102,6 +106,8 @@
         "zero": 0
       },
       "cik": "0000002969",
+      "display_name": "Air Products & Chemicals, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -145,6 +151,8 @@
         "zero": 0
       },
       "cik": "0000004127",
+      "display_name": "Skyworks Solutions, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -190,6 +198,8 @@
         "zero": 0
       },
       "cik": "0000004281",
+      "display_name": "Howmet Aerospace Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 8,
       "financial": {
@@ -236,6 +246,8 @@
         "zero": 0
       },
       "cik": "0000004904",
+      "display_name": "American Electric Power Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -281,6 +293,8 @@
         "zero": 0
       },
       "cik": "0000005981",
+      "display_name": "American Vanguard Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -326,6 +340,8 @@
         "zero": 0
       },
       "cik": "0000006176",
+      "display_name": "Ampco Pittsburgh Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -369,6 +385,8 @@
         "zero": 0
       },
       "cik": "0000006281",
+      "display_name": "Analog Devices Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -412,6 +430,8 @@
         "zero": 1
       },
       "cik": "0000007084",
+      "display_name": "Archer-Daniels-Midland Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 18,
       "financial": {
@@ -458,6 +478,8 @@
         "zero": 0
       },
       "cik": "0000008063",
+      "display_name": "Astronics Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -501,6 +523,8 @@
         "zero": 0
       },
       "cik": "0000008818",
+      "display_name": "Avery Dennison Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -546,6 +570,8 @@
         "zero": 0
       },
       "cik": "0000008947",
+      "display_name": "AZZ Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -591,6 +617,8 @@
         "zero": 0
       },
       "cik": "0000009092",
+      "display_name": "Badger Meter Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -636,6 +664,8 @@
         "zero": 1
       },
       "cik": "0000009326",
+      "display_name": "Balchem Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -679,6 +709,8 @@
         "zero": 0
       },
       "cik": "0000009389",
+      "display_name": "BALL Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -722,6 +754,8 @@
         "zero": 0
       },
       "cik": "0000010456",
+      "display_name": "Baxter International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -765,6 +799,8 @@
         "zero": 0
       },
       "cik": "0000010795",
+      "display_name": "Becton Dickinson & Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -808,6 +844,8 @@
         "zero": 0
       },
       "cik": "0000012208",
+      "display_name": "BIO-RAD Laboratories, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -851,6 +889,8 @@
         "zero": 0
       },
       "cik": "0000012927",
+      "display_name": "Boeing Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -896,6 +936,8 @@
         "zero": 0
       },
       "cik": "0000014272",
+      "display_name": "Bristol Myers Squibb Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -941,6 +983,8 @@
         "zero": 0
       },
       "cik": "0000014930",
+      "display_name": "Brunswick Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -986,6 +1030,8 @@
         "zero": 0
       },
       "cik": "0000016040",
+      "display_name": "Cabot Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1029,6 +1075,8 @@
         "zero": 0
       },
       "cik": "0000016732",
+      "display_name": "CAMPBELL'S Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1072,6 +1120,8 @@
         "zero": 0
       },
       "cik": "0000017843",
+      "display_name": "Carpenter Technology Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1115,6 +1165,8 @@
         "zero": 0
       },
       "cik": "0000018230",
+      "display_name": "Caterpillar Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -1160,6 +1212,8 @@
         "zero": 0
       },
       "cik": "0000021076",
+      "display_name": "Clorox Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -1206,6 +1260,8 @@
         "zero": 0
       },
       "cik": "0000021344",
+      "display_name": "Coca Cola Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -1251,6 +1307,8 @@
         "zero": 0
       },
       "cik": "0000021665",
+      "display_name": "Colgate Palmolive Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1294,6 +1352,8 @@
         "zero": 0
       },
       "cik": "0000022444",
+      "display_name": "COMMERCIAL METALS Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 17,
       "financial": {
@@ -1340,6 +1400,8 @@
         "zero": 0
       },
       "cik": "0000023217",
+      "display_name": "Conagra Brands Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -1385,6 +1447,8 @@
         "zero": 0
       },
       "cik": "0000024545",
+      "display_name": "Molson Coors Beverage Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -1430,6 +1494,8 @@
         "zero": 0
       },
       "cik": "0000024741",
+      "display_name": "Corning Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -1475,6 +1541,8 @@
         "zero": 0
       },
       "cik": "0000026058",
+      "display_name": "CTS Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1518,6 +1586,8 @@
         "zero": 0
       },
       "cik": "0000026172",
+      "display_name": "Cummins Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -1563,6 +1633,8 @@
         "zero": 0
       },
       "cik": "0000026324",
+      "display_name": "Curtiss Wright Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1606,6 +1678,8 @@
         "zero": 0
       },
       "cik": "0000026780",
+      "display_name": "DANA Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -1651,6 +1725,8 @@
         "zero": 0
       },
       "cik": "0000029002",
+      "display_name": "Diodes Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1694,6 +1770,8 @@
         "zero": 0
       },
       "cik": "0000029644",
+      "display_name": "DONALDSON Co INC",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1737,6 +1815,8 @@
         "zero": 0
       },
       "cik": "0000029905",
+      "display_name": "DOVER Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -1782,6 +1862,8 @@
         "zero": 0
       },
       "cik": "0000030305",
+      "display_name": "Ducommun Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -1827,6 +1909,8 @@
         "zero": 0
       },
       "cik": "0000030625",
+      "display_name": "Flowserve Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -1872,6 +1956,8 @@
         "zero": 0
       },
       "cik": "0000031235",
+      "display_name": "Eastman Kodak Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1915,6 +2001,8 @@
         "zero": 2
       },
       "cik": "0000031462",
+      "display_name": "Ecolab Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -1958,6 +2046,8 @@
         "zero": 0
       },
       "cik": "0000031791",
+      "display_name": "Revvity, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2001,6 +2091,8 @@
         "zero": 0
       },
       "cik": "0000032604",
+      "display_name": "Emerson Electric Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -2046,6 +2138,8 @@
         "zero": 1
       },
       "cik": "0000034088",
+      "display_name": "Exxon Mobil Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 10,
       "financial": {
@@ -2093,6 +2187,8 @@
         "zero": 0
       },
       "cik": "0000037785",
+      "display_name": "FMC Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2136,6 +2232,8 @@
         "zero": 0
       },
       "cik": "0000037996",
+      "display_name": "Ford Motor Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -2181,6 +2279,8 @@
         "zero": 0
       },
       "cik": "0000038725",
+      "display_name": "Franklin Electric Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -2226,6 +2326,8 @@
         "zero": 0
       },
       "cik": "0000040533",
+      "display_name": "General Dynamics Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -2271,6 +2373,8 @@
         "zero": 0
       },
       "cik": "0000040704",
+      "display_name": "General Mills Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -2316,6 +2420,8 @@
         "zero": 0
       },
       "cik": "0000041719",
+      "display_name": "Magnera Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2359,6 +2465,8 @@
         "zero": 0
       },
       "cik": "0000042682",
+      "display_name": "Gorman Rupp Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2404,6 +2512,8 @@
         "zero": 0
       },
       "cik": "0000042888",
+      "display_name": "Graco Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2447,6 +2557,8 @@
         "zero": 1
       },
       "cik": "0000043920",
+      "display_name": "Greif, Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -2492,6 +2604,8 @@
         "zero": 0
       },
       "cik": "0000046250",
+      "display_name": "Hawkins Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2535,6 +2649,8 @@
         "zero": 0
       },
       "cik": "0000046619",
+      "display_name": "Heico Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2578,6 +2694,8 @@
         "zero": 0
       },
       "cik": "0000048465",
+      "display_name": "Hormel Foods Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -2623,6 +2741,8 @@
         "zero": 0
       },
       "cik": "0000048898",
+      "display_name": "Hubbell Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -2668,6 +2788,8 @@
         "zero": 0
       },
       "cik": "0000049826",
+      "display_name": "Illinois Tool Works Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 9,
       "financial": {
@@ -2713,6 +2835,8 @@
         "zero": 0
       },
       "cik": "0000050725",
+      "display_name": "Griffon Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2756,6 +2880,8 @@
         "zero": 0
       },
       "cik": "0000050863",
+      "display_name": "Intel Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2799,6 +2925,8 @@
         "zero": 0
       },
       "cik": "0000051253",
+      "display_name": "International Flavors & Fragrances Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -2844,6 +2972,8 @@
         "zero": 1
       },
       "cik": "0000051434",
+      "display_name": "International Paper Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -2890,6 +3020,8 @@
         "zero": 0
       },
       "cik": "0000055067",
+      "display_name": "Kellanova",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -2935,6 +3067,8 @@
         "zero": 0
       },
       "cik": "0000055242",
+      "display_name": "Kennametal Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -2980,6 +3114,8 @@
         "zero": 0
       },
       "cik": "0000055785",
+      "display_name": "Kimberly Clark Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3025,6 +3161,8 @@
         "zero": 0
       },
       "cik": "0000059478",
+      "display_name": "ELI LILLY & Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3068,6 +3206,8 @@
         "zero": 0
       },
       "cik": "0000059527",
+      "display_name": "Lincoln Electric Holdings Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -3113,6 +3253,8 @@
         "zero": 1
       },
       "cik": "0000060714",
+      "display_name": "LSB Industries, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3156,6 +3298,8 @@
         "zero": 0
       },
       "cik": "0000061986",
+      "display_name": "Manitowoc Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3199,6 +3343,8 @@
         "zero": 1
       },
       "cik": "0000062996",
+      "display_name": "Masco Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -3244,6 +3390,8 @@
         "zero": 0
       },
       "cik": "0000063296",
+      "display_name": "Matthews International Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3289,6 +3437,8 @@
         "zero": 0
       },
       "cik": "0000065984",
+      "display_name": "Entergy Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3332,6 +3482,8 @@
         "zero": 3
       },
       "cik": "0000066740",
+      "display_name": "3M Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -3377,6 +3529,8 @@
         "zero": 0
       },
       "cik": "0000066756",
+      "display_name": "Allete Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3420,6 +3574,8 @@
         "zero": 0
       },
       "cik": "0000067347",
+      "display_name": "Modexus Solutions, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3463,6 +3619,8 @@
         "zero": 0
       },
       "cik": "0000067716",
+      "display_name": "MDU Resources Group Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -3508,6 +3666,8 @@
         "zero": 0
       },
       "cik": "0000067887",
+      "display_name": "Moog Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3553,6 +3713,8 @@
         "zero": 0
       },
       "cik": "0000072903",
+      "display_name": "Xcel Energy Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3598,6 +3760,8 @@
         "zero": 0
       },
       "cik": "0000073309",
+      "display_name": "Nucor Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 15,
       "financial": {
@@ -3644,6 +3808,8 @@
         "zero": 1
       },
       "cik": "0000074303",
+      "display_name": "OLIN Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -3689,6 +3855,8 @@
         "zero": 0
       },
       "cik": "0000075362",
+      "display_name": "Paccar Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3734,6 +3902,8 @@
         "zero": 0
       },
       "cik": "0000075677",
+      "display_name": "Packaging Corp Of America",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -3779,6 +3949,8 @@
         "zero": 0
       },
       "cik": "0000076267",
+      "display_name": "Park Aerospace Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -3824,6 +3996,8 @@
         "zero": 0
       },
       "cik": "0000076282",
+      "display_name": "Park Ohio Holdings Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -3867,6 +4041,8 @@
         "zero": 0
       },
       "cik": "0000076334",
+      "display_name": "Parker-Hannifin Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 17,
       "financial": {
@@ -3912,6 +4088,8 @@
         "zero": 0
       },
       "cik": "0000076605",
+      "display_name": "Patrick Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 9,
       "financial": {
@@ -3957,6 +4135,8 @@
         "zero": 0
       },
       "cik": "0000077360",
+      "display_name": "PENTAIR plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4000,6 +4180,8 @@
         "zero": 0
       },
       "cik": "0000077476",
+      "display_name": "Pepsico Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -4045,6 +4227,8 @@
         "zero": 0
       },
       "cik": "0000078003",
+      "display_name": "Pfizer Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4090,6 +4274,8 @@
         "zero": 0
       },
       "cik": "0000079879",
+      "display_name": "PPG Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 5,
       "financial": {
@@ -4135,6 +4321,8 @@
         "zero": 0
       },
       "cik": "0000080172",
+      "display_name": "National Presto Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -4181,6 +4369,8 @@
         "zero": 0
       },
       "cik": "0000080424",
+      "display_name": "PROCTER & GAMBLE Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -4226,6 +4416,8 @@
         "zero": 0
       },
       "cik": "0000081362",
+      "display_name": "Quaker Chemical Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4269,6 +4461,8 @@
         "zero": 0
       },
       "cik": "0000082811",
+      "display_name": "Regal Rexnord Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4312,6 +4506,8 @@
         "zero": 0
       },
       "cik": "0000084748",
+      "display_name": "Rogers Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4355,6 +4551,8 @@
         "zero": 0
       },
       "cik": "0000088121",
+      "display_name": "Seaboard Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -4401,6 +4599,8 @@
         "zero": 0
       },
       "cik": "0000088205",
+      "display_name": "SPX Technologies, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -4446,6 +4646,8 @@
         "zero": 0
       },
       "cik": "0000088948",
+      "display_name": "Seneca Foods Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4489,6 +4691,8 @@
         "zero": 0
       },
       "cik": "0000089439",
+      "display_name": "Mueller Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -4534,6 +4738,8 @@
         "zero": 0
       },
       "cik": "0000090168",
+      "display_name": "Sifco Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4577,6 +4783,8 @@
         "zero": 0
       },
       "cik": "0000091419",
+      "display_name": "J M SMUCKER Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -4623,6 +4831,8 @@
         "zero": 0
       },
       "cik": "0000091440",
+      "display_name": "Snap-on Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -4668,6 +4878,8 @@
         "zero": 0
       },
       "cik": "0000091767",
+      "display_name": "Sonoco Products Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -4713,6 +4925,8 @@
         "zero": 0
       },
       "cik": "0000092122",
+      "display_name": "Southern Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -4758,6 +4972,8 @@
         "zero": 0
       },
       "cik": "0000093389",
+      "display_name": "Standard Motor Products, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4801,6 +5017,8 @@
         "zero": 2
       },
       "cik": "0000093410",
+      "display_name": "Chevron Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -4847,6 +5065,8 @@
         "zero": 0
       },
       "cik": "0000093556",
+      "display_name": "Stanley Black & Decker, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -4893,6 +5113,8 @@
         "zero": 0
       },
       "cik": "0000094049",
+      "display_name": "Stepan Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -4938,6 +5160,8 @@
         "zero": 0
       },
       "cik": "0000095029",
+      "display_name": "Sturm Ruger & Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -4981,6 +5205,8 @@
         "zero": 0
       },
       "cik": "0000095953",
+      "display_name": "Ascent Industries Co.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5024,6 +5250,8 @@
         "zero": 0
       },
       "cik": "0000097216",
+      "display_name": "Terex Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -5069,6 +5297,8 @@
         "zero": 0
       },
       "cik": "0000097476",
+      "display_name": "Texas Instruments Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5112,6 +5342,8 @@
         "zero": 0
       },
       "cik": "0000097745",
+      "display_name": "Thermo Fisher Scientific Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -5157,6 +5389,8 @@
         "zero": 0
       },
       "cik": "0000098362",
+      "display_name": "Timken Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -5202,6 +5436,8 @@
         "zero": 0
       },
       "cik": "0000099780",
+      "display_name": "Trinity Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -5247,6 +5483,8 @@
         "zero": 2
       },
       "cik": "0000100493",
+      "display_name": "Tyson Foods, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 16,
       "financial": {
@@ -5292,6 +5530,8 @@
         "zero": 0
       },
       "cik": "0000101829",
+      "display_name": "RTX Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -5337,6 +5577,8 @@
         "zero": 0
       },
       "cik": "0000102037",
+      "display_name": "Universal Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5380,6 +5622,8 @@
         "zero": 0
       },
       "cik": "0000102729",
+      "display_name": "Valmont Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 5,
       "financial": {
@@ -5425,6 +5669,8 @@
         "zero": 0
       },
       "cik": "0000103145",
+      "display_name": "Veeco Instruments Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5468,6 +5714,8 @@
         "zero": 0
       },
       "cik": "0000103730",
+      "display_name": "Vishay Intertechnology Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -5513,6 +5761,8 @@
         "zero": 0
       },
       "cik": "0000106040",
+      "display_name": "Western Digital Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5556,6 +5806,8 @@
         "zero": 0
       },
       "cik": "0000106640",
+      "display_name": "Whirlpool Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5599,6 +5851,8 @@
         "zero": 0
       },
       "cik": "0000107263",
+      "display_name": "Williams Companies, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 8,
       "financial": {
@@ -5644,6 +5898,8 @@
         "zero": 0
       },
       "cik": "0000107687",
+      "display_name": "Winnebago Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -5689,6 +5945,8 @@
         "zero": 0
       },
       "cik": "0000108516",
+      "display_name": "Worthington Enterprises, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -5732,6 +5990,8 @@
         "zero": 0
       },
       "cik": "0000110621",
+      "display_name": "RPM International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 10,
       "financial": {
@@ -5778,6 +6038,8 @@
         "zero": 1
       },
       "cik": "0000200406",
+      "display_name": "Johnson & Johnson",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -5823,6 +6085,8 @@
         "zero": 0
       },
       "cik": "0000216228",
+      "display_name": "ITT Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -5868,6 +6132,8 @@
         "zero": 0
       },
       "cik": "0000217346",
+      "display_name": "Textron Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -5913,6 +6179,8 @@
         "zero": 0
       },
       "cik": "0000277509",
+      "display_name": "Federal Signal Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -5958,6 +6226,8 @@
         "zero": 0
       },
       "cik": "0000310142",
+      "display_name": "Sensient Technologies Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6001,6 +6271,8 @@
         "zero": 0
       },
       "cik": "0000310158",
+      "display_name": "Merck & Co., Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6046,6 +6318,8 @@
         "zero": 0
       },
       "cik": "0000310354",
+      "display_name": "Standex International Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6089,6 +6363,8 @@
         "zero": 0
       },
       "cik": "0000310764",
+      "display_name": "Stryker Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6132,6 +6408,8 @@
         "zero": 0
       },
       "cik": "0000313616",
+      "display_name": "Danaher Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -6177,6 +6455,8 @@
         "zero": 0
       },
       "cik": "0000313927",
+      "display_name": "Church & Dwight Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6220,6 +6500,8 @@
         "zero": 0
       },
       "cik": "0000315189",
+      "display_name": "Deere & Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -6265,6 +6547,8 @@
         "zero": 0
       },
       "cik": "0000318154",
+      "display_name": "Amgen Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6310,6 +6594,8 @@
         "zero": 0
       },
       "cik": "0000352541",
+      "display_name": "Alliant Energy Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6353,6 +6639,8 @@
         "zero": 0
       },
       "cik": "0000354707",
+      "display_name": "Hawaiian Electric Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6396,6 +6684,8 @@
         "zero": 0
       },
       "cik": "0000355811",
+      "display_name": "Gentex Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6441,6 +6731,8 @@
         "zero": 0
       },
       "cik": "0000707549",
+      "display_name": "LAM Research Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6486,6 +6778,8 @@
         "zero": 0
       },
       "cik": "0000711377",
+      "display_name": "Neogen Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6529,6 +6823,8 @@
         "zero": 0
       },
       "cik": "0000711404",
+      "display_name": "Cooper Companies, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6572,6 +6868,8 @@
         "zero": 0
       },
       "cik": "0000715957",
+      "display_name": "Dominion Energy, Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -6617,6 +6915,8 @@
         "zero": 0
       },
       "cik": "0000717605",
+      "display_name": "Hexcel Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6660,6 +6960,8 @@
         "zero": 0
       },
       "cik": "0000721371",
+      "display_name": "Cardinal Health Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6703,6 +7005,8 @@
         "zero": 0
       },
       "cik": "0000722313",
+      "display_name": "Nortech Systems Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6746,6 +7050,8 @@
         "zero": 0
       },
       "cik": "0000723125",
+      "display_name": "Micron Technology Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -6789,6 +7095,8 @@
         "zero": 0
       },
       "cik": "0000730263",
+      "display_name": "Thor Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6834,6 +7142,8 @@
         "zero": 0
       },
       "cik": "0000737758",
+      "display_name": "Toro Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6879,6 +7189,8 @@
         "zero": 0
       },
       "cik": "0000753308",
+      "display_name": "Nextera Energy Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -6924,6 +7236,8 @@
         "zero": 0
       },
       "cik": "0000763744",
+      "display_name": "LCI Industries",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -6969,6 +7283,8 @@
         "zero": 0
       },
       "cik": "0000764401",
+      "display_name": "Insteel Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7015,6 +7331,8 @@
         "zero": 0
       },
       "cik": "0000764622",
+      "display_name": "Pinnacle West Capital Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7058,6 +7376,8 @@
         "zero": 0
       },
       "cik": "0000769520",
+      "display_name": "MIDDLEBY Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -7103,6 +7423,8 @@
         "zero": 0
       },
       "cik": "0000773840",
+      "display_name": "Honeywell International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 10,
       "financial": {
@@ -7148,6 +7470,8 @@
         "zero": 0
       },
       "cik": "0000775158",
+      "display_name": "Oshkosh Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7191,6 +7515,8 @@
         "zero": 0
       },
       "cik": "0000778164",
+      "display_name": "Alto Ingredients, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7234,6 +7560,8 @@
         "zero": 0
       },
       "cik": "0000783325",
+      "display_name": "WEC Energy Group, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -7279,6 +7607,8 @@
         "zero": 0
       },
       "cik": "0000784977",
+      "display_name": "Portland General Electric Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7322,6 +7652,8 @@
         "zero": 0
       },
       "cik": "0000785786",
+      "display_name": "Plexus Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7365,6 +7697,8 @@
         "zero": 0
       },
       "cik": "0000789460",
+      "display_name": "World Kinect Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7408,6 +7742,8 @@
         "zero": 0
       },
       "cik": "0000792987",
+      "display_name": "Astec Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7453,6 +7789,8 @@
         "zero": 0
       },
       "cik": "0000795403",
+      "display_name": "Watts Water Technologies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7496,6 +7834,8 @@
         "zero": 0
       },
       "cik": "0000802481",
+      "display_name": "Pilgrims Pride Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7541,6 +7881,8 @@
         "zero": 0
       },
       "cik": "0000811156",
+      "display_name": "CMS Energy Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7584,6 +7926,8 @@
         "zero": 0
       },
       "cik": "0000814586",
+      "display_name": "Lifeway Foods, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7629,6 +7973,8 @@
         "zero": 0
       },
       "cik": "0000818479",
+      "display_name": "DENTSPLY SIRONA Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7672,6 +8018,8 @@
         "zero": 0
       },
       "cik": "0000820313",
+      "display_name": "Amphenol Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -7717,6 +8065,8 @@
         "zero": 0
       },
       "cik": "0000820318",
+      "display_name": "Coherent Corp.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7762,6 +8112,8 @@
         "zero": 1
       },
       "cik": "0000821026",
+      "display_name": "Andersons, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -7807,6 +8159,8 @@
         "zero": 0
       },
       "cik": "0000822818",
+      "display_name": "Clean Harbors Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 53,
       "financial": {
@@ -7827,7 +8181,7 @@
       "industry_label": "Electric, Gas, and Sanitary Services",
       "intensity_percentile_in_group": 97.61904761904762,
       "lb_per_million_usd": 5550.411598074283,
-      "name": null,
+      "name": "CLEAN HARBORS INC",
       "onsite_lb": 32691657.892900817,
       "plants": 118,
       "position_band": "highest third",
@@ -7852,6 +8206,8 @@
         "zero": 0
       },
       "cik": "0000823277",
+      "display_name": "CHS Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -7897,6 +8253,8 @@
         "zero": 0
       },
       "cik": "0000823768",
+      "display_name": "Waste Management Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7940,6 +8298,8 @@
         "zero": 2
       },
       "cik": "0000825542",
+      "display_name": "Scotts Miracle-GRO Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -7983,6 +8343,8 @@
         "zero": 0
       },
       "cik": "0000827052",
+      "display_name": "Edison International",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8028,6 +8390,8 @@
         "zero": 0
       },
       "cik": "0000827054",
+      "display_name": "Microchip Technology Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8071,6 +8435,8 @@
         "zero": 0
       },
       "cik": "0000832101",
+      "display_name": "Idex Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8116,6 +8482,8 @@
         "zero": 0
       },
       "cik": "0000835011",
+      "display_name": "Sempreon, Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8159,6 +8527,8 @@
         "zero": 0
       },
       "cik": "0000842162",
+      "display_name": "Lear Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8202,6 +8572,8 @@
         "zero": 0
       },
       "cik": "0000842633",
+      "display_name": "Trimas Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8245,6 +8617,8 @@
         "zero": 1
       },
       "cik": "0000849869",
+      "display_name": "Silgan Holdings Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -8291,6 +8665,8 @@
         "zero": 0
       },
       "cik": "0000863436",
+      "display_name": "Benchmark Electronics Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8336,6 +8712,8 @@
         "zero": 0
       },
       "cik": "0000864240",
+      "display_name": "Sypris Solutions Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8379,6 +8757,8 @@
         "zero": 0
       },
       "cik": "0000866706",
+      "display_name": "Esco Technologies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8424,6 +8804,8 @@
         "zero": 0
       },
       "cik": "0000868780",
+      "display_name": "Dorman Products, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8467,6 +8849,8 @@
         "zero": 1
       },
       "cik": "0000874761",
+      "display_name": "AES Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -8513,6 +8897,8 @@
         "zero": 0
       },
       "cik": "0000875045",
+      "display_name": "Biogen Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8558,6 +8944,8 @@
         "zero": 0
       },
       "cik": "0000879526",
+      "display_name": "WABASH NATIONAL Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8603,6 +8991,8 @@
         "zero": 0
       },
       "cik": "0000880266",
+      "display_name": "AGCO Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8646,6 +9036,8 @@
         "zero": 0
       },
       "cik": "0000883902",
+      "display_name": "Cornerstone Building Brands, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8689,6 +9081,8 @@
         "zero": 0
       },
       "cik": "0000883984",
+      "display_name": "ICU Medical Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8732,6 +9126,8 @@
         "zero": 0
       },
       "cik": "0000885725",
+      "display_name": "Boston Scientific Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8775,6 +9171,8 @@
         "zero": 0
       },
       "cik": "0000886346",
+      "display_name": "Kadant Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8820,6 +9218,8 @@
         "zero": 0
       },
       "cik": "0000889331",
+      "display_name": "Littelfuse Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8863,6 +9263,8 @@
         "zero": 0
       },
       "cik": "0000891014",
+      "display_name": "Minerals Technologies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8906,6 +9308,8 @@
         "zero": 0
       },
       "cik": "0000891532",
+      "display_name": "Perma FIX Environmental Services Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -8949,6 +9353,8 @@
         "zero": 0
       },
       "cik": "0000892553",
+      "display_name": "Chart Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -8994,6 +9400,8 @@
         "zero": 0
       },
       "cik": "0000895419",
+      "display_name": "Wolfspeed, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9037,6 +9445,8 @@
         "zero": 0
       },
       "cik": "0000897077",
+      "display_name": "Alamo Group Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9082,6 +9492,8 @@
         "zero": 0
       },
       "cik": "0000897723",
+      "display_name": "Sanmina Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9127,6 +9539,8 @@
         "zero": 0
       },
       "cik": "0000898293",
+      "display_name": "Jabil Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9170,6 +9584,8 @@
         "zero": 0
       },
       "cik": "0000899751",
+      "display_name": "Titan International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -9215,6 +9631,8 @@
         "zero": 0
       },
       "cik": "0000908255",
+      "display_name": "Borgwarner Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9260,6 +9678,8 @@
         "zero": 0
       },
       "cik": "0000913142",
+      "display_name": "Belden Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9305,6 +9725,8 @@
         "zero": 0
       },
       "cik": "0000914122",
+      "display_name": "Perma-Pipe International Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9348,6 +9770,8 @@
         "zero": 0
       },
       "cik": "0000915389",
+      "display_name": "Eastman Chemical Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -9393,6 +9817,8 @@
         "zero": 0
       },
       "cik": "0000915913",
+      "display_name": "Albemarle Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9438,6 +9864,8 @@
         "zero": 0
       },
       "cik": "0000916540",
+      "display_name": "Darling Ingredients Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -9483,6 +9911,8 @@
         "zero": 0
       },
       "cik": "0000918541",
+      "display_name": "NN Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -9528,6 +9958,8 @@
         "zero": 0
       },
       "cik": "0000922224",
+      "display_name": "PPL Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9571,6 +10003,8 @@
         "zero": 0
       },
       "cik": "0000923120",
+      "display_name": "Greenbrier Companies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9614,6 +10048,8 @@
         "zero": 0
       },
       "cik": "0000924822",
+      "display_name": "Miller Industries Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9659,6 +10095,8 @@
         "zero": 0
       },
       "cik": "0000931015",
+      "display_name": "Polaris Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -9704,6 +10142,8 @@
         "zero": 0
       },
       "cik": "0000931148",
+      "display_name": "Graftech International Ltd",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9747,6 +10187,8 @@
         "zero": 0
       },
       "cik": "0000936340",
+      "display_name": "DTE Energy Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -9792,6 +10234,8 @@
         "zero": 0
       },
       "cik": "0000936468",
+      "display_name": "Lockheed Martin Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -9837,6 +10281,8 @@
         "zero": 0
       },
       "cik": "0000939930",
+      "display_name": "Pyxus International, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9880,6 +10326,8 @@
         "zero": 0
       },
       "cik": "0000943452",
+      "display_name": "Westinghouse AIR Brake Technologies Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -9925,6 +10373,8 @@
         "zero": 0
       },
       "cik": "0000949157",
+      "display_name": "Century Aluminum Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -9968,6 +10418,8 @@
         "zero": 0
       },
       "cik": "0000949870",
+      "display_name": "Boston Beer Co Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10011,6 +10463,8 @@
         "zero": 0
       },
       "cik": "0001000623",
+      "display_name": "Mativ Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -10056,6 +10510,8 @@
         "zero": 0
       },
       "cik": "0001000697",
+      "display_name": "Waters Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10099,6 +10555,8 @@
         "zero": 0
       },
       "cik": "0001001250",
+      "display_name": "Estee Lauder Companies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10142,6 +10600,8 @@
         "zero": 0
       },
       "cik": "0001001385",
+      "display_name": "NWPX Infrastructure, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10185,6 +10645,8 @@
         "zero": 0
       },
       "cik": "0001002910",
+      "display_name": "Ameren Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10228,6 +10690,8 @@
         "zero": 0
       },
       "cik": "0001012100",
+      "display_name": "Sealed AIR Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10271,6 +10735,8 @@
         "zero": 0
       },
       "cik": "0001013871",
+      "display_name": "NRG Energy, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10314,6 +10780,8 @@
         "zero": 0
       },
       "cik": "0001018963",
+      "display_name": "ATI Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10357,6 +10825,8 @@
         "zero": 0
       },
       "cik": "0001021162",
+      "display_name": "Triumph Group Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -10402,6 +10872,8 @@
         "zero": 0
       },
       "cik": "0001021635",
+      "display_name": "OGE Energy Corp.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10445,6 +10917,8 @@
         "zero": 0
       },
       "cik": "0001021860",
+      "display_name": "NOV Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -10490,6 +10964,8 @@
         "zero": 0
       },
       "cik": "0001022671",
+      "display_name": "Steel Dynamics Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -10535,6 +11011,8 @@
         "zero": 0
       },
       "cik": "0001024795",
+      "display_name": "Helios Technologies, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -10580,6 +11058,8 @@
         "zero": 0
       },
       "cik": "0001031296",
+      "display_name": "Firstenergy Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10623,6 +11103,8 @@
         "zero": 0
       },
       "cik": "0001031623",
+      "display_name": "Gulf Island Fabrication Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10666,6 +11148,8 @@
         "zero": 0
       },
       "cik": "0001034670",
+      "display_name": "Autoliv Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10709,6 +11193,8 @@
         "zero": 1
       },
       "cik": "0001035002",
+      "display_name": "Valero Energy Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 8,
       "financial": {
@@ -10754,6 +11240,8 @@
         "zero": 0
       },
       "cik": "0001037868",
+      "display_name": "Ametek Inc/",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -10799,6 +11287,8 @@
         "zero": 0
       },
       "cik": "0001039065",
+      "display_name": "OSI Systems Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10842,6 +11332,8 @@
         "zero": 0
       },
       "cik": "0001039684",
+      "display_name": "ONEOK Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -10887,6 +11379,8 @@
         "zero": 0
       },
       "cik": "0001046257",
+      "display_name": "Ingredion Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -10932,6 +11426,8 @@
         "zero": 0
       },
       "cik": "0001049606",
+      "display_name": "Compx International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -10975,6 +11471,8 @@
         "zero": 0
       },
       "cik": "0001054905",
+      "display_name": "Innospec Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -11020,6 +11518,8 @@
         "zero": 0
       },
       "cik": "0001060391",
+      "display_name": "Republic Services, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -11065,6 +11565,8 @@
         "zero": 0
       },
       "cik": "0001062231",
+      "display_name": "Dauch Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11108,6 +11610,8 @@
         "zero": 0
       },
       "cik": "0001069202",
+      "display_name": "Lennox International Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11153,6 +11657,8 @@
         "zero": 0
       },
       "cik": "0001069258",
+      "display_name": "Kratos Defense & Security Solutions, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11196,6 +11702,8 @@
         "zero": 0
       },
       "cik": "0001069899",
+      "display_name": "Phibro Animal Health Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11241,6 +11749,8 @@
         "zero": 0
       },
       "cik": "0001076930",
+      "display_name": "Novanta Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11284,6 +11794,8 @@
         "zero": 0
       },
       "cik": "0001089819",
+      "display_name": "Cleco Corporate Holdings LLC",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11327,6 +11839,8 @@
         "zero": 0
       },
       "cik": "0001090872",
+      "display_name": "Agilent Technologies, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11372,6 +11886,8 @@
         "zero": 0
       },
       "cik": "0001092796",
+      "display_name": "Smith & Wesson Brands, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -11417,6 +11933,8 @@
         "zero": 0
       },
       "cik": "0001093691",
+      "display_name": "PLUG Power Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11460,6 +11978,8 @@
         "zero": 0
       },
       "cik": "0001094285",
+      "display_name": "Teledyne Technologies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 5,
       "financial": {
@@ -11505,6 +12025,8 @@
         "zero": 0
       },
       "cik": "0001096752",
+      "display_name": "EDGEWELL PERSONAL CARE Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -11551,6 +12073,8 @@
         "zero": 0
       },
       "cik": "0001097864",
+      "display_name": "ON Semiconductor Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11596,6 +12120,8 @@
         "zero": 0
       },
       "cik": "0001099800",
+      "display_name": "Edwards Lifesciences Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11639,6 +12165,8 @@
         "zero": 1
       },
       "cik": "0001103982",
+      "display_name": "Mondelez International, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11682,6 +12210,8 @@
         "zero": 0
       },
       "cik": "0001104657",
+      "display_name": "MATERION Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11727,6 +12257,8 @@
         "zero": 0
       },
       "cik": "0001111711",
+      "display_name": "Nisource Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11770,6 +12302,8 @@
         "zero": 0
       },
       "cik": "0001114483",
+      "display_name": "Integer Holdings Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11815,6 +12349,8 @@
         "zero": 0
       },
       "cik": "0001116942",
+      "display_name": "TTM Technologies Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -11860,6 +12396,8 @@
         "zero": 0
       },
       "cik": "0001120370",
+      "display_name": "Broadwind, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11903,6 +12441,8 @@
         "zero": 1
       },
       "cik": "0001122976",
+      "display_name": "Avient Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -11948,6 +12488,8 @@
         "zero": 0
       },
       "cik": "0001130310",
+      "display_name": "Centerpoint Energy Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -11991,6 +12533,8 @@
         "zero": 0
       },
       "cik": "0001130464",
+      "display_name": "Bright Horizon Energy Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12034,6 +12578,8 @@
         "zero": 0
       },
       "cik": "0001133421",
+      "display_name": "Northrop Grumman Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12079,6 +12625,8 @@
         "zero": 0
       },
       "cik": "0001136869",
+      "display_name": "Zimmer Biomet Holdings, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12124,6 +12672,8 @@
         "zero": 0
       },
       "cik": "0001161728",
+      "display_name": "MGE Energy Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12167,6 +12717,8 @@
         "zero": 0
       },
       "cik": "0001173514",
+      "display_name": "Hyster-Yale, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12212,6 +12764,8 @@
         "zero": 0
       },
       "cik": "0001219601",
+      "display_name": "Crown Holdings, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 5,
       "financial": {
@@ -12257,6 +12811,8 @@
         "zero": 0
       },
       "cik": "0001262823",
+      "display_name": "Westlake Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 13,
       "financial": {
@@ -12302,6 +12858,8 @@
         "zero": 0
       },
       "cik": "0001274494",
+      "display_name": "First Solar, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12347,6 +12905,8 @@
         "zero": 0
       },
       "cik": "0001276187",
+      "display_name": "Energy Transfer LP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -12393,6 +12953,8 @@
         "zero": 0
       },
       "cik": "0001282637",
+      "display_name": "Newmarket Corp",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12438,6 +13000,8 @@
         "zero": 0
       },
       "cik": "0001285785",
+      "display_name": "Mosaic Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -12483,6 +13047,8 @@
         "zero": 0
       },
       "cik": "0001287213",
+      "display_name": "Douglas Dynamics, Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12526,6 +13092,8 @@
         "zero": 0
       },
       "cik": "0001289308",
+      "display_name": "EnerSys",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12569,6 +13137,8 @@
         "zero": 0
       },
       "cik": "0001290900",
+      "display_name": "Commercial Vehicle Group, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12612,6 +13182,8 @@
         "zero": 0
       },
       "cik": "0001304280",
+      "display_name": "Novelis Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -12658,6 +13230,8 @@
         "zero": 1
       },
       "cik": "0001306830",
+      "display_name": "Celanese Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -12703,6 +13277,8 @@
         "zero": 1
       },
       "cik": "0001307954",
+      "display_name": "Huntsman CORP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -12748,6 +13324,8 @@
         "zero": 0
       },
       "cik": "0001309402",
+      "display_name": "Green Plains Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12791,6 +13369,8 @@
         "zero": 0
       },
       "cik": "0001318605",
+      "display_name": "Tesla, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -12836,6 +13416,8 @@
         "zero": 0
       },
       "cik": "0001320461",
+      "display_name": "Cooper-Standard Holdings Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -12879,6 +13461,8 @@
         "zero": 1
       },
       "cik": "0001323468",
+      "display_name": "Global Partners LP",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -12925,6 +13509,8 @@
         "zero": 0
       },
       "cik": "0001324404",
+      "display_name": "CF Industries Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -12970,6 +13556,8 @@
         "zero": 0
       },
       "cik": "0001324948",
+      "display_name": "RBC Bearings INC",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -13015,6 +13603,8 @@
         "zero": 0
       },
       "cik": "0001326160",
+      "display_name": "Duke Energy CORP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13058,6 +13648,8 @@
         "zero": 0
       },
       "cik": "0001337298",
+      "display_name": "FutureFuel Corp.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13101,6 +13693,8 @@
         "zero": 0
       },
       "cik": "0001350593",
+      "display_name": "Mueller Water Products, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -13146,6 +13740,8 @@
         "zero": 0
       },
       "cik": "0001364885",
+      "display_name": "Spirit AeroSystems Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13189,6 +13785,8 @@
         "zero": 0
       },
       "cik": "0001376139",
+      "display_name": "CVR Energy Inc",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13232,6 +13830,8 @@
         "zero": 0
       },
       "cik": "0001381531",
+      "display_name": "Domtar CORP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -13277,6 +13877,8 @@
         "zero": 0
       },
       "cik": "0001387467",
+      "display_name": "ALPHA & OMEGA SEMICONDUCTOR Ltd",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13320,6 +13922,8 @@
         "zero": 1
       },
       "cik": "0001389170",
+      "display_name": "Targa Resources Corp.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13363,6 +13967,8 @@
         "zero": 0
       },
       "cik": "0001401257",
+      "display_name": "Forum Energy Technologies, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -13408,6 +14014,8 @@
         "zero": 0
       },
       "cik": "0001408075",
+      "display_name": "Graphic Packaging Holding Co",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -13453,6 +14061,8 @@
         "zero": 0
       },
       "cik": "0001411207",
+      "display_name": "Allison Transmission Holdings Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13496,6 +14106,8 @@
         "zero": 0
       },
       "cik": "0001423902",
+      "display_name": "Western Midstream Partners, LP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13541,6 +14153,8 @@
         "zero": 0
       },
       "cik": "0001439288",
+      "display_name": "Zurn Elkay Water Solutions Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13584,6 +14198,8 @@
         "zero": 0
       },
       "cik": "0001441236",
+      "display_name": "Clearwater Paper Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -13629,6 +14245,8 @@
         "zero": 0
       },
       "cik": "0001466258",
+      "display_name": "Trane Technologies plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 6,
       "financial": {
@@ -13675,6 +14293,8 @@
         "zero": 0
       },
       "cik": "0001466593",
+      "display_name": "Otter Tail Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -13720,6 +14340,8 @@
         "zero": 0
       },
       "cik": "0001467858",
+      "display_name": "General Motors Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -13765,6 +14387,8 @@
         "zero": 0
       },
       "cik": "0001474735",
+      "display_name": "Generac Holdings Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13808,6 +14432,8 @@
         "zero": 0
       },
       "cik": "0001486957",
+      "display_name": "BWX Technologies, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -13853,6 +14479,8 @@
         "zero": 0
       },
       "cik": "0001493594",
+      "display_name": "MACOM Technology Solutions Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -13898,6 +14526,8 @@
         "zero": 0
       },
       "cik": "0001501585",
+      "display_name": "Huntington Ingalls Industries, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -13941,6 +14571,8 @@
         "zero": 0
       },
       "cik": "0001506307",
+      "display_name": "Kinder Morgan, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -13986,6 +14618,8 @@
         "zero": 1
       },
       "cik": "0001510295",
+      "display_name": "Marathon Petroleum Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 10,
       "financial": {
@@ -14031,6 +14665,8 @@
         "zero": 0
       },
       "cik": "0001514705",
+      "display_name": "SunCoke Energy, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14074,6 +14710,8 @@
         "zero": 0
       },
       "cik": "0001519061",
+      "display_name": "Trinseo PLC",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14119,6 +14757,8 @@
         "zero": 0
       },
       "cik": "0001524472",
+      "display_name": "Xylem Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14162,6 +14802,8 @@
         "zero": 0
       },
       "cik": "0001530804",
+      "display_name": "Tronox Holdings plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14207,6 +14849,8 @@
         "zero": 0
       },
       "cik": "0001530950",
+      "display_name": "Post Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14252,6 +14896,8 @@
         "zero": 1
       },
       "cik": "0001534504",
+      "display_name": "PBF Energy Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14297,6 +14943,8 @@
         "zero": 3
       },
       "cik": "0001534701",
+      "display_name": "Phillips 66",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 5,
       "financial": {
@@ -14342,6 +14990,8 @@
         "zero": 0
       },
       "cik": "0001551152",
+      "display_name": "AbbVie Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14385,6 +15035,8 @@
         "zero": 0
       },
       "cik": "0001551182",
+      "display_name": "Eaton Corp plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 9,
       "financial": {
@@ -14430,6 +15082,8 @@
         "zero": 0
       },
       "cik": "0001552275",
+      "display_name": "Sunoco LP",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14473,6 +15127,8 @@
         "zero": 0
       },
       "cik": "0001555280",
+      "display_name": "Zoetis Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14518,6 +15174,8 @@
         "zero": 0
       },
       "cik": "0001585364",
+      "display_name": "PERRIGO Co plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14561,6 +15219,8 @@
         "zero": 0
       },
       "cik": "0001587523",
+      "display_name": "Knowles Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14604,6 +15264,8 @@
         "zero": 0
       },
       "cik": "0001590714",
+      "display_name": "Element Solutions Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -14649,6 +15311,8 @@
         "zero": 0
       },
       "cik": "0001590976",
+      "display_name": "Malibu Boats, Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14694,6 +15358,8 @@
         "zero": 0
       },
       "cik": "0001597672",
+      "display_name": "Rayonier Advanced Materials Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14737,6 +15403,8 @@
         "zero": 0
       },
       "cik": "0001598428",
+      "display_name": "Metallus Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -14782,6 +15450,8 @@
         "zero": 0
       },
       "cik": "0001601046",
+      "display_name": "Keysight Technologies, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14825,6 +15495,8 @@
         "zero": 0
       },
       "cik": "0001603923",
+      "display_name": "Weatherford International Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -14870,6 +15542,8 @@
         "zero": 0
       },
       "cik": "0001604778",
+      "display_name": "Qorvo, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -14915,6 +15589,8 @@
         "zero": 0
       },
       "cik": "0001606757",
+      "display_name": "Kimball Electronics, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -14958,6 +15634,8 @@
         "zero": 0
       },
       "cik": "0001611647",
+      "display_name": "Freshpet, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15001,6 +15679,8 @@
         "zero": 0
       },
       "cik": "0001613103",
+      "display_name": "Medtronic plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -15046,6 +15726,8 @@
         "zero": 1
       },
       "cik": "0001616318",
+      "display_name": "Vista Outdoor Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15091,6 +15773,8 @@
         "zero": 0
       },
       "cik": "0001616862",
+      "display_name": "Axalta Coating Systems Ltd.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15134,6 +15818,8 @@
         "zero": 0
       },
       "cik": "0001622536",
+      "display_name": "Talen Energy Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15177,6 +15863,8 @@
         "zero": 0
       },
       "cik": "0001627223",
+      "display_name": "Chemours Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15222,6 +15910,8 @@
         "zero": 0
       },
       "cik": "0001637459",
+      "display_name": "Kraft Heinz Co",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15265,6 +15955,8 @@
         "zero": 0
       },
       "cik": "0001638290",
+      "display_name": "MasterCraft Boat Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15308,6 +16000,8 @@
         "zero": 0
       },
       "cik": "0001653477",
+      "display_name": "Ingevity Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15353,6 +16047,8 @@
         "zero": 0
       },
       "cik": "0001659166",
+      "display_name": "Fortive Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15396,6 +16092,8 @@
         "zero": 1
       },
       "cik": "0001666700",
+      "display_name": "DuPont de Nemours, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 7,
       "financial": {
@@ -15441,6 +16139,8 @@
         "zero": 3
       },
       "cik": "0001673985",
+      "display_name": "AdvanSix Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15486,6 +16186,8 @@
         "zero": 0
       },
       "cik": "0001674862",
+      "display_name": "Ashland Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 3,
       "financial": {
@@ -15531,6 +16233,8 @@
         "zero": 0
       },
       "cik": "0001681459",
+      "display_name": "TechnipFMC plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15576,6 +16280,8 @@
         "zero": 0
       },
       "cik": "0001681622",
+      "display_name": "Varex Imaging Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15621,6 +16327,8 @@
         "zero": 0
       },
       "cik": "0001687221",
+      "display_name": "REV Group, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -15666,6 +16374,8 @@
         "zero": 0
       },
       "cik": "0001692787",
+      "display_name": "Kinetik Holdings Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15709,6 +16419,8 @@
         "zero": 2
       },
       "cik": "0001692819",
+      "display_name": "Vistra Corp.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15754,6 +16466,8 @@
         "zero": 1
       },
       "cik": "0001694426",
+      "display_name": "Delek US Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15797,6 +16511,8 @@
         "zero": 1
       },
       "cik": "0001707925",
+      "display_name": "Linde PLC",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -15842,6 +16558,8 @@
         "zero": 0
       },
       "cik": "0001708035",
+      "display_name": "Ecovyst Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15885,6 +16603,8 @@
         "zero": 0
       },
       "cik": "0001711269",
+      "display_name": "Evergy, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -15928,6 +16648,8 @@
         "zero": 0
       },
       "cik": "0001720635",
+      "display_name": "nVent Electric plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -15973,6 +16695,8 @@
         "zero": 0
       },
       "cik": "0001723089",
+      "display_name": "ChampionX Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16018,6 +16742,8 @@
         "zero": 0
       },
       "cik": "0001723128",
+      "display_name": "Amneal Pharmaceuticals, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16063,6 +16789,8 @@
         "zero": 0
       },
       "cik": "0001730168",
+      "display_name": "Broadcom Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16108,6 +16836,8 @@
         "zero": 0
       },
       "cik": "0001739445",
+      "display_name": "Arcosa, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16153,6 +16883,8 @@
         "zero": 2
       },
       "cik": "0001751788",
+      "display_name": "DOW Inc.",
+      "display_name_changed": true,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16198,6 +16930,8 @@
         "zero": 0
       },
       "cik": "0001757073",
+      "display_name": "Envista Holdings Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16241,6 +16975,8 @@
         "zero": 0
       },
       "cik": "0001757898",
+      "display_name": "STERIS plc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 4,
       "financial": {
@@ -16286,6 +17022,8 @@
         "zero": 0
       },
       "cik": "0001766368",
+      "display_name": "Mayville Engineering Company, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16329,6 +17067,8 @@
         "zero": 0
       },
       "cik": "0001770450",
+      "display_name": "Xerox Holdings Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16376,6 +17116,8 @@
         "zero": 0
       },
       "cik": "0001781335",
+      "display_name": "Otis Worldwide Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16419,6 +17161,8 @@
         "zero": 0
       },
       "cik": "0001786431",
+      "display_name": "Reynolds Consumer Products Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {
@@ -16464,6 +17208,8 @@
         "zero": 0
       },
       "cik": "0001786842",
+      "display_name": "Vontier Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16507,6 +17253,8 @@
         "zero": 0
       },
       "cik": "0001792044",
+      "display_name": "Viatris Inc",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16552,6 +17300,8 @@
         "zero": 8
       },
       "cik": "0001834622",
+      "display_name": "Hayward Holdings, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16597,6 +17347,8 @@
         "zero": 0
       },
       "cik": "0001872789",
+      "display_name": "Embecta Corp.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 1,
       "financial": {
@@ -16642,6 +17394,8 @@
         "zero": 0
       },
       "cik": "0001877322",
+      "display_name": "ESAB Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16685,6 +17439,8 @@
         "zero": 0
       },
       "cik": "0001906324",
+      "display_name": "QuidelOrtho Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16728,6 +17484,8 @@
         "zero": 0
       },
       "cik": "0001921963",
+      "display_name": "Atmus Filtration Technologies Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16771,6 +17529,8 @@
         "zero": 0
       },
       "cik": "0001932393",
+      "display_name": "GE HealthCare Technologies Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16814,6 +17574,8 @@
         "zero": 0
       },
       "cik": "0001967680",
+      "display_name": "Veralto Corp",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 0,
       "financial": {
@@ -16857,6 +17619,8 @@
         "zero": 0
       },
       "cik": "0001968487",
+      "display_name": "Worthington Steel, Inc.",
+      "display_name_changed": false,
       "epa_tri_program_url": "https://www.epa.gov/toxics-release-inventory-tri-program",
       "fill_used_plant_years": 2,
       "financial": {

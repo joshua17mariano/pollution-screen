@@ -37,6 +37,27 @@ POSITION_BANDS = {
 }
 EVALUATIVE = re.compile(r"\b(?:polluter|offender|clean|dirty|good|bad|best|worst)\b", re.IGNORECASE)
 
+FILING_SUFFIX = re.compile(r"(?:\s*/[A-Z]{2,4}/?)+\s*$")
+TITLE_WORDS = {"AND", "CO", "CORP", "INC", "LTD", "NEW", "OF", "THE"}
+CAPITALIZED_INITIALISMS = {"LLC", "LLP", "LP", "ONEOK", "PLC"}
+
+
+def company_display_name(name, ticker):
+    shortened = FILING_SUFFIX.sub("", name).strip()
+    if not shortened.isupper():
+        return shortened
+
+    def display_word(match):
+        word = match.group()
+        if word in TITLE_WORDS:
+            return word.title()
+        if len(word) <= 5 and (word == ticker or word in CAPITALIZED_INITIALISMS
+                               or len(word) <= 3 or not set(word) & set("AEIOU")):
+            return word
+        return word.title()
+
+    return re.sub(r"[A-Z]+", display_word, shortened)
+
 CARD_QUERY = """
 WITH intensity AS (
     SELECT m.*,
@@ -105,14 +126,15 @@ def card_record(row, penalty_counts):
         ("shares_fallback", financial["shares_fallback"]),
         ("revenue_filing_date", row.pop("revenue_filing_date_flag")),
     ) if value]
-    for field in ("name", "ticker"):
-        if row[field] and EVALUATIVE.search(row[field]):
-            row[field] = None
+    if row["ticker"] and EVALUATIVE.search(row["ticker"]):
+        row["ticker"] = None
+    display_name = company_display_name(row["name"], row["ticker"])
     bands = POSITION_BANDS[row.pop("group_partition")]
     position_band = bands[row.pop("group_bucket") - 1]
     return dict(
         row, group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
-        position_band=position_band,
+        position_band=position_band, display_name=display_name,
+        display_name_changed=display_name != row["name"],
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
         cases_prior_3y={band: penalty_counts[band] for band in PENALTY_BANDS},
         financial=financial, flags=flags, held_out_identity_r6=NOT_VERIFIED,
