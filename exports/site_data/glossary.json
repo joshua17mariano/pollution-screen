@@ -54,6 +54,10 @@
       "term": "survivors-only"
     },
     {
+      "definition": "The company name shown on its card. Formatting removes filing qualifiers and slashes, normalizes Inc, Corp and Co, and uses title case for uppercase words outside the approved acronym list. The source spelling of plc or PLC is preserved. Exact name overrides supply brand spelling, capitalization and punctuation. The source name is retained.",
+      "term": "display name"
+    },
+    {
       "definition": "The on-site TRI total is under one pound before display rounding.",
       "term": "very_small_reported_total"
     },

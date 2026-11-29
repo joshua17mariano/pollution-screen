@@ -66,6 +66,10 @@ GLOSSARY = {
                       "that meet the minimum size for the formation.",
     "survivors-only": "The locked market sample uses histories tied to issuers with available "
                       "current ticker mappings. Companies lacking usable histories may be absent.",
+    "display name": "The company name shown on its card. Formatting removes filing qualifiers and slashes, "
+                    "normalizes Inc, Corp and Co, and uses title case for uppercase words outside the "
+                    "approved acronym list. The source spelling of plc or PLC is preserved. Exact "
+                    "name overrides supply brand spelling, capitalization and punctuation. The source name is retained.",
     "very_small_reported_total": "The on-site TRI total is under one pound before display rounding.",
     "fill": "From reporting year 2021, eligible blank submitted-parent entries can use the reported "
             "parent on Type 1A. The resulting links retain a flag.",

@@ -68,7 +68,7 @@
             "type": "string"
           },
           "display_name": {
-            "description": "Remove trailing slash-delimited filing qualifiers of two to four uppercase letters. For an otherwise all-capital name, title-case words and legal suffixes such as Inc and Corp. Preserve words of up to five letters that match the ticker, are known uppercase forms, have no standard vowels or are at most three letters, except common words and legal suffixes. Punctuation and existing mixed case are retained.",
+            "description": "Company name for display. Remove trailing slash-delimited filing qualifiers and slashes, and collapse whitespace. Normalize Inc, Corp and Co, and preserve the source spelling of plc or PLC. Title-case other uppercase tokens unless they are on the approved acronym list. Keep punctuation such as commas and periods. Apply exact source-name overrides last for documented brand spelling, capitalization and punctuation.",
             "type": "string"
           },
           "display_name_changed": {
