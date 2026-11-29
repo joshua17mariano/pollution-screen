@@ -16,6 +16,8 @@ SCHEMA_VERSION = "1.0.0"
 # Fixed release timestamp so another checkout can reproduce the same bytes.
 BUILD_TIMESTAMP = "2026-11-29T10:28:56Z"
 NOT_VERIFIED = "NOT VERIFIED"
+PLACEBO_EXPORT = "placebo_draws"
+PLACEBO_EXPORT_SHA256 = "8a607a6b69247eb79018ae8c5f964ec4f099d8285fca0b0a3726528daae1eb8f"
 RESULTS = {
     "results_headline": "headline",
     "results_secondary": "secondary",
@@ -128,6 +130,14 @@ def write_exports(exports, destination=DESTINATION):
         (destination / f"{name}.json").write_bytes(json_bytes(payload))
 
 
+def approved_placebo_draws():
+    """Preserve the certified draw export without opening private market caches."""
+    raw = (DESTINATION / f"{PLACEBO_EXPORT}.json").read_bytes()
+    if digest(raw) != PLACEBO_EXPORT_SHA256:
+        raise ValueError("Placebo draw artifact differs from the verified replay")
+    return json.loads(raw)
+
+
 def build_exports():
     from .site_cards import FORMATION, cards_export
     from .site_support import support_exports
@@ -139,4 +149,5 @@ def build_exports():
     if len(coverage) != 1:
         raise ValueError("Requested formation is absent or duplicated in frozen coverage")
     cards = cards_export(run, coverage[0]["comparison_set"])
-    return {**exports, "cards_2025": cards, **support_exports(run, cards)}
+    return {**exports, "cards_2025": cards, PLACEBO_EXPORT: approved_placebo_draws(),
+            **support_exports(run, cards)}

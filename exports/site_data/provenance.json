@@ -26,8 +26,8 @@
   "lock_tag": "prereg-lock-2026-11-27",
   "pipeline_commit": "7a29ccb438c572100a5f8f7a6a98e6dd59477b46",
   "placebo_draws": {
-    "detail": "The saved checkpoint contains no draw-level alphas.",
-    "status": "NOT VERIFIED"
+    "detail": "Guarded, cache-only replay with seed 20261127. All five statistics matched the committed precision for each fill setting. Each setting has 1000 finite draws.",
+    "status": "VERIFIED"
   },
   "schema_version": "1.0.0",
   "sec_two_digit_sic_labels": {

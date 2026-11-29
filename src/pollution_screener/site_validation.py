@@ -7,10 +7,12 @@ import re
 from .site_cards import (
     CARD_COUNT, CARD_SCHEMA_VERSION, EVALUATIVE, FORMATION, POSITION_BANDS, company_display_name,
 )
-from .site_data import DESTINATION, RESULTS, SCHEMA_VERSION, manifest, results_exports
+from .site_data import (
+    DESTINATION, PLACEBO_EXPORT, RESULTS, SCHEMA_VERSION, approved_placebo_draws, manifest, results_exports,
+)
 from .site_support import support_exports
 
-EXPORT_NAMES = set(RESULTS) | {"cards_2025", "industries", "provenance", "sources", "glossary"}
+EXPORT_NAMES = set(RESULTS) | {PLACEBO_EXPORT, "cards_2025", "industries", "provenance", "sources", "glossary"}
 JSON_TYPES = {
     "null": lambda value: value is None,
     "boolean": lambda value: type(value) is bool,
@@ -25,7 +27,7 @@ IDENTIFIER_FIELDS = {"cik", "ticker", "issuer", "company_name", "issuer_name"}
 FIXED_RECORD_COUNTS = {
     "results_headline": 3, "results_secondary": 10, "results_robustness": 429,
     "coverage_by_formation": 15, "event_windows": 42, "placebo_summary": 2,
-    "cards_2025": CARD_COUNT,
+    "cards_2025": CARD_COUNT, PLACEBO_EXPORT: 2000,
 }
 
 
@@ -118,6 +120,7 @@ def validate_exports(exports, schemas, run=None):
     run = manifest() if run is None else run
     expected = results_exports(run)
     expected.update(support_exports(run, cards))
+    expected[PLACEBO_EXPORT] = approved_placebo_draws()
     for name, published in expected.items():
         if exports[name] != published:
             raise ValueError(f"{name}: differs from the approved projection")

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "annual_alpha_pct": {
+            "type": "number"
+          },
+          "draw": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "fill_enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "annual_alpha_pct",
+          "draw",
+          "fill_enabled"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2000,
+      "minItems": 2000,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "seed": {
+      "const": 20261127,
+      "type": "integer"
+    },
+    "source_file": {
+      "const": "placebo.csv",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "records",
+    "schema_version",
+    "seed",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "placebo_draws",
+  "type": "object"
+}

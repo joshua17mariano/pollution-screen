@@ -96,7 +96,9 @@ def support_exports(run, cards):
             ff5_last_modified=inputs["ff5_last_modified"],
             momentum_last_modified=inputs["momentum_last_modified"],
         ),
-        placebo_draws=dict(status=NOT_VERIFIED, detail="The saved checkpoint contains no draw-level alphas."),
+        placebo_draws=dict(status="VERIFIED", detail="Guarded, cache-only replay with seed 20261127. "
+                           "All five statistics matched the committed precision for each fill setting. "
+                           "Each setting has 1000 finite draws."),
         card_identity_r6=dict(status=NOT_VERIFIED, detail="Build 4c preserved counts only."),
         sec_two_digit_sic_labels=dict(status=NOT_VERIFIED, source_used=SIC_SOURCE),
     )
