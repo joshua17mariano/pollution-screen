@@ -1,0 +1,60 @@
+{
+  "build_timestamp": "2026-11-29T10:28:56Z",
+  "records": [
+    {
+      "definition": "TRI Form R quantities released at a reporting facility, expressed in pounds. The total excludes transfers to other facilities.",
+      "term": "on-site releases"
+    },
+    {
+      "definition": "A TRI certification statement that eligible reporters may submit in place of Form R. It records certification without quantities used for the on-site measure.",
+      "term": "Form A"
+    },
+    {
+      "definition": "On-site pounds per million dollars of reported revenue in USD.",
+      "term": "intensity"
+    },
+    {
+      "definition": "Position from 0 to 100 among peers. Intensity percentiles increase with pounds per revenue. Ties receive the average of their positions. Financial score percentiles use the peers with a complete score.",
+      "term": "percentile within group"
+    },
+    {
+      "definition": "The saved intensity group assignment. Groups of 10 or 11 use halves. Groups of at least 12 use thirds.",
+      "term": "position band"
+    },
+    {
+      "definition": "Natural log of the ratio of mean on-site pounds in 2022 to 2024 to mean pounds in 2019 to 2021 for the same qualifying plants.",
+      "term": "same-plant change"
+    },
+    {
+      "definition": "December 31 of the year after the TRI reporting year. The holding period covers the following calendar year.",
+      "term": "formation"
+    },
+    {
+      "definition": "The regression intercept after accounting for the stated factors, expressed here as an annual percentage using 12 times the monthly intercept.",
+      "term": "alpha"
+    },
+    {
+      "definition": "The locked annual alpha threshold of -2.0 percent. The headline rule passes when the lower confidence bound exceeds it.",
+      "term": "margin"
+    },
+    {
+      "definition": "The locked annual reference of -0.9 percent. The study reports whether the headline confidence interval excludes it.",
+      "term": "reference line"
+    },
+    {
+      "definition": "Issuers with eligible on-site pounds and USD revenue in SIC groups that meet the minimum size for the formation.",
+      "term": "comparison set"
+    },
+    {
+      "definition": "The locked market sample uses histories tied to issuers with available current ticker mappings. Companies lacking usable histories may be absent.",
+      "term": "survivors-only"
+    },
+    {
+      "definition": "From reporting year 2021, eligible blank submitted-parent entries can use the reported parent on Type 1A. The resulting links retain a flag.",
+      "term": "fill"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_file": "lock.yaml",
+  "source_sha256": "b8b4e7a7cb39861ff0a17b60f725132b8f21cb21c73c3eff5148107c258672a3"
+}

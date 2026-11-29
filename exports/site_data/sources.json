@@ -1,0 +1,57 @@
+{
+  "build_timestamp": "2026-11-29T10:28:56Z",
+  "records": [
+    {
+      "name": "EPA TRI Basic Plus",
+      "supplies": "Facility on-site releases, Form A use and reported parent fields.",
+      "terms_note": "EPA's general copyright notice describes noncommercial, scientific and educational use of EPA-site documents. A dataset-specific reuse license is NOT VERIFIED.",
+      "terms_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "url": "https://www.epa.gov/node/17437"
+    },
+    {
+      "name": "EPA ECHO ICIS-FE&C",
+      "supplies": "Civil enforcement settlement dates and assessed penalty components.",
+      "terms_note": "EPA's general copyright notice describes noncommercial, scientific and educational use of EPA-site documents. A dataset-specific reuse license is NOT VERIFIED.",
+      "terms_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "url": "https://echo.epa.gov/tools/data-downloads/icis-fec-download-summary"
+    },
+    {
+      "name": "EPA Facility Registry Service",
+      "supplies": "Facility identifiers used to connect ECHO cases to TRI facilities.",
+      "terms_note": "EPA's general copyright notice describes noncommercial, scientific and educational use of EPA-site documents. A dataset-specific reuse license is NOT VERIFIED.",
+      "terms_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "url": "https://echo.epa.gov/tools/data-downloads/frs-download-summary"
+    },
+    {
+      "name": "SEC EDGAR",
+      "supplies": "Public filing identifiers, company names, filing dates, SIC codes and financial facts.",
+      "terms_note": "Public access is subject to SEC website policy and fair access guidance. A dataset-specific redistribution license is NOT VERIFIED.",
+      "terms_url": "https://www.sec.gov/about/privacy-information",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "name": "OSHA SIC Manual",
+      "supplies": "Standard SIC major group titles used for the industry display.",
+      "terms_note": "A dataset-specific reuse license is NOT VERIFIED.",
+      "terms_url": "https://www.osha.gov/aboutosha/website-policies",
+      "url": "https://www.osha.gov/data/sic-manual"
+    },
+    {
+      "name": "Yahoo Finance via yfinance",
+      "supplies": "Adjusted histories used to compute the locked study aggregates.",
+      "terms_note": "The yfinance documentation describes Yahoo data as intended for personal use. Data redistribution rights are NOT VERIFIED.",
+      "terms_url": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+      "url": "https://finance.yahoo.com/"
+    },
+    {
+      "name": "Kenneth R. French Data Library",
+      "supplies": "Five-factor and momentum controls used for the locked estimates.",
+      "terms_note": "An explicit redistribution license is NOT VERIFIED in the library page or ZIP headers.",
+      "terms_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_file": "run_manifest.json",
+  "source_sha256": "e387766bb62f5dedb9c1148ca08cd17d679483c251db8531c3bfe131b87ed3b3"
+}
