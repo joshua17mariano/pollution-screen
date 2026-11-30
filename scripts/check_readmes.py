@@ -12,7 +12,7 @@ READMES = ("README.md", "site/README.md")
 # These documented inputs or outputs are deliberately absent in a fresh clone.
 LOCAL_PATHS = {
     ".venv", ".venv/bin/python",
-    "data/raw_samples", "data/build/pollution.duckdb", "docs/audit", "site/dist",
+    "data/raw_samples", "data/build/pollution.duckdb", "docs/audit", "site/dist", "site/node_modules/.bin/astro",
 }
 SHELL_BLOCK = re.compile(r"^```(?:sh|bash|shell)\s*\n(.*?)^```", re.M | re.S)
 LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")

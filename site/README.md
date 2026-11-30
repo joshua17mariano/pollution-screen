@@ -11,7 +11,13 @@ npm ci
 npm run dev
 ```
 
-Use the URL printed by Astro. `npm run build` creates the static site in `dist/`. `npm run check` runs TypeScript checks, verifies schemas and hashes during the build, compares numbers and chart payloads with the source JSON, scans wording and external URLs, checks page budgets, and computes color contrast.
+Open the `/pollution-screen/` path at the local URL printed by Astro. Stop the background development server when finished.
+
+```sh
+ASTRO_TELEMETRY_DISABLED=1 ./node_modules/.bin/astro dev stop
+```
+
+`npm run build` creates the static site in `dist/`. `npm run check` runs TypeScript checks, verifies schemas and hashes during the build, compares numbers and chart payloads with the source JSON, scans wording and external URLs, checks page budgets, and computes color contrast.
 
 If npm's default cache directory is unwritable, pass `--cache /tmp/pollution-site-npm` to `npm ci`.
 
