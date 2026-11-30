@@ -48,6 +48,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1750",
       "sic2": "37",
       "ticker": "AIR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AIR"
@@ -99,6 +102,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1800",
       "sic2": "28",
       "ticker": "ABT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ABT"
@@ -148,6 +154,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=2969",
       "sic2": "28",
       "ticker": "APD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "APD"
@@ -199,6 +208,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4127",
       "sic2": "36",
       "ticker": "SWKS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SWKS"
@@ -251,6 +263,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4281",
       "sic2": "33",
       "ticker": "HWM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HWM"
@@ -302,6 +317,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4904",
       "sic2": "49",
       "ticker": "AEP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AEP"
@@ -353,6 +371,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=5981",
       "sic2": "28",
       "ticker": "AVD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AVD"
@@ -402,6 +423,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=6176",
       "sic2": "35",
       "ticker": "AP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AP"
@@ -451,6 +475,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=6281",
       "sic2": "36",
       "ticker": "ADI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ADI"
@@ -503,6 +530,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=7084",
       "sic2": "20",
       "ticker": "ADM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ADM"
@@ -552,6 +582,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8063",
       "sic2": "37",
       "ticker": "ATRO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ATRO"
@@ -603,6 +636,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8818",
       "sic2": "26",
       "ticker": "AVY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AVY"
@@ -654,6 +690,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8947",
       "sic2": "34",
       "ticker": "AZZ",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AZZ"
@@ -705,6 +744,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9092",
       "sic2": "38",
       "ticker": "BMI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BMI"
@@ -754,6 +796,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9326",
       "sic2": "28",
       "ticker": "BCPC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BCPC"
@@ -803,6 +848,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9389",
       "sic2": "34",
       "ticker": "BALL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BALL"
@@ -852,6 +900,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=10456",
       "sic2": "38",
       "ticker": "BAX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BAX"
@@ -901,6 +952,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=10795",
       "sic2": "38",
       "ticker": "BDX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BDX"
@@ -950,6 +1004,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=12208",
       "sic2": "38",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "BIO",
@@ -1002,6 +1060,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=12927",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "BA",
@@ -1054,6 +1116,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=14272",
       "sic2": "28",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "BMY",
@@ -1106,6 +1172,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=14930",
       "sic2": "35",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "BC",
@@ -1156,6 +1226,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=16040",
       "sic2": "28",
       "ticker": "CBT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CBT"
@@ -1205,6 +1278,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=16732",
       "sic2": "20",
       "ticker": "CPB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CPB"
@@ -1254,6 +1330,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=17843",
       "sic2": "33",
       "ticker": "CRS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CRS"
@@ -1305,6 +1384,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=18230",
       "sic2": "35",
       "ticker": "CAT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CAT"
@@ -1357,6 +1439,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21076",
       "sic2": "28",
       "ticker": "CLX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CLX"
@@ -1408,6 +1493,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21344",
       "sic2": "20",
       "ticker": "KO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KO"
@@ -1457,6 +1545,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21665",
       "sic2": "28",
       "ticker": "CL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CL"
@@ -1509,6 +1600,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=22444",
       "sic2": "33",
       "ticker": "CMC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CMC"
@@ -1560,6 +1654,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=23217",
       "sic2": "20",
       "ticker": "CAG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CAG"
@@ -1611,6 +1708,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=24545",
       "sic2": "20",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "TAP",
@@ -1663,6 +1764,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=24741",
       "sic2": "33",
       "ticker": "GLW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GLW"
@@ -1712,6 +1816,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26058",
       "sic2": "36",
       "ticker": "CTS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CTS"
@@ -1763,6 +1870,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26172",
       "sic2": "35",
       "ticker": "CMI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CMI"
@@ -1812,6 +1922,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26324",
       "sic2": "35",
       "ticker": "CW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CW"
@@ -1863,6 +1976,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26780",
       "sic2": "37",
       "ticker": "DAN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DAN"
@@ -1912,6 +2028,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29002",
       "sic2": "36",
       "ticker": "DIOD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DIOD"
@@ -1961,6 +2080,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29644",
       "sic2": "35",
       "ticker": "DCI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DCI"
@@ -2012,6 +2134,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29905",
       "sic2": "35",
       "ticker": "DOV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DOV"
@@ -2063,6 +2188,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=30305",
       "sic2": "37",
       "ticker": "DCO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DCO"
@@ -2114,6 +2242,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=30625",
       "sic2": "35",
       "ticker": "FLS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FLS"
@@ -2163,6 +2294,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31235",
       "sic2": "38",
       "ticker": "KODK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KODK"
@@ -2212,6 +2346,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31462",
       "sic2": "28",
       "ticker": "ECL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ECL"
@@ -2261,6 +2398,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31791",
       "sic2": "38",
       "ticker": "RVTY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RVTY"
@@ -2312,6 +2452,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=32604",
       "sic2": "36",
       "ticker": "EMR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EMR"
@@ -2365,6 +2508,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=34088",
       "sic2": "29",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -2412,6 +2556,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=37785",
       "sic2": "28",
       "ticker": "FMC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FMC"
@@ -2463,6 +2610,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=37996",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "F",
@@ -2517,6 +2670,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=38725",
       "sic2": "36",
       "ticker": "FELE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FELE"
@@ -2568,6 +2724,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=40533",
       "sic2": "37",
       "ticker": "GD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GD"
@@ -2619,6 +2778,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=40704",
       "sic2": "20",
       "ticker": "GIS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GIS"
@@ -2668,6 +2830,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=41719",
       "sic2": "26",
       "ticker": "MAGN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MAGN"
@@ -2719,6 +2884,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=42682",
       "sic2": "35",
       "ticker": "GRC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GRC"
@@ -2768,6 +2936,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=42888",
       "sic2": "35",
       "ticker": "GGG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GGG"
@@ -2819,6 +2990,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=43920",
       "sic2": "34",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "GEF",
@@ -2869,6 +3044,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=46250",
       "sic2": "51",
       "ticker": "HWKN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HWKN"
@@ -2918,6 +3096,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=46619",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "HEI",
@@ -2970,6 +3152,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=48465",
       "sic2": "20",
       "ticker": "HRL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HRL"
@@ -3021,6 +3206,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=48898",
       "sic2": "36",
       "ticker": "HUBB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HUBB"
@@ -3072,6 +3260,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=49826",
       "sic2": "35",
       "ticker": "ITW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ITW"
@@ -3121,6 +3312,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=50725",
       "sic2": "34",
       "ticker": "GFF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GFF"
@@ -3170,6 +3364,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=50863",
       "sic2": "36",
       "ticker": "INTC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "INTC"
@@ -3221,6 +3418,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=51253",
       "sic2": "28",
       "ticker": "IFF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "IFF"
@@ -3273,6 +3473,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=51434",
       "sic2": "26",
       "ticker": "IP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "IP"
@@ -3324,6 +3527,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55067",
       "sic2": "20",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -3373,6 +3577,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55242",
       "sic2": "35",
       "ticker": "KMT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KMT"
@@ -3424,6 +3631,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55785",
       "sic2": "26",
       "ticker": "KMB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KMB"
@@ -3473,6 +3683,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=59478",
       "sic2": "28",
       "ticker": "LLY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LLY"
@@ -3524,6 +3737,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=59527",
       "sic2": "35",
       "ticker": "LECO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LECO"
@@ -3573,6 +3789,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=60714",
       "sic2": "28",
       "ticker": "LXU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LXU"
@@ -3622,6 +3841,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=61986",
       "sic2": "35",
       "ticker": "MTW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MTW"
@@ -3673,6 +3895,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=62996",
       "sic2": "34",
       "ticker": "MAS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MAS"
@@ -3724,6 +3949,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=63296",
       "sic2": "33",
       "ticker": "MATW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MATW"
@@ -3773,6 +4001,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=65984",
       "sic2": "49",
       "ticker": "ETR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ETR"
@@ -3824,6 +4055,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=66740",
       "sic2": "38",
       "ticker": "MMM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MMM"
@@ -3873,6 +4107,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=66756",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -3920,6 +4155,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67347",
       "sic2": "35",
       "ticker": "MOD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MOD"
@@ -3971,6 +4209,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67716",
       "sic2": "49",
       "ticker": "MDU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MDU"
@@ -4022,6 +4263,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67887",
       "sic2": "35",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "MOG-A",
@@ -4074,6 +4319,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=72903",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "XEL",
@@ -4127,6 +4376,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=73309",
       "sic2": "33",
       "ticker": "NUE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NUE"
@@ -4178,6 +4430,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=74303",
       "sic2": "28",
       "ticker": "OLN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OLN"
@@ -4229,6 +4484,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=75362",
       "sic2": "37",
       "ticker": "PCAR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PCAR"
@@ -4280,6 +4538,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=75677",
       "sic2": "26",
       "ticker": "PKG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PKG"
@@ -4331,6 +4592,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76267",
       "sic2": "37",
       "ticker": "PKE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PKE"
@@ -4380,6 +4644,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76282",
       "sic2": "34",
       "ticker": "PKOH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PKOH"
@@ -4431,6 +4698,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76334",
       "sic2": "34",
       "ticker": "PH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PH"
@@ -4482,6 +4752,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76605",
       "sic2": "37",
       "ticker": "PATK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PATK"
@@ -4531,6 +4804,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=77360",
       "sic2": "35",
       "ticker": "PNR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PNR"
@@ -4582,6 +4858,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=77476",
       "sic2": "20",
       "ticker": "PEP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PEP"
@@ -4633,6 +4912,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=78003",
       "sic2": "28",
       "ticker": "PFE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PFE"
@@ -4684,6 +4966,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=79879",
       "sic2": "28",
       "ticker": "PPG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PPG"
@@ -4736,6 +5021,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=80172",
       "sic2": "34",
       "ticker": "NPK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NPK"
@@ -4787,6 +5075,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=80424",
       "sic2": "28",
       "ticker": "PG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PG"
@@ -4836,6 +5127,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=81362",
       "sic2": "29",
       "ticker": "KWR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KWR"
@@ -4885,6 +5179,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=82811",
       "sic2": "35",
       "ticker": "RRX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RRX"
@@ -4934,6 +5231,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=84748",
       "sic2": "28",
       "ticker": "ROG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ROG"
@@ -4986,6 +5286,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88121",
       "sic2": "51",
       "ticker": "SEB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SEB"
@@ -5037,6 +5340,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88205",
       "sic2": "35",
       "ticker": "SPXC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SPXC"
@@ -5086,6 +5392,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88948",
       "sic2": "20",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "SENEA",
@@ -5138,6 +5448,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=89439",
       "sic2": "33",
       "ticker": "MLI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MLI"
@@ -5187,6 +5500,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=90168",
       "sic2": "37",
       "ticker": "SIF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SIF"
@@ -5239,6 +5555,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91419",
       "sic2": "20",
       "ticker": "SJM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SJM"
@@ -5290,6 +5609,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91440",
       "sic2": "34",
       "ticker": "SNA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SNA"
@@ -5341,6 +5663,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91767",
       "sic2": "26",
       "ticker": "SON",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SON"
@@ -5392,6 +5717,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=92122",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "SO",
@@ -5444,6 +5775,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93389",
       "sic2": "37",
       "ticker": "SMP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SMP"
@@ -5496,6 +5830,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93410",
       "sic2": "29",
       "ticker": "CVX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CVX"
@@ -5548,6 +5885,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93556",
       "sic2": "34",
       "ticker": "SWK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SWK"
@@ -5599,6 +5939,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=94049",
       "sic2": "28",
       "ticker": "SCL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SCL"
@@ -5648,6 +5991,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=95029",
       "sic2": "34",
       "ticker": "RGR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RGR"
@@ -5697,6 +6043,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=95953",
       "sic2": "28",
       "ticker": "ACNT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ACNT"
@@ -5748,6 +6097,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97216",
       "sic2": "35",
       "ticker": "TEX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TEX"
@@ -5797,6 +6149,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97476",
       "sic2": "36",
       "ticker": "TXN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TXN"
@@ -5848,6 +6203,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97745",
       "sic2": "38",
       "ticker": "TMO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TMO"
@@ -5899,6 +6257,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=98362",
       "sic2": "35",
       "ticker": "TKR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TKR"
@@ -5950,6 +6311,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=99780",
       "sic2": "37",
       "ticker": "TRN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TRN"
@@ -6001,6 +6365,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=100493",
       "sic2": "20",
       "ticker": "TSN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TSN"
@@ -6052,6 +6419,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=101829",
       "sic2": "37",
       "ticker": "RTX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RTX"
@@ -6101,6 +6471,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=102037",
       "sic2": "51",
       "ticker": "UVV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "UVV"
@@ -6152,6 +6525,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=102729",
       "sic2": "34",
       "ticker": "VMI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VMI"
@@ -6201,6 +6577,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=103145",
       "sic2": "35",
       "ticker": "VECO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VECO"
@@ -6252,6 +6631,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=103730",
       "sic2": "36",
       "ticker": "VSH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VSH"
@@ -6301,6 +6683,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=106040",
       "sic2": "35",
       "ticker": "WDC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WDC"
@@ -6350,6 +6735,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=106640",
       "sic2": "36",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "WHR",
@@ -6402,6 +6791,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=107263",
       "sic2": "49",
       "ticker": "WMB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WMB"
@@ -6453,6 +6845,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=107687",
       "sic2": "37",
       "ticker": "WGO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WGO"
@@ -6502,6 +6897,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=108516",
       "sic2": "33",
       "ticker": "WOR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WOR"
@@ -6554,6 +6952,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=110621",
       "sic2": "28",
       "ticker": "RPM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RPM"
@@ -6605,6 +7006,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=200406",
       "sic2": "28",
       "ticker": "JNJ",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "JNJ"
@@ -6656,6 +7060,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=216228",
       "sic2": "35",
       "ticker": "ITT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ITT"
@@ -6707,6 +7114,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=217346",
       "sic2": "37",
       "ticker": "TXT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TXT"
@@ -6758,6 +7168,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=277509",
       "sic2": "37",
       "ticker": "FSS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FSS"
@@ -6807,6 +7220,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310142",
       "sic2": "28",
       "ticker": "SXT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SXT"
@@ -6858,6 +7274,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310158",
       "sic2": "28",
       "ticker": "MRK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MRK"
@@ -6907,6 +7326,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310354",
       "sic2": "35",
       "ticker": "SXI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SXI"
@@ -6956,6 +7378,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310764",
       "sic2": "38",
       "ticker": "SYK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SYK"
@@ -7007,6 +7432,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=313616",
       "sic2": "38",
       "ticker": "DHR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DHR"
@@ -7056,6 +7484,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=313927",
       "sic2": "28",
       "ticker": "CHD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CHD"
@@ -7107,6 +7538,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=315189",
       "sic2": "35",
       "ticker": "DE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DE"
@@ -7158,6 +7592,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=318154",
       "sic2": "28",
       "ticker": "AMGN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AMGN"
@@ -7207,6 +7644,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=352541",
       "sic2": "49",
       "ticker": "LNT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LNT"
@@ -7256,6 +7696,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=354707",
       "sic2": "49",
       "ticker": "HE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HE"
@@ -7307,6 +7750,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=355811",
       "sic2": "37",
       "ticker": "GNTX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GNTX"
@@ -7358,6 +7804,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=707549",
       "sic2": "35",
       "ticker": "LRCX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LRCX"
@@ -7407,6 +7856,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=711377",
       "sic2": "28",
       "ticker": "NEOG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NEOG"
@@ -7456,6 +7908,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=711404",
       "sic2": "38",
       "ticker": "COO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "COO"
@@ -7507,6 +7962,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=715957",
       "sic2": "49",
       "ticker": "D",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "D"
@@ -7556,6 +8014,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=717605",
       "sic2": "28",
       "ticker": "HXL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HXL"
@@ -7605,6 +8066,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=721371",
       "sic2": "51",
       "ticker": "CAH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CAH"
@@ -7654,6 +8118,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=722313",
       "sic2": "36",
       "ticker": "NSYS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NSYS"
@@ -7703,6 +8170,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=723125",
       "sic2": "36",
       "ticker": "MU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MU"
@@ -7754,6 +8224,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=730263",
       "sic2": "37",
       "ticker": "THO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "THO"
@@ -7805,6 +8278,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=737758",
       "sic2": "35",
       "ticker": "TTC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TTC"
@@ -7856,6 +8332,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=753308",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "NEE",
@@ -7910,6 +8392,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=763744",
       "sic2": "37",
       "ticker": "LCII",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LCII"
@@ -7962,6 +8447,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=764401",
       "sic2": "33",
       "ticker": "IIIN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "IIIN"
@@ -8011,6 +8499,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=764622",
       "sic2": "49",
       "ticker": "PNW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PNW"
@@ -8062,6 +8553,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=769520",
       "sic2": "35",
       "ticker": "MIDD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MIDD"
@@ -8113,6 +8607,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=773840",
       "sic2": "37",
       "ticker": "HON",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HON"
@@ -8162,6 +8659,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=775158",
       "sic2": "37",
       "ticker": "OSK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OSK"
@@ -8211,6 +8711,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=778164",
       "sic2": "28",
       "ticker": "ALTO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ALTO"
@@ -8262,6 +8765,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=783325",
       "sic2": "49",
       "ticker": "WEC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WEC"
@@ -8311,6 +8817,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=784977",
       "sic2": "49",
       "ticker": "POR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "POR"
@@ -8360,6 +8869,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=785786",
       "sic2": "36",
       "ticker": "PLXS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PLXS"
@@ -8409,6 +8921,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=789460",
       "sic2": "51",
       "ticker": "WKC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WKC"
@@ -8460,6 +8975,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=792987",
       "sic2": "35",
       "ticker": "ASTE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ASTE"
@@ -8509,6 +9027,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=795403",
       "sic2": "34",
       "ticker": "WTS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WTS"
@@ -8560,6 +9081,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=802481",
       "sic2": "20",
       "ticker": "PPC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PPC"
@@ -8609,6 +9133,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=811156",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "CMS",
@@ -8663,6 +9193,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=814586",
       "sic2": "20",
       "ticker": "LWAY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LWAY"
@@ -8712,6 +9245,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=818479",
       "sic2": "38",
       "ticker": "XRAY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "XRAY"
@@ -8763,6 +9299,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=820313",
       "sic2": "36",
       "ticker": "APH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "APH"
@@ -8814,6 +9353,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=820318",
       "sic2": "38",
       "ticker": "COHR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "COHR"
@@ -8865,6 +9407,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=821026",
       "sic2": "51",
       "ticker": "ANDE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ANDE"
@@ -8916,6 +9461,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=822818",
       "sic2": "49",
       "ticker": "CLH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CLH"
@@ -8967,6 +9515,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=823277",
       "sic2": "51",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "CHSCL",
@@ -9019,6 +9573,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=823768",
       "sic2": "49",
       "ticker": "WM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WM"
@@ -9068,6 +9625,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=825542",
       "sic2": "28",
       "ticker": "SMG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SMG"
@@ -9119,6 +9679,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=827052",
       "sic2": "49",
       "ticker": "EIX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EIX"
@@ -9168,6 +9731,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=827054",
       "sic2": "36",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "MCHP",
@@ -9220,6 +9787,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=832101",
       "sic2": "35",
       "ticker": "IEX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "IEX"
@@ -9269,6 +9839,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=835011",
       "sic2": "51",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "cached_submissions"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "CASK",
@@ -9319,6 +9893,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=842162",
       "sic2": "37",
       "ticker": "LEA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LEA"
@@ -9368,6 +9945,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=842633",
       "sic2": "34",
       "ticker": "TRS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TRS"
@@ -9420,6 +10000,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=849869",
       "sic2": "34",
       "ticker": "SLGN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SLGN"
@@ -9471,6 +10054,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=863436",
       "sic2": "36",
       "ticker": "BHE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BHE"
@@ -9520,6 +10106,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=864240",
       "sic2": "38",
       "ticker": "SYPR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SYPR"
@@ -9571,6 +10160,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=866706",
       "sic2": "36",
       "ticker": "ESE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ESE"
@@ -9622,6 +10214,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=868780",
       "sic2": "37",
       "ticker": "DORM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DORM"
@@ -9674,6 +10269,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=874761",
       "sic2": "49",
       "ticker": "AES",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AES"
@@ -9725,6 +10323,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=875045",
       "sic2": "28",
       "ticker": "BIIB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BIIB"
@@ -9776,6 +10377,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=879526",
       "sic2": "37",
       "ticker": "WNC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WNC"
@@ -9825,6 +10429,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=880266",
       "sic2": "35",
       "ticker": "AGCO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AGCO"
@@ -9874,6 +10481,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=883902",
       "sic2": "34",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -9921,6 +10529,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=883984",
       "sic2": "38",
       "ticker": "ICUI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ICUI"
@@ -9970,6 +10581,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=885725",
       "sic2": "38",
       "ticker": "BSX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BSX"
@@ -10021,6 +10635,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=886346",
       "sic2": "35",
       "ticker": "KAI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KAI"
@@ -10070,6 +10687,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=889331",
       "sic2": "36",
       "ticker": "LFUS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LFUS"
@@ -10119,6 +10739,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=891014",
       "sic2": "28",
       "ticker": "MTX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MTX"
@@ -10170,6 +10793,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=891532",
       "sic2": "49",
       "ticker": "PESI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PESI"
@@ -10221,6 +10847,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=892553",
       "sic2": "34",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -10268,6 +10895,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=895419",
       "sic2": "36",
       "ticker": "WOLF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WOLF"
@@ -10319,6 +10949,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=897077",
       "sic2": "35",
       "ticker": "ALG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ALG"
@@ -10371,6 +11004,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=897723",
       "sic2": "36",
       "ticker": "SANM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SANM"
@@ -10422,6 +11058,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=898293",
       "sic2": "36",
       "ticker": "JBL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "JBL"
@@ -10473,6 +11112,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=899751",
       "sic2": "33",
       "ticker": "TWI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TWI"
@@ -10524,6 +11166,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=908255",
       "sic2": "37",
       "ticker": "BWA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BWA"
@@ -10575,6 +11220,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=913142",
       "sic2": "33",
       "ticker": "BDC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BDC"
@@ -10624,6 +11272,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=914122",
       "sic2": "35",
       "ticker": "PPIH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PPIH"
@@ -10675,6 +11326,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=915389",
       "sic2": "28",
       "ticker": "EMN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EMN"
@@ -10726,6 +11380,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=915913",
       "sic2": "28",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "ALB",
@@ -10778,6 +11436,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=916540",
       "sic2": "20",
       "ticker": "DAR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DAR"
@@ -10829,6 +11490,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=918541",
       "sic2": "35",
       "ticker": "NNBR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NNBR"
@@ -10878,6 +11542,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=922224",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "PPL",
@@ -10928,6 +11596,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=923120",
       "sic2": "37",
       "ticker": "GBX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GBX"
@@ -10979,6 +11650,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=924822",
       "sic2": "37",
       "ticker": "MLR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MLR"
@@ -11030,6 +11704,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=931015",
       "sic2": "37",
       "ticker": "PII",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PII"
@@ -11079,6 +11756,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=931148",
       "sic2": "36",
       "ticker": "EAF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EAF"
@@ -11130,6 +11810,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=936340",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "DTB",
@@ -11184,6 +11870,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=936468",
       "sic2": "37",
       "ticker": "LMT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LMT"
@@ -11233,6 +11922,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=939930",
       "sic2": "51",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -11282,6 +11972,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=943452",
       "sic2": "37",
       "ticker": "WAB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WAB"
@@ -11331,6 +12024,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=949157",
       "sic2": "33",
       "ticker": "CENX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CENX"
@@ -11380,6 +12076,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=949870",
       "sic2": "20",
       "ticker": "SAM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SAM"
@@ -11431,6 +12130,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1000623",
       "sic2": "26",
       "ticker": "MATV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MATV"
@@ -11480,6 +12182,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1000697",
       "sic2": "38",
       "ticker": "WAT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WAT"
@@ -11531,6 +12236,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1001250",
       "sic2": "28",
       "ticker": "EL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EL"
@@ -11580,6 +12288,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1001385",
       "sic2": "33",
       "ticker": "NWPX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NWPX"
@@ -11629,6 +12340,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1002910",
       "sic2": "49",
       "ticker": "AEE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AEE"
@@ -11678,6 +12392,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1012100",
       "sic2": "28",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -11725,6 +12440,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1013871",
       "sic2": "49",
       "ticker": "NRG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NRG"
@@ -11774,6 +12492,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1018963",
       "sic2": "33",
       "ticker": "ATI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ATI"
@@ -11825,6 +12546,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021162",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -11872,6 +12594,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021635",
       "sic2": "49",
       "ticker": "OGE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OGE"
@@ -11923,6 +12648,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021860",
       "sic2": "35",
       "ticker": "NOV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NOV"
@@ -11974,6 +12702,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1022671",
       "sic2": "33",
       "ticker": "STLD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "STLD"
@@ -12025,6 +12756,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1024795",
       "sic2": "34",
       "ticker": "HLIO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HLIO"
@@ -12074,6 +12808,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1031296",
       "sic2": "49",
       "ticker": "FE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FE"
@@ -12123,6 +12860,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1031623",
       "sic2": "34",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -12170,6 +12908,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1034670",
       "sic2": "37",
       "ticker": "ALV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ALV"
@@ -12221,6 +12962,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1035002",
       "sic2": "29",
       "ticker": "VLO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VLO"
@@ -12272,6 +13016,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1037868",
       "sic2": "38",
       "ticker": "AME",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AME"
@@ -12323,6 +13070,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1039065",
       "sic2": "36",
       "ticker": "OSIS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OSIS"
@@ -12374,6 +13124,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1039684",
       "sic2": "49",
       "ticker": "OKE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OKE"
@@ -12425,6 +13178,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1046257",
       "sic2": "20",
       "ticker": "INGR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "INGR"
@@ -12474,6 +13230,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1049606",
       "sic2": "34",
       "ticker": "CIX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CIX"
@@ -12525,6 +13284,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1054905",
       "sic2": "28",
       "ticker": "IOSP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "IOSP"
@@ -12576,6 +13338,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1060391",
       "sic2": "49",
       "ticker": "RSG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RSG"
@@ -12625,6 +13390,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1062231",
       "sic2": "37",
       "ticker": "DCH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DCH"
@@ -12676,6 +13444,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069202",
       "sic2": "35",
       "ticker": "LII",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LII"
@@ -12725,6 +13496,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069258",
       "sic2": "37",
       "ticker": "KTOS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KTOS"
@@ -12776,6 +13550,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069899",
       "sic2": "28",
       "ticker": "PAHC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PAHC"
@@ -12825,6 +13602,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1076930",
       "sic2": "36",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "NOVT",
@@ -12875,6 +13656,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1089819",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -12924,6 +13706,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1090872",
       "sic2": "38",
       "ticker": "A",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "A"
@@ -12975,6 +13760,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1092796",
       "sic2": "34",
       "ticker": "SWBI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SWBI"
@@ -13024,6 +13812,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1093691",
       "sic2": "36",
       "ticker": "PLUG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PLUG"
@@ -13075,6 +13866,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1094285",
       "sic2": "38",
       "ticker": "TDY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TDY"
@@ -13127,6 +13921,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1096752",
       "sic2": "28",
       "ticker": "EPC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EPC"
@@ -13178,6 +13975,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1097864",
       "sic2": "36",
       "ticker": "ON",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ON"
@@ -13227,6 +14027,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1099800",
       "sic2": "38",
       "ticker": "EW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EW"
@@ -13276,6 +14079,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1103982",
       "sic2": "20",
       "ticker": "MDLZ",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MDLZ"
@@ -13327,6 +14133,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1104657",
       "sic2": "34",
       "ticker": "MTRN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MTRN"
@@ -13376,6 +14185,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1111711",
       "sic2": "49",
       "ticker": "NI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NI"
@@ -13427,6 +14239,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1114483",
       "sic2": "38",
       "ticker": "ITGR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ITGR"
@@ -13478,6 +14293,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1116942",
       "sic2": "36",
       "ticker": "TTMI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TTMI"
@@ -13527,6 +14345,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1120370",
       "sic2": "33",
       "ticker": "BWEN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BWEN"
@@ -13578,6 +14399,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1122976",
       "sic2": "28",
       "ticker": "AVNT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AVNT"
@@ -13627,6 +14451,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1130310",
       "sic2": "49",
       "ticker": "CNP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CNP"
@@ -13676,6 +14503,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1130464",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "BKH",
@@ -13728,6 +14559,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1133421",
       "sic2": "38",
       "ticker": "NOC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NOC"
@@ -13779,6 +14613,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1136869",
       "sic2": "38",
       "ticker": "ZBH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ZBH"
@@ -13828,6 +14665,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1161728",
       "sic2": "49",
       "ticker": "MGEE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MGEE"
@@ -13879,6 +14719,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1173514",
       "sic2": "35",
       "ticker": "HY",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HY"
@@ -13930,6 +14773,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1219601",
       "sic2": "34",
       "ticker": "CCK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CCK"
@@ -13981,6 +14827,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1262823",
       "sic2": "28",
       "ticker": "WLK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WLK"
@@ -14032,6 +14881,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1274494",
       "sic2": "36",
       "ticker": "FSLR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FSLR"
@@ -14084,6 +14936,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1276187",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "ET",
@@ -14136,6 +14992,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1282637",
       "sic2": "28",
       "ticker": "NEU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NEU"
@@ -14187,6 +15046,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1285785",
       "sic2": "28",
       "ticker": "MOS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MOS"
@@ -14236,6 +15098,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1287213",
       "sic2": "35",
       "ticker": "PLOW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PLOW"
@@ -14285,6 +15150,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1289308",
       "sic2": "36",
       "ticker": "ENS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ENS"
@@ -14334,6 +15202,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1290900",
       "sic2": "37",
       "ticker": "CVGI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CVGI"
@@ -14386,6 +15257,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1304280",
       "sic2": "33",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -14435,6 +15307,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1306830",
       "sic2": "28",
       "ticker": "CE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CE"
@@ -14486,6 +15361,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1307954",
       "sic2": "28",
       "ticker": "HUN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HUN"
@@ -14535,6 +15413,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1309402",
       "sic2": "28",
       "ticker": "GPRE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GPRE"
@@ -14586,6 +15467,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1318605",
       "sic2": "37",
       "ticker": "TSLA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TSLA"
@@ -14635,6 +15519,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1320461",
       "sic2": "37",
       "ticker": "CPS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CPS"
@@ -14687,6 +15574,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1323468",
       "sic2": "51",
       "ticker": "GLP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GLP"
@@ -14738,6 +15628,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1324404",
       "sic2": "28",
       "ticker": "CF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CF"
@@ -14789,6 +15682,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1324948",
       "sic2": "35",
       "ticker": "RBC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RBC"
@@ -14838,6 +15734,12 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1326160",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot",
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "DUK",
@@ -14890,6 +15792,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1337298",
       "sic2": "28",
       "ticker": "FF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FF"
@@ -14941,6 +15846,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1350593",
       "sic2": "34",
       "ticker": "MWA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MWA"
@@ -14990,6 +15898,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1364885",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -15037,6 +15946,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1376139",
       "sic2": "29",
       "ticker": "CVI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CVI"
@@ -15088,6 +16000,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1381531",
       "sic2": "26",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -15135,6 +16048,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1387467",
       "sic2": "36",
       "ticker": "AOSL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AOSL"
@@ -15184,6 +16100,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1389170",
       "sic2": "49",
       "ticker": "TRGP",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TRGP"
@@ -15235,6 +16154,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1401257",
       "sic2": "35",
       "ticker": "FET",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FET"
@@ -15286,6 +16208,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1408075",
       "sic2": "26",
       "ticker": "GPK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GPK"
@@ -15335,6 +16260,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1411207",
       "sic2": "37",
       "ticker": "ALSN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ALSN"
@@ -15386,6 +16314,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1423902",
       "sic2": "49",
       "ticker": "WES",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WES"
@@ -15435,6 +16366,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1439288",
       "sic2": "35",
       "ticker": "ZWS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ZWS"
@@ -15486,6 +16420,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1441236",
       "sic2": "26",
       "ticker": "CLW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CLW"
@@ -15538,6 +16475,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1466258",
       "sic2": "38",
       "ticker": "TT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TT"
@@ -15589,6 +16529,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1466593",
       "sic2": "49",
       "ticker": "OTTR",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OTTR"
@@ -15640,6 +16583,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1467858",
       "sic2": "37",
       "ticker": "GM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GM"
@@ -15689,6 +16635,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1474735",
       "sic2": "36",
       "ticker": "GNRC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GNRC"
@@ -15740,6 +16689,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1486957",
       "sic2": "35",
       "ticker": "BWXT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "BWXT"
@@ -15791,6 +16743,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1493594",
       "sic2": "36",
       "ticker": "MTSI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MTSI"
@@ -15840,6 +16795,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1501585",
       "sic2": "37",
       "ticker": "HII",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HII"
@@ -15891,6 +16849,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1506307",
       "sic2": "49",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "EP-PC",
@@ -15943,6 +16905,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1510295",
       "sic2": "29",
       "ticker": "MPC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MPC"
@@ -15992,6 +16957,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1514705",
       "sic2": "33",
       "ticker": "SXC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SXC"
@@ -16043,6 +17011,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1519061",
       "sic2": "28",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -16090,6 +17059,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1524472",
       "sic2": "35",
       "ticker": "XYL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "XYL"
@@ -16141,6 +17113,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1530804",
       "sic2": "28",
       "ticker": "TROX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TROX"
@@ -16192,6 +17167,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1530950",
       "sic2": "20",
       "ticker": "POST",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "POST"
@@ -16243,6 +17221,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1534504",
       "sic2": "29",
       "ticker": "PBF",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PBF"
@@ -16294,6 +17275,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1534701",
       "sic2": "29",
       "ticker": "PSX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PSX"
@@ -16343,6 +17327,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1551152",
       "sic2": "28",
       "ticker": "ABBV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ABBV"
@@ -16394,6 +17381,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1551182",
       "sic2": "35",
       "ticker": "ETN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ETN"
@@ -16443,6 +17433,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1552275",
       "sic2": "29",
       "ticker": "SUN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "SUN"
@@ -16495,6 +17488,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1555280",
       "sic2": "28",
       "ticker": "ZTS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ZTS"
@@ -16544,6 +17540,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1585364",
       "sic2": "28",
       "ticker": "PRGO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "PRGO"
@@ -16593,6 +17592,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1587523",
       "sic2": "36",
       "ticker": "KN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KN"
@@ -16644,6 +17646,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1590714",
       "sic2": "28",
       "ticker": "ESI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ESI"
@@ -16695,6 +17700,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1590976",
       "sic2": "37",
       "ticker": "MBUU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MBUU"
@@ -16744,6 +17752,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1597672",
       "sic2": "26",
       "ticker": "RYAM",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "RYAM"
@@ -16795,6 +17806,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1598428",
       "sic2": "33",
       "ticker": "MTUS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MTUS"
@@ -16844,6 +17858,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1601046",
       "sic2": "38",
       "ticker": "KEYS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KEYS"
@@ -16895,6 +17912,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1603923",
       "sic2": "35",
       "ticker": "WFRD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WFRD"
@@ -16946,6 +17966,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1604778",
       "sic2": "36",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -16993,6 +18014,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1606757",
       "sic2": "36",
       "ticker": "KE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KE"
@@ -17042,6 +18066,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1611647",
       "sic2": "20",
       "ticker": "FRPT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FRPT"
@@ -17093,6 +18120,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1613103",
       "sic2": "38",
       "ticker": "MDT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MDT"
@@ -17144,6 +18174,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1616318",
       "sic2": "34",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -17191,6 +18222,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1616862",
       "sic2": "28",
       "ticker": "AXTA",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AXTA"
@@ -17240,6 +18274,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1622536",
       "sic2": "49",
       "ticker": "TLN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "TLN"
@@ -17291,6 +18328,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1627223",
       "sic2": "28",
       "ticker": "CC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "CC"
@@ -17340,6 +18380,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1637459",
       "sic2": "20",
       "ticker": "KHC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KHC"
@@ -17389,6 +18432,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1638290",
       "sic2": "37",
       "ticker": "MCFT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MCFT"
@@ -17440,6 +18486,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1653477",
       "sic2": "28",
       "ticker": "NGVT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NGVT"
@@ -17489,6 +18538,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1659166",
       "sic2": "38",
       "ticker": "FTV",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FTV"
@@ -17540,6 +18592,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1666700",
       "sic2": "28",
       "ticker": "DD",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DD"
@@ -17591,6 +18646,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1673985",
       "sic2": "28",
       "ticker": "ASIX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ASIX"
@@ -17642,6 +18700,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1674862",
       "sic2": "51",
       "ticker": "ASH",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ASH"
@@ -17693,6 +18754,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1681459",
       "sic2": "35",
       "ticker": "FTI",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "FTI"
@@ -17744,6 +18808,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1681622",
       "sic2": "36",
       "ticker": "VREX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VREX"
@@ -17795,6 +18862,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1687221",
       "sic2": "37",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -17842,6 +18910,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1692787",
       "sic2": "49",
       "ticker": "KNTK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "KNTK"
@@ -17893,6 +18964,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1692819",
       "sic2": "49",
       "ticker": "VST",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VST"
@@ -17942,6 +19016,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1694426",
       "sic2": "29",
       "ticker": "DK",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DK"
@@ -17993,6 +19070,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1707925",
       "sic2": "28",
       "ticker": "LIN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "LIN"
@@ -18042,6 +19122,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1708035",
       "sic2": "28",
       "ticker": "ECVT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ECVT"
@@ -18091,6 +19174,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1711269",
       "sic2": "49",
       "ticker": "EVRG",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EVRG"
@@ -18142,6 +19228,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1720635",
       "sic2": "35",
       "ticker": "NVT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NVT"
@@ -18193,6 +19282,7 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1723089",
       "sic2": "35",
       "ticker": null,
+      "ticker_source": [],
       "ticker_status": "none found",
       "tickers": []
     },
@@ -18242,6 +19332,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1723128",
       "sic2": "28",
       "ticker": "AMRX",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AMRX"
@@ -18293,6 +19386,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1730168",
       "sic2": "36",
       "ticker": "AVGO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "AVGO"
@@ -18344,6 +19440,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1739445",
       "sic2": "34",
       "ticker": "ACA",
+      "ticker_source": [
+        "cached_submissions"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ACA"
@@ -18395,6 +19494,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1751788",
       "sic2": "28",
       "ticker": "DOW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "DOW"
@@ -18444,6 +19546,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1757073",
       "sic2": "38",
       "ticker": "NVST",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "NVST"
@@ -18495,6 +19600,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1757898",
       "sic2": "38",
       "ticker": "STE",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "STE"
@@ -18544,6 +19652,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1766368",
       "sic2": "34",
       "ticker": "MEC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "MEC"
@@ -18597,6 +19708,10 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1770450",
       "sic2": "35",
       "ticker": null,
+      "ticker_source": [
+        "snapshot",
+        "snapshot"
+      ],
       "ticker_status": "several symbols",
       "tickers": [
         "XRX",
@@ -18647,6 +19762,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1781335",
       "sic2": "36",
       "ticker": "OTIS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "OTIS"
@@ -18698,6 +19816,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1786431",
       "sic2": "26",
       "ticker": "REYN",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "REYN"
@@ -18747,6 +19868,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1786842",
       "sic2": "38",
       "ticker": "VNT",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VNT"
@@ -18798,6 +19922,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1792044",
       "sic2": "28",
       "ticker": "VTRS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VTRS"
@@ -18850,6 +19977,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1834622",
       "sic2": "35",
       "ticker": "HAYW",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "HAYW"
@@ -18901,6 +20031,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1872789",
       "sic2": "38",
       "ticker": "EMBC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "EMBC"
@@ -18950,6 +20083,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1877322",
       "sic2": "35",
       "ticker": "ESAB",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ESAB"
@@ -18999,6 +20135,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1906324",
       "sic2": "28",
       "ticker": "QDEL",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "QDEL"
@@ -19048,6 +20187,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1921963",
       "sic2": "37",
       "ticker": "ATMU",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "ATMU"
@@ -19097,6 +20239,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1932393",
       "sic2": "38",
       "ticker": "GEHC",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "GEHC"
@@ -19146,6 +20291,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1967680",
       "sic2": "38",
       "ticker": "VLTO",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "VLTO"
@@ -19197,6 +20345,9 @@
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1968487",
       "sic2": "33",
       "ticker": "WS",
+      "ticker_source": [
+        "snapshot"
+      ],
       "ticker_status": "one symbol",
       "tickers": [
         "WS"

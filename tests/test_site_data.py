@@ -14,7 +14,7 @@ import duckdb
 import numpy as np
 
 from pollution_screener.site_cards import (
-    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, card_national_listing, ticker_fields,
+    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, card_national_listing, card_tickers, ticker_fields,
 )
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
 from pollution_screener.site_names import (
@@ -44,18 +44,20 @@ class SiteDataTests(unittest.TestCase):
             self.assertLessEqual(len(symbols), 4)
             self.assertTrue(row["ticker"] == (symbols[0] if len(symbols) == 1 else None))
         self.assertEqual(ticker_fields([
-            ("FFF", True, False), ("CCC", True, False), ("EEE", True, False),
-            ("CCC", True, False), ("AAA", True, False), ("DDD", True, False),
-            ("BBB", True, False), ("AA", None, False), ("A", False, False),
-        ]), {"ticker": None, "tickers": ["AAA", "BBB", "CCC", "DDD"], "ticker_status": "several symbols"})
+            ("FFF", True, False, "snapshot"), ("CCC", True, False, "snapshot"), ("EEE", True, False, "snapshot"),
+            ("CCC", True, False, "snapshot"), ("AAA", True, False, "snapshot"), ("DDD", True, False, "snapshot"),
+            ("BBB", True, False, "snapshot"), ("AA", None, False, "snapshot"), ("A", False, False, "snapshot"),
+        ]), {"ticker": None, "tickers": ["AAA", "BBB", "CCC", "DDD"], "ticker_status": "several symbols",
+             "ticker_source": ["snapshot"] * 4})
 
     def test_card_conflicts_drop_the_symbol_and_keep_uncontested_listings(self):
         listing = ticker_fields([
-            ("AAA", True, False), ("AAA", True, True), ("BBB", True, False),
-            ("CCC", False, False), ("DDD", None, False),
+            ("AAA", True, False, "snapshot"), ("AAA", True, True, "snapshot"), ("BBB", True, False, "snapshot"),
+            ("CCC", False, False, "snapshot"), ("DDD", None, False, "snapshot"),
         ])
-        self.assertEqual(listing, {"ticker": "BBB", "tickers": ["BBB"], "ticker_status": "symbol conflict"})
-        self.assertEqual(ticker_fields([("AAA", True, True)])["ticker_status"], "symbol conflict")
+        self.assertEqual(listing, {"ticker": "BBB", "tickers": ["BBB"], "ticker_status": "symbol conflict",
+                                   "ticker_source": ["snapshot"]})
+        self.assertEqual(ticker_fields([("AAA", True, True, "snapshot")])["ticker_status"], "symbol conflict")
 
     def test_cards_use_submissions_exchange_only_when_snapshot_is_missing(self):
         national_exchanges = {"NYSE", "Nasdaq"}
@@ -65,11 +67,41 @@ class SiteDataTests(unittest.TestCase):
         self.assertFalse(card_national_listing(None, "phase1b_exchange_snapshot", "NYSE", national_exchanges))
         self.assertTrue(card_national_listing(True, "sec_submissions", "OTC", national_exchanges))
         fallback = card_national_listing(None, "sec_submissions", "NYSE", national_exchanges)
-        self.assertEqual(ticker_fields([("AAA", fallback, True)])["tickers"], [])
+        self.assertEqual(ticker_fields([("AAA", fallback, True, "snapshot")])["tickers"], [])
+
+    def test_refresh_projects_only_empty_cards_and_blocks_conflicts(self):
+        national = {"Nasdaq", "NYSE"}
+        owners = {"NEW": {"1"}, "CONFLICT": {"1", "2"}, "OTC": {"1"}}
+        self.assertEqual(
+            card_tickers([], [("NEW", "NYSE"), ("NEW", "NYSE"), ("OTC", "OTC")], owners, national),
+            {"tickers": ["NEW"], "ticker": "NEW", "ticker_status": "one symbol",
+             "ticker_source": ["sec_company_tickers_exchange"]},
+        )
+        self.assertEqual(
+            card_tickers([], [("CONFLICT", "Nasdaq")], owners, national),
+            {"tickers": [], "ticker": None, "ticker_status": "symbol conflict", "ticker_source": []},
+        )
+        cached = [("OLD", True, False, "cached_submissions"), ("ALT", True, False, "snapshot")]
+        self.assertEqual(card_tickers(cached, [("NEW", "NYSE")], owners, national), ticker_fields(cached))
+        self.assertEqual(ticker_fields(cached)["ticker_source"], ["snapshot", "cached_submissions"])
+        self.assertEqual(ticker_fields(cached + [("OLD", True, False, "snapshot")])["ticker_source"],
+                         ["snapshot", "snapshot"])
+        self.assertEqual(card_tickers([], [("OTC", "OTC")], owners, national)["ticker_status"], "none found")
+
+    def test_ticker_sources_align_and_other_fields_match_build_5h(self):
+        ignored = {"ticker", "tickers", "ticker_status", "ticker_source"}
+        cards = self.exports["cards_2025"]
+        for row in cards["records"]:
+            self.assertEqual(len(row["ticker_source"]), len(row["tickers"]))
+        projection = dict(cards, records=[
+            {key: value for key, value in row.items() if key not in ignored} for row in cards["records"]
+        ])
+        digest = sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(digest, "58623230fed8bf3b898bc67b4ee819567d61e19585025d16a0eabc530d0ca759")
 
     def test_non_ticker_card_fields_match_build_5a3(self):
         # Canonical projection of the 382 records at build 5a3 (58f7a4a).
-        excluded = {"ticker", "tickers", "ticker_status", "display_name", "display_name_changed"}
+        excluded = {"ticker", "tickers", "ticker_status", "ticker_source", "display_name", "display_name_changed"}
         records = self.exports["cards_2025"]["records"]
         projection = [{key: value for key, value in row.items() if key not in excluded} for row in records]
         digest = sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest()

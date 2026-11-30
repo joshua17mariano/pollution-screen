@@ -30,6 +30,13 @@
       "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
     },
     {
+      "name": "SEC company ticker and exchange list",
+      "supplies": "National-exchange symbols by issuer identifier for cards with no cached symbol.",
+      "terms_note": "The file's terms for reuse are NOT VERIFIED.",
+      "terms_url": "https://www.sec.gov/about/privacy-information",
+      "url": "https://www.sec.gov/files/company_tickers_exchange.json"
+    },
+    {
       "name": "OSHA SIC Manual",
       "supplies": "Standard SIC major group titles used for the industry display.",
       "terms_note": "A dataset-specific reuse license is NOT VERIFIED.",

@@ -143,6 +143,7 @@ def approved_placebo_draws():
 def build_exports():
     from .site_cards import FORMATION, cards_export
     from .site_support import support_exports
+    from .site_ticker_refresh import load_sec_ticker_refresh
 
     run = manifest()
     exports = results_exports(run)
@@ -150,6 +151,7 @@ def build_exports():
                 if row["formation"] == FORMATION]
     if len(coverage) != 1:
         raise ValueError("Requested formation is absent or duplicated in frozen coverage")
-    cards = cards_export(run, coverage[0]["comparison_set"])
+    sec_listings, sec_provenance = load_sec_ticker_refresh()
+    cards = cards_export(run, coverage[0]["comparison_set"], sec_listings)
     return {**exports, "cards_2025": cards, PLACEBO_EXPORT: approved_placebo_draws(),
-            **support_exports(run, cards)}
+            **support_exports(run, cards, sec_provenance)}

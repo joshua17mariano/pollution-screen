@@ -24,7 +24,7 @@ JSON_TYPES = {
     "array": lambda value: isinstance(value, list),
 }
 FORBIDDEN_FIELDS = {"price", "return", "ret"}
-IDENTIFIER_FIELDS = {"cik", "ticker", "tickers", "ticker_status", "issuer", "company_name", "issuer_name"}
+IDENTIFIER_FIELDS = {"cik", "ticker", "tickers", "ticker_source", "ticker_status", "issuer", "company_name", "issuer_name"}
 FIXED_RECORD_COUNTS = {
     "results_headline": 3, "results_secondary": 10, "results_robustness": 429,
     "coverage_by_formation": 15, "event_windows": 42, "placebo_summary": 2,
@@ -106,6 +106,8 @@ def validate_exports(exports, schemas, run=None):
         tickers = row["tickers"]
         if tickers != sorted(set(tickers)) or row["ticker"] != (tickers[0] if len(tickers) == 1 else None):
             raise ValueError("Card ticker projection differs from the sorted symbol list")
+        if len(row["ticker_source"]) != len(tickers):
+            raise ValueError("Ticker sources do not align with the symbol list")
         status = "none found" if not tickers else "one symbol" if len(tickers) == 1 else "several symbols"
         if row["ticker_status"] not in {status, "symbol conflict"}:
             raise ValueError("Ticker status differs from the symbol count")
@@ -127,7 +129,8 @@ def validate_exports(exports, schemas, run=None):
     # when a ticker overlaps an ordinary word or a legitimate study identifier.
     run = manifest() if run is None else run
     expected = results_exports(run)
-    expected.update(support_exports(run, cards))
+    refresh = exports["provenance"]["data_vintages"]["sec_company_tickers_exchange"]
+    expected.update(support_exports(run, cards, refresh))
     expected[PLACEBO_EXPORT] = approved_placebo_draws()
     for name, published in expected.items():
         if exports[name] != published:

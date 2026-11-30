@@ -258,6 +258,19 @@
               "null"
             ]
           },
+          "ticker_source": {
+            "description": "Origin of each symbol, in the same order as tickers.",
+            "items": {
+              "enum": [
+                "cached_submissions",
+                "snapshot",
+                "sec_company_tickers_exchange"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
           "ticker_status": {
             "description": "A symbol conflict takes precedence when a national symbol was withheld.",
             "enum": [
@@ -306,6 +319,7 @@
           "sec_filings_url",
           "sic2",
           "ticker",
+          "ticker_source",
           "ticker_status",
           "tickers"
         ],

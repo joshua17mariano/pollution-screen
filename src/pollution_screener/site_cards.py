@@ -98,10 +98,16 @@ def card_national_listing(snapshot_national, source, exchange, national_exchange
 
 def ticker_fields(candidates):
     """Project national listings and record any conflicted symbol withheld."""
-    national = {ticker for ticker, listed, _ in candidates if ticker and listed}
-    conflicts = {ticker for ticker, _, collision in candidates if collision}
-    tickers = sorted(national - conflicts)[:4]
-    if national & conflicts:
+    national = {}
+    conflicts = set()
+    for ticker, listed, collision, source in candidates:
+        if ticker and listed:
+            if ticker not in national or source == "snapshot":
+                national[ticker] = source
+        if ticker and collision:
+            conflicts.add(ticker)
+    tickers = sorted(national.keys() - conflicts)[:4]
+    if national.keys() & conflicts:
         status = "symbol conflict"
     elif not tickers:
         status = "none found"
@@ -109,10 +115,23 @@ def ticker_fields(candidates):
         status = "one symbol"
     else:
         status = "several symbols"
-    return dict(tickers=tickers, ticker=tickers[0] if len(tickers) == 1 else None, ticker_status=status)
+    return dict(
+        tickers=tickers, ticker=tickers[0] if len(tickers) == 1 else None,
+        ticker_status=status, ticker_source=[national[symbol] for symbol in tickers],
+    )
 
 
-def card_record(row, penalty_counts, ticker_candidates):
+def card_tickers(candidates, sec_candidates, owners, national_exchanges):
+    current = ticker_fields(candidates)
+    if current["ticker_status"] != "none found":
+        return current
+    return ticker_fields(
+        (ticker, exchange in national_exchanges, len(owners[ticker]) > 1, "sec_company_tickers_exchange")
+        for ticker, exchange in sec_candidates
+    )
+
+
+def card_record(row, penalty_counts, tickers):
     log_ratio = row.pop("log_ratio")
     qualifying_plants = row.pop("qualifying_plants")
     direction = None
@@ -135,7 +154,7 @@ def card_record(row, penalty_counts, ticker_candidates):
     bands = POSITION_BANDS[row.pop("group_partition")]
     position_band = bands[row.pop("group_bucket") - 1]
     return dict(
-        row, **ticker_fields(ticker_candidates), group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
+        row, **tickers, group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
         position_band=position_band, display_name=display_name,
         display_name_changed=display_name != row["name"],
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
@@ -146,7 +165,7 @@ def card_record(row, penalty_counts, ticker_candidates):
     )
 
 
-def cards_export(run, expected_count):
+def cards_export(run, expected_count, sec_listings):
     with DATABASE.open("rb") as db_file:
         db_sha = file_digest(db_file, "sha256").hexdigest()
     if db_sha != run["inputs"]["pollution_database_sha256"]:
@@ -168,13 +187,25 @@ def cards_export(run, expected_count):
     require_unique_override_matches(rows)
     national_exchanges = set(load_config(ROOT / "config/pollution.yaml")["raw"]["exchange_labels"])
     candidates = defaultdict(list)
+    sec_candidates = defaultdict(list)
+    owners = defaultdict(set)
+    for cik, ticker, exchange in sec_listings:
+        sec_candidates[cik].append((ticker, exchange))
+        owners[ticker].add(cik)
     with duckdb.connect(str(SECURITY_DATABASE), read_only=True) as db:
         for cik, ticker, listed, conflict, source, exchange in db.execute("""
             SELECT cik, ticker, national_exchange, symbol_claimed_by_multiple_ciks, source, exchange
             FROM security_master WHERE cik IN (SELECT unnest(?))
         """, [[row["cik"] for row in rows]]).fetchall():
             national = card_national_listing(listed, source, exchange, national_exchanges)
-            candidates[cik].append((ticker, national, conflict))
+            # The snapshot establishes national status when present, even if the
+            # same symbol also appears among the submissions rows.
+            origin = "snapshot" if listed is True else "cached_submissions"
+            candidates[cik].append((ticker, national, conflict, origin))
+        for cik, ticker in db.execute("""
+            SELECT DISTINCT cik, ticker FROM security_master WHERE ticker IS NOT NULL
+        """).fetchall():
+            owners[ticker].add(cik)
     if len(candidates) != len(rows):
         raise ValueError("Security master does not cover the frozen card population")
     return envelope(
@@ -182,7 +213,8 @@ def cards_export(run, expected_count):
         fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, build_timestamp=FIXUP_TIMESTAMP,
         industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
         records=[
-            card_record(row, penalties.get(row["cik"], Counter()), candidates[row["cik"]])
+            card_record(row, penalties.get(row["cik"], Counter()),
+                        card_tickers(candidates[row["cik"]], sec_candidates[row["cik"]], owners, national_exchanges))
             for row in rows
         ],
     )

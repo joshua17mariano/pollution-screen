@@ -4,6 +4,7 @@ from collections import Counter
 
 from .site_cards import SIC_SOURCE, SIC_TITLES
 from .site_data import ANALYSIS, FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, digest, envelope
+from .site_ticker_refresh import SEC_TICKERS_URL
 
 # Commit that publishes the completed Build 4c manifest and final checkpoint.
 PIPELINE_COMMIT = "7a29ccb438c572100a5f8f7a6a98e6dd59477b46"
@@ -25,6 +26,10 @@ SOURCES = (
      "https://www.sec.gov/about/privacy-information",
      "Public access is subject to SEC website policy and fair access guidance. "
      "A dataset-specific redistribution license is NOT VERIFIED."),
+    ("SEC company ticker and exchange list", SEC_TICKERS_URL,
+     "National-exchange symbols by issuer identifier for cards with no cached symbol.",
+     "https://www.sec.gov/about/privacy-information",
+     "The file's terms for reuse are NOT VERIFIED."),
     ("OSHA SIC Manual", SIC_SOURCE,
      "Standard SIC major group titles used for the industry display.",
      "https://www.osha.gov/aboutosha/website-policies",
@@ -79,7 +84,7 @@ GLOSSARY = {
 }
 
 
-def support_exports(run, cards):
+def support_exports(run, cards, sec_provenance):
     counts = Counter(row["group_key"] for row in cards["records"])
     industries = [dict(code=code, name=SIC_TITLES[code], group_size=count,
                        formation_date=cards["formation_date"])
@@ -101,6 +106,7 @@ def support_exports(run, cards):
                                   forms_processed_through="2025-11-05"),
             echo_snapshot_date="2026-11-25", frs_snapshot_date="2026-11-25",
             historical_case_entry_timing=NOT_VERIFIED,
+            sec_company_tickers_exchange=sec_provenance,
             ff5_last_modified=inputs["ff5_last_modified"],
             momentum_last_modified=inputs["momentum_last_modified"],
         ),
