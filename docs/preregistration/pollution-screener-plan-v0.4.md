@@ -1,6 +1,9 @@
 # Industrial Pollution and Investment Performance Screener: Scope, Method, and Build Plan
 
-Draft v0.4, November 25, 2026. Supersedes the energy transition plan (v0.3), which stays in git history. The repo keeps its name for now. Not investment advice. Educational and analytical only. Results are historical simulation and association, not causal claims.
+**Status:** historical planning document (plan version 0.4, with an update section added after the November 26, 2026 build). The locked design is lock.yaml with amendment A1; where this document differs, lock.yaml governs. Open questions in Section 12 were resolved before the lock.
+
+
+Draft v0.4, November 25, 2026 (formation date corrected November 26, 2026). Supersedes the energy transition plan (v0.3), which stays in git history. The repo keeps its name for now. Not investment advice. Educational and analytical only. Results are historical simulation and association, not causal claims.
 
 Amendment note. Every audit so far was report-only. No returns, prices, or performance statistics have been computed. The hypotheses in hypotheses_draft.md and the design below are therefore set before any return data was seen. Commit both files before Phase 5 begins. After any returns are computed, a change is a dated amendment with its reason.
 
@@ -103,8 +106,8 @@ Full definitions are in hypotheses_draft.md. Summary:
 
 ## 6. Methods
 
-- Returns: monthly adjusted total returns from Yahoo for names with price history. Survivors only unless a delisting-aware source is approved. Window: formation November 30, 2011 (RY2010) through September 2026, about 178 months of returns.
-- Portfolios: equal weight, annual formation at the end of November, 12-month holding period.
+- Returns: monthly adjusted total returns from Yahoo for names with price history. Survivors only unless a delisting-aware source is approved. Window: first formation December 31, 2011 (RY2010), returns from January 2012 through September 2026, about 177 months.
+- Portfolios: equal weight, annual formation on December 31 (after the December 1 availability date), 12-month holding period from January.
 - Factor model: Fama-French 5-factor with Newey-West standard errors. Momentum as a robustness control. Industry-neutral construction.
 - Robustness: terciles versus quintiles, M5 instead of M1, Rule B instead of C′, subperiod split (2011 to 2018, 2019 to 2026), placebo (intensity shuffled within industry), excluding Form A-only companies.
 - Power: before looking at any estimate, compute the smallest alpha or active return each test can detect from its residual volatility and sample length. Report it with every result.
@@ -191,7 +194,7 @@ Week plan: Week 1 (Nov 25 to Dec 1) Phase 2e and lock. Week 2 (Dec 2 to 8) Phase
 
 Entity resolution across regulatory and SEC data with an effective-dated security master, data-vintage auditing, point-in-time and lag control, survivorship handling, industry-neutral portfolio construction, factor regression with honest power statements, non-inferiority testing, event study design, and respecting data licenses.
 
-## 12. Open questions for Joshua
+## 12. Open questions (as of the plan date; resolved before the lock)
 
 - Which thesis is the headline, and what non-inferiority margin (default minus 2 percent a year)?
 - Does your library allow derived CRSP summaries to be shared with AI tools or published? Until answered, share nothing derived from CRSP.
@@ -209,9 +212,15 @@ Entity resolution across regulatory and SEC data with an effective-dated securit
 | E5 | Investment thesis framing with a locked headline and non-inferiority test | Cause cannot be established | Results stated as historical simulation with the size of cost that can be ruled out |
 | E6 | Failed set replaced by exited registrants and a filings-only check | SunPower and Nikola unusable | Survivorship check on up to 89 companies, with revenue gaps |
 | E7 | Enforcement used as a flag and a descriptive event study | Penalties small, few large events | Diligence list includes case history. T4 cannot carry the headline. |
-| E8 | Lag rule: RY t usable from December 1 of t+1 | EPA posting dates | Window is December 2011 to September 2026. RY2025 not yet available. |
+| E8 | Lag rule: RY t usable from December 1 of t+1, portfolios formed December 31 of t+1 | EPA posting dates | Returns window is January 2012 to September 2026. RY2025 not yet available. The first draft formed portfolios on November 30, before the availability date. Corrected November 26, 2026. |
 | E9 | Energy transition work retired but preserved | Pivot | Earlier audit files stay in the repo. Energy may return as one industry slice. |
 
 ## Sources
 
 EPA TRI Basic Plus catalog and file guides, EPA ECHO downloads, EPA parent company rule, SEC EDGAR, Kenneth French Data Library, WRDS terms and AI policy, EDGI deposit on Zenodo (November 2024 vintage). Audit files in docs/audit/ (Phases 1, 1b, 2a, 2b, 2c, 2d).
+
+## 14. Updates after the Phase 3a build (November 26, 2026)
+
+The data layer is built and tested (32 tests, deterministic rebuilds). Signals M2, M3, and M4 populate at all 15 December 31 formations from 2011 to 2025. Four design decisions were approved by the investigator and are recorded in hypotheses_draft.md Section 7: primary grouping is two-digit SIC with a minimum of 10 eligible issuers (division merge as a pre-registered robustness scenario), M3 uses the relaxed rule (3 or more plants reporting in each of the six window years, about 117 months of returns), the blank-parent fill is on in the primary build with every result also reported without it, and the baseline portfolio is the comparison set only. USD-only revenue is the M2 default.
+
+Findings that change the plan text: the same-tercile share is 80 to 88 percent year to year (signals are persistent), within-group dispersion of log intensity is large (standard deviation about 2.6 to 3.8), the primary comparison set is 222 to 415 issuers (14 to 21 percent of eligible issuers fall outside used groups), and metal miners are outside the primary sorts. Open: headline thesis and margin, the delisting data route, financial score (build 3b), an unexplained dispersion outlier at the December 2022 formation.
