@@ -169,8 +169,13 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# Static site build and local dependencies.
+/site/node_modules/
+/site/dist/
+/site/export/
+/site/.astro/
+
+/docs/audit/
 
 # mypy
 .mypy_cache/
@@ -222,5 +227,21 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .env
-data/
+/data/
 *.duckdb
+
+# Pollution screener build documents and generated databases.
+!/docs/build/
+/data/build/
+/outputs/.staging/
+
+# Local Yahoo and French Data Library caches and private engine exports.
+/data/backtest_cache/
+/outputs/backtest_real/
+/outputs/backtest_synthetic/
+
+# Private market data gate outputs.
+/outputs/market_data_gate/
+
+# Local aggregate identity diagnostic outputs.
+/outputs/market_identity_dates/

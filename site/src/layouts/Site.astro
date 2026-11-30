@@ -1,0 +1,48 @@
+---
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/public-sans/latin-400.css';
+import '@fontsource/public-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/site.css';
+import { contactOrReportUrl, repositoryUrl, siteName } from '../lib/site';
+interface Props {
+  title: string;
+  description: string;
+  page?: 'Overview' | 'Results' | 'Companies' | 'Method and data';
+}
+const { title, description, page } = Astro.props;
+const fullTitle = `${title} | ${siteName}`;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [['Overview',''],['Results','results/'],['Companies','companies/'],['Method and data','method/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta property="og:title" content={fullTitle}/>
+    <meta property="og:description" content={description}/>
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'}/>
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell masthead">
+        <a class="wordmark" href={base}>{siteName}</a>
+        <nav aria-label="Main navigation">
+          <ul>{links.map(([label, path]) => <li><a href={base + path} aria-current={label === page ? 'page' : undefined}>{label}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1"><slot /></main>
+    <footer class="site-footer"><div class="shell">
+      <p>Not investment advice. Educational and analytical only. Results are historical simulation, not predictions.</p>
+      <p>Data credits: EPA TRI and ECHO, SEC EDGAR, Kenneth French Data Library. No price data appears on the site.</p>
+      <p>Code written with AI assistance and directed and reviewed by the author.</p>
+      <p><a href={repositoryUrl}>Research repository</a> · <a href={contactOrReportUrl}>Report a data problem</a></p>
+    </div></footer>
+  </body>
+</html>

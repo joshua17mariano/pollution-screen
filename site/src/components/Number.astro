@@ -1,0 +1,6 @@
+---
+import { format } from '../lib/format.mjs';
+interface Props { file: string; key: string; value: unknown; style?: string; }
+const { file, key, value, style = 'number' } = Astro.props;
+---
+<span data-number={JSON.stringify([file, key, style])}>{format(value, style)}</span>

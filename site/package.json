@@ -1,0 +1,27 @@
+{
+  "name": "pollution-screen-site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 0.0.0.0",
+    "build": "node scripts/validate-data.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && npm run build && node scripts/check-numbers.mjs && node scripts/check-output.mjs && node scripts/check-contrast.mjs",
+    "refresh-data": "node scripts/refresh-data.mjs",
+    "preview:build": "node scripts/build-preview.mjs",
+    "test": "node --test"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/public-sans": "^5.3.0",
+    "@observablehq/plot": "^0.6.19",
+    "ajv": "^8.20.0",
+    "astro": "^7.4.13",
+    "cheerio": "^1.2.0",
+    "typescript": "^6.0.3"
+  },
+  "private": true
+}

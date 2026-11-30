@@ -1,0 +1,13 @@
+---
+interface Props { kind: string; data: unknown; label: string; id?: string; }
+const { kind, data, label, id } = Astro.props;
+const encoded = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<div class="chart" data-chart={kind} data-label={label} id={id}>
+  <script is:inline type="application/json" set:html={encoded}></script>
+  <div class="chart-output"><p class="note">The values are available in the data table.</p></div>
+</div>
+<script>
+  import { connectCharts } from '../lib/charts';
+  connectCharts();
+</script>

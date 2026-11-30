@@ -1,0 +1,6 @@
+scenario,lower_offset,fill_enabled,r3_holdout,scenario_config_sha256,issuers,issuer_years,issuers_revenue_and_positive,issuer_years_revenue_and_positive
+build,0,false,true,88424bba5a4f474e6ee3d4cc73eb3ce41335666ca7be07e8d68a52ca95ff6810,816,8083,726,6687
+build,0,true,true,a0fee7cd4548992263becd3620c19a1407aca5620a9181368d462c317f8182fd,816,8211,726,6807
+build,1,false,true,c7c39bb8d6eae3e847877512401714ad78779faffbf68962acfa47ff3ac4557c,823,8172,728,6762
+build,1,true,true,5891beaac7079956a962b404337ad8603f9dd168598ebb18a6b89b746ea17e67,823,8300,728,6882
+phase2e_diagnostic,0,false,false,3cf32ccd6aa6497d4b1fdccda427cdd80793c4bab2be1d1743acaabdbf56a550,827,8136,730,6716

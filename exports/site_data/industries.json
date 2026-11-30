@@ -1,0 +1,81 @@
+{
+  "build_timestamp": "2026-11-29T10:28:56Z",
+  "industry_label_source": "https://www.osha.gov/data/sic-manual",
+  "records": [
+    {
+      "code": "20",
+      "formation_date": "2025-12-31",
+      "group_size": 21,
+      "name": "Food and Kindred Products"
+    },
+    {
+      "code": "26",
+      "formation_date": "2025-12-31",
+      "group_size": 12,
+      "name": "Paper and Allied Products"
+    },
+    {
+      "code": "28",
+      "formation_date": "2025-12-31",
+      "group_size": 65,
+      "name": "Chemicals and Allied Products"
+    },
+    {
+      "code": "29",
+      "formation_date": "2025-12-31",
+      "group_size": 10,
+      "name": "Petroleum Refining and Related Industries"
+    },
+    {
+      "code": "33",
+      "formation_date": "2025-12-31",
+      "group_size": 20,
+      "name": "Primary Metal Industries"
+    },
+    {
+      "code": "34",
+      "formation_date": "2025-12-31",
+      "group_size": 27,
+      "name": "Fabricated Metal Products, Except Machinery and Transportation Equipment"
+    },
+    {
+      "code": "35",
+      "formation_date": "2025-12-31",
+      "group_size": 53,
+      "name": "Industrial and Commercial Machinery and Computer Equipment"
+    },
+    {
+      "code": "36",
+      "formation_date": "2025-12-31",
+      "group_size": 39,
+      "name": "Electronic and Other Electrical Equipment and Components, Except Computer Equipment"
+    },
+    {
+      "code": "37",
+      "formation_date": "2025-12-31",
+      "group_size": 47,
+      "name": "Transportation Equipment"
+    },
+    {
+      "code": "38",
+      "formation_date": "2025-12-31",
+      "group_size": 34,
+      "name": "Measuring, Analyzing, and Controlling Instruments; Photographic, Medical and Optical Goods; Watches and Clocks"
+    },
+    {
+      "code": "49",
+      "formation_date": "2025-12-31",
+      "group_size": 43,
+      "name": "Electric, Gas, and Sanitary Services"
+    },
+    {
+      "code": "51",
+      "formation_date": "2025-12-31",
+      "group_size": 11,
+      "name": "Wholesale Trade, Nondurable Goods"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_file": "pollution.duckdb",
+  "source_sha256": "ebe0d9aa03d8c4952b4aa2132ba19e76345c9e7c0d3c5c18a9249242a4d50c4e"
+}

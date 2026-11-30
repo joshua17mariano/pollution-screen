@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "altman_covered": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "config_sha256": {
+            "type": "string"
+          },
+          "coverage_detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coverage_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_mode": {
+            "type": "string"
+          },
+          "ff5_last_modified": {
+            "type": "string"
+          },
+          "filing_table": {
+            "type": "string"
+          },
+          "fill_enabled": {
+            "type": "boolean"
+          },
+          "first_month": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issuers": {
+            "type": "integer"
+          },
+          "item_1_03_issuers": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_month": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "momentum_last_modified": {
+            "type": "string"
+          },
+          "months": {
+            "type": "integer"
+          },
+          "score_fifth": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "altman_covered",
+          "config_sha256",
+          "coverage_detail",
+          "coverage_reason",
+          "data_mode",
+          "ff5_last_modified",
+          "filing_table",
+          "fill_enabled",
+          "first_month",
+          "issuers",
+          "item_1_03_issuers",
+          "last_month",
+          "momentum_last_modified",
+          "months",
+          "score_fifth",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "records",
+    "schema_version",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "t5_summary",
+  "type": "object"
+}

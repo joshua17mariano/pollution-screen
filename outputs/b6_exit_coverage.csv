@@ -1,0 +1,13 @@
+fill_enabled,coverage_reason,coverage_detail,issuers,item_1_03_issuers,altman_covered,config_sha256
+false,missing metric,,17,1,0,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+false,no link in usable year,,12,1,0,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+false,no qualifying XBRL facts,,18,2,0,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+false,outside comparison set,no eligible M2 inputs,29,5,0,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+false,outside comparison set,no group of 10,30,9,0,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+false,scored,,93,17,71,8beebf925814c2c26a21db99a649f599c7dd6d192c75b498ffe6aa46da88d681
+true,missing metric,,17,1,0,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41
+true,no link in usable year,,12,1,0,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41
+true,no qualifying XBRL facts,,18,2,0,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41
+true,outside comparison set,no eligible M2 inputs,29,5,0,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41
+true,outside comparison set,no group of 10,30,9,0,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41
+true,scored,,93,17,71,e7d7721e3c4d3d83d61e0bd4c5d2ebca960512a080292d1d6eaac34c611d1a41

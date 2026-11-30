@@ -1,0 +1,17 @@
+---
+import Chart from './Chart.astro';
+import DataTable from './DataTable.astro';
+import Value from './Number.astro';
+import { headline, headlineGuides, interval, labels, primary, rowMeasure, t1 } from '../lib/results';
+const rows = primary.map(r=>[labels[r.series],rowMeasure(r,'annual_alpha_pct',r.annual_alpha_pct,'signed'),
+  rowMeasure(r,'ci_lower_pct',r.ci_lower_pct,'pct'),rowMeasure(r,'ci_upper_pct',r.ci_upper_pct,'pct'),
+  rowMeasure(r,'months',r.months,'count')]);
+---
+<figure class="figure-block">
+  <figcaption><span class="fig-num">Fig. 1</span><strong>Annual screened-minus-baseline alpha.</strong> The estimate was <Value {...rowMeasure(t1,'annual_alpha_pct',t1.annual_alpha_pct,'signed')} />, with a 95% interval of <Value {...rowMeasure(t1,'ci_lower_pct',t1.ci_lower_pct,'pct')} /> to <Value {...rowMeasure(t1,'ci_upper_pct',t1.ci_upper_pct,'pct')} />. The reference line marks the annual cost a published pollution premium would imply: <Value file="results_headline" key="reference_annual_pct" value={headline.reference_annual_pct} style="pct" /> (investigator arithmetic).</figcaption>
+  <Chart kind="interval" label="Annual headline alpha and confidence interval with tolerance and reference lines" data={{intervals:[interval(t1,labels.T1)],...headlineGuides}} />
+  <p class="note fig-source">Source: locked headline export. Dashed tolerance <Value file="results_headline" key="margin_annual_pct" value={headline.margin_annual_pct} style="pct" />; solid reference <Value file="results_headline" key="reference_annual_pct" value={headline.reference_annual_pct} style="pct" />; thin line at zero.</p>
+  <details><summary>View data</summary>
+    <DataTable label="Headline and component estimates" headers={['Estimate','Annual alpha','Lower bound','Upper bound','Months']} rows={rows}/>
+  </details>
+</figure>

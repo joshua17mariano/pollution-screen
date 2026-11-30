@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "amendment_commit": {
+      "type": "string"
+    },
+    "amendment_sha256": {
+      "type": "string"
+    },
+    "amendment_tag": {
+      "type": "string"
+    },
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "card_identity_r6": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "detail",
+        "status"
+      ],
+      "type": "object"
+    },
+    "config_file_sha256": {
+      "type": "string"
+    },
+    "config_sha256": {
+      "type": "string"
+    },
+    "data_vintages": {
+      "additionalProperties": false,
+      "properties": {
+        "echo_snapshot_date": {
+          "type": "string"
+        },
+        "ff5_last_modified": {
+          "type": "string"
+        },
+        "frs_snapshot_date": {
+          "type": "string"
+        },
+        "historical_case_entry_timing": {
+          "type": "string"
+        },
+        "momentum_last_modified": {
+          "type": "string"
+        },
+        "sec_company_tickers_exchange": {
+          "additionalProperties": false,
+          "properties": {
+            "header": {
+              "enum": [
+                "Last-Modified",
+                "Date"
+              ],
+              "type": "string"
+            },
+            "header_value": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "http_status": {
+              "const": 200,
+              "type": "integer"
+            },
+            "retrieved_at": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+00:00$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "url": {
+              "const": "https://www.sec.gov/files/company_tickers_exchange.json",
+              "type": "string"
+            }
+          },
+          "required": [
+            "header",
+            "header_value",
+            "http_status",
+            "retrieved_at",
+            "sha256",
+            "url"
+          ],
+          "type": "object"
+        },
+        "tri_file_vintage": {
+          "additionalProperties": false,
+          "properties": {
+            "basic_plus_update_date": {
+              "type": "string"
+            },
+            "forms_processed_through": {
+              "type": "string"
+            },
+            "reporting_year": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "basic_plus_update_date",
+            "forms_processed_through",
+            "reporting_year"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "echo_snapshot_date",
+        "ff5_last_modified",
+        "frs_snapshot_date",
+        "historical_case_entry_timing",
+        "momentum_last_modified",
+        "sec_company_tickers_exchange",
+        "tri_file_vintage"
+      ],
+      "type": "object"
+    },
+    "lock_commit": {
+      "type": "string"
+    },
+    "lock_sha256": {
+      "type": "string"
+    },
+    "lock_tag": {
+      "type": "string"
+    },
+    "pipeline_commit": {
+      "type": "string"
+    },
+    "placebo_draws": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "detail",
+        "status"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "sec_two_digit_sic_labels": {
+      "additionalProperties": false,
+      "properties": {
+        "source_used": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_used",
+        "status"
+      ],
+      "type": "object"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "amendment_commit",
+    "amendment_sha256",
+    "amendment_tag",
+    "build_timestamp",
+    "card_identity_r6",
+    "config_file_sha256",
+    "config_sha256",
+    "data_vintages",
+    "lock_commit",
+    "lock_sha256",
+    "lock_tag",
+    "pipeline_commit",
+    "placebo_draws",
+    "schema_version",
+    "sec_two_digit_sic_labels",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "provenance",
+  "type": "object"
+}

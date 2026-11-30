@@ -1,0 +1,15 @@
+cik,url,http_status,result,details,config_sha256
+0001273784,https://data.sec.gov/api/xbrl/companyfacts/CIK0001273784.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001320934,https://data.sec.gov/api/xbrl/companyfacts/CIK0001320934.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001376502,https://data.sec.gov/api/xbrl/companyfacts/CIK0001376502.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0000066479,https://data.sec.gov/api/xbrl/companyfacts/CIK0000066479.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0000722079,https://data.sec.gov/api/xbrl/companyfacts/CIK0000722079.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0000855667,https://data.sec.gov/api/xbrl/companyfacts/CIK0000855667.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001049861,https://data.sec.gov/api/xbrl/companyfacts/CIK0001049861.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001065023,https://data.sec.gov/api/xbrl/companyfacts/CIK0001065023.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001278679,https://data.sec.gov/api/xbrl/companyfacts/CIK0001278679.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001297014,https://data.sec.gov/api/xbrl/companyfacts/CIK0001297014.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001321730,https://data.sec.gov/api/xbrl/companyfacts/CIK0001321730.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001324479,https://data.sec.gov/api/xbrl/companyfacts/CIK0001324479.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001325946,https://data.sec.gov/api/xbrl/companyfacts/CIK0001325946.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15
+0001413437,https://data.sec.gov/api/xbrl/companyfacts/CIK0001413437.json,404,NOT VERIFIED,HTTP Error 404: Not Found,6e053ba6daa518bb7b95993bcfc4911d526b0c2267f12067c8498f2decbfdd15

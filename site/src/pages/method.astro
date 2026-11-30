@@ -1,0 +1,132 @@
+---
+import Site from '../layouts/Site.astro';
+import Value from '../components/Number.astro';
+import provenance from '../data/provenance.json';
+import sources from '../data/sources.json';
+import glossary from '../data/glossary.json';
+import research from '../context/research.json';
+import { rowMeasure, t3 } from '../lib/results';
+import { repositoryUrl } from '../lib/site';
+const steps = [
+  ['Plant reports','Read facility-level on-site Form R releases in pounds from the TRI.'],
+  ['Owner as submitted','Use the submitted parent name and flag the eligible blank-parent fill.'],
+  ['Match to SEC companies','Resolve parent names to domestic annual filers. Hold out ambiguous plant-years.'],
+  ['Company-year table','Join usable release totals to qualifying USD revenue for the same reporting year.'],
+  ['Rank within industry','Assign intensity percentiles and position bands within peer groups at formation.'],
+  ['Portfolios and regression','Compare screened and baseline portfolios using the locked annualized factor-model estimate.'],
+];
+const allowed = (url:string) => {
+  const host=new URL(url).hostname;
+  return ['sec.gov','epa.gov','mba.tuck.dartmouth.edu'].some(domain=>host===domain||host.endsWith('.'+domain));
+};
+const vintages = provenance.data_vintages;
+const secTickerList = vintages.sec_company_tickers_exchange;
+const vintageRows = [
+  ['TRI reporting year', vintages.tri_file_vintage.reporting_year],
+  ['TRI Basic Plus update', vintages.tri_file_vintage.basic_plus_update_date],
+  ['TRI forms processed through', vintages.tri_file_vintage.forms_processed_through],
+  ['ECHO snapshot', vintages.echo_snapshot_date],
+  ['FRS snapshot', vintages.frs_snapshot_date],
+  ['SEC ticker list retrieval (UTC)', secTickerList.retrieved_at],
+  [`SEC ticker list ${secTickerList.header}`, secTickerList.header_value],
+  ['Five-factor file Last-Modified', vintages.ff5_last_modified],
+  ['Momentum file Last-Modified', vintages.momentum_last_modified],
+  ['Pipeline commit', provenance.pipeline_commit],
+  ['Research export build (UTC)', provenance.build_timestamp],
+  ['Site build date (UTC)', new Date().toISOString().slice(0, 10)],
+];
+const locks = [
+  {label:'Original lock', tag:'lock_tag' as const, commit:'lock_commit' as const, hash:'lock_sha256' as const},
+  {label:'Amendment A1', tag:'amendment_tag' as const, commit:'amendment_commit' as const, hash:'amendment_sha256' as const},
+];
+---
+<Site title="Method and data" description="Follow the research method, source vintages, and limitations behind the industrial releases screen." page="Method and data">
+  <header class="reading">
+    <p class="kicker">Research design / Data provenance</p>
+    <h1>Method and data</h1>
+    <p class="deck">How reported releases become an industry screen, and where the evidence is limited.</p>
+  </header>
+  <section class="method-top">
+    <h2>From plant reports to the headline estimate</h2>
+    <ol class="pipeline">{steps.map(([name,description])=><li><h3>{name}</h3><p>{description}</p></li>)}</ol>
+  </section>
+  <section>
+    <h2>Lock and amendment</h2>
+    <p class="reading">The lock fixed the comparison and tolerance before the analysis. Amendment A1 records the window-restricted identity check. Issuer-level holdout status is not verified.</p>
+    <div class="table-scroll" role="region" aria-label="Lock and amendment provenance" tabindex="0">
+      <table aria-label="Lock and amendment provenance">
+        <thead><tr><th scope="col">Record</th><th scope="col">Tag</th><th scope="col">Date</th><th scope="col">Commit</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>{locks.map(item=><tr>
+          <th scope="row">{item.label}</th>
+          <td><code>{provenance[item.tag]}</code></td>
+          <td><Value file="provenance" key={item.tag} value={provenance[item.tag]} style="tagDate" /></td>
+          <td><code><Value file="provenance" key={item.commit} value={provenance[item.commit]} style="short" /></code></td>
+          <td><code><Value file="provenance" key={item.hash} value={provenance[item.hash]} style="short" /></code></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section id="prior-work" class="reading">
+    <h2>Comparison with prior work</h2>
+    <p>Hsu, Li, and Tsou reported an average annual high-minus-low emission-intensity return of <Value file="context/research" key="paper.annualPremiumPct" value={research.paper.annualPremiumPct} style="pct" /> over <Value file="context/research" key="paper.startYear" value={research.paper.startYear} /> to <Value file="context/research" key="paper.endYear" value={research.paper.endYear} />. <a href={research.paper.url}>{research.paper.title}, {research.paper.journal} (<Value file="context/research" key="paper.year" value={research.paper.year} />)</a>.</p>
+    <p>Our dirtiest third minus cleanest third estimate was <Value {...rowMeasure(t3,'annual_alpha_pct',t3.annual_alpha_pct,'pct')} />, with a 95% confidence interval of <Value {...rowMeasure(t3,'ci_lower_pct',t3.ci_lower_pct,'pct')} /> to <Value {...rowMeasure(t3,'ci_upper_pct',t3.ci_upper_pct,'pct')} />. It is a factor-adjusted alpha from <Value {...rowMeasure(t3,'first_month',t3.first_month,'month')} /> to <Value {...rowMeasure(t3,'last_month',t3.last_month,'month')} />.</p>
+    <p>The periods, portfolio construction, emissions measure, and coverage differ. This sample uses on-site pounds, public filing links, and issuers with usable current ticker mappings. These differences limit any direct test of the prior finding.</p>
+  </section>
+  <section id="data-vintages">
+    <h2>Data vintages</h2>
+    <div class="table-scroll vintages-table" role="region" aria-label="Data vintages" tabindex="0">
+      <table aria-label="Data vintages">
+        <thead><tr><th scope="col">Record</th><th scope="col">Date or revision</th></tr></thead>
+        <tbody>{vintageRows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>Sources and terms</h2>
+    <p class="reading">A small number of company cards show no symbol because the SEC ticker list used has no entry for them, including at least one very large listed company. This gap reflects the source's coverage and says nothing about the company.</p>
+    <div class="table-scroll source-table" role="region" aria-label="Data sources and terms" tabindex="0">
+      <table aria-label="Data sources and terms"><thead><tr><th scope="col">Source</th><th scope="col">Supplies</th><th scope="col">Terms note</th></tr></thead>
+        <tbody>{sources.records.map(row=><tr>
+          <th scope="row">{allowed(row.url) ? <a href={row.url}>{row.name}</a> : row.name}</th>
+          <td>{row.supplies}</td>
+          <td>{row.terms_note.replaceAll('NOT VERIFIED','not verified')}{allowed(row.terms_url) && <Fragment> <a href={row.terms_url}>Source terms</a>.</Fragment>}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="reading">
+    <h2>What we got wrong and fixed</h2>
+    <ul class="method-list">
+      <li><strong>Formation timing.</strong> We moved portfolio formation after the fixed TRI availability date.</li>
+      <li><strong>Price identity.</strong> The initial check dropped <Value file="context/research" key="amendment.shareOfHistoriesDroppedPct" value={research.amendment.shareOfHistoriesDroppedPct} /> percent of histories. Amendment A1 restricts the identity check to the study window.</li>
+      <li><strong>Current owner names.</strong> We switched to parent names as submitted with the historical report and kept the alternate fill explicit.</li>
+      <li><strong>Name matching.</strong> We resolve names against filings and hold out ambiguous plant-years. Matches can still be wrong.</li>
+    </ul>
+  </section>
+  <section class="reading">
+    <h2>Glossary</h2>
+    <dl class="method-glossary">{glossary.records.map(row=><Fragment><dt>{row.term[0].toUpperCase()+row.term.slice(1)}</dt><dd>{row.definition}</dd></Fragment>)}</dl>
+  </section>
+  <section id="rebuild" class="reading">
+    <h2>Rebuild it yourself</h2>
+    <p>Start with the frozen JSON and schema exports from the research project. The site verifies the accompanying manifest and each schema before compiling. See the site README for refresh commands.</p>
+    {repositoryUrl && <p><a href={repositoryUrl}>Open the research repository</a></p>}
+  </section>
+</Site>
+<style>
+.method-top { margin-top:48px; }
+.pipeline { counter-reset:pipeline; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; list-style:none; margin:24px 0 0; }
+.pipeline li { counter-increment:pipeline; border-top:1px solid var(--ink); padding-top:12px; }
+.pipeline li::before { content:counter(pipeline,decimal-leading-zero); display:block; margin-bottom:8px; font:.8125rem var(--mono); color:var(--ink-2); }
+.pipeline h3 { margin-bottom:8px; }
+.pipeline p { margin:0; font-size:.875rem; }
+.method-glossary dt { font-weight:600; }
+.method-glossary dd { margin:0 0 12px; }
+.method-list { padding-left:20px; }
+.method-list li { margin-bottom:8px; }
+.source-table, .vintages-table { max-height:none; }
+.vintages-table td { font-family:var(--mono); overflow-wrap:anywhere; }
+.source-table td { min-width:170px; }
+code { font-family:var(--mono); }
+@media(max-width:720px) { .pipeline { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>

@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Site title="Page not found" description="Find your way back to the Pollution Screen overview when a page is missing.">
+  <header class="reading">
+    <h1>Page not found</h1>
+    <p class="deck">The page may have moved or the address may be incorrect.</p>
+    <p><a href={base}>Back to the overview</a></p>
+  </header>
+</Site>

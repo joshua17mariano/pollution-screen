@@ -1,0 +1,14 @@
+---
+import Value from './Number.astro';
+import type { Cell } from '../lib/results';
+interface Props { headers: string[]; rows: Cell[][]; attributes?: Record<string,string>[]; label: string; }
+const { headers,rows,attributes,label } = Astro.props;
+---
+<div class="table-scroll" role="region" aria-label={label} tabindex="0">
+  <table aria-label={label}>
+    <thead><tr>{headers.map((header,index) => <th scope="col" class={typeof rows[0]?.[index] === 'object' ? 'numeric' : undefined}>{header}</th>)}</tr></thead>
+    <tbody>{rows.map((row,index) => <tr {...attributes?.[index]}>{row.map((cell,i) =>
+      i === 0 ? <th scope="row">{typeof cell === 'string' ? cell : <Value {...cell} />}</th> :
+      <td class={typeof cell === 'string' ? undefined : 'numeric'}>{typeof cell === 'string' ? cell : <Value {...cell} />}</td>)}</tr>)}</tbody>
+  </table>
+</div>

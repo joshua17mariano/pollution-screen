@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "fill_enabled": {
+      "const": true,
+      "type": "boolean"
+    },
+    "formation_date": {
+      "const": "2025-12-31",
+      "type": "string"
+    },
+    "industry_label_source": {
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ambiguous_plant_years_held_out": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cases_prior_3y": {
+            "additionalProperties": false,
+            "properties": {
+              "10000 to under 100000": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "100000 to 1000000": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "no penalty assessed": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "over 1000000": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "under 10000": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "10000 to under 100000",
+              "100000 to 1000000",
+              "no penalty assessed",
+              "over 1000000",
+              "under 10000"
+            ],
+            "type": "object"
+          },
+          "cases_total": {
+            "description": "Sum of cases_prior_3y bands.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cik": {
+            "pattern": "^[0-9]{10}$",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "Company name for display. Remove trailing slash-delimited filing qualifiers and slashes, and collapse whitespace. Normalize Inc, Corp and Co, and preserve the source spelling of plc or PLC. Title-case other uppercase tokens unless they are on the approved acronym list. Keep punctuation such as commas and periods. Apply exact source-name overrides last for documented brand spelling, capitalization and punctuation.",
+            "type": "string"
+          },
+          "display_name_changed": {
+            "description": "True if display_name differs from name.",
+            "type": "boolean"
+          },
+          "epa_tri_program_url": {
+            "pattern": "^https://www\\.epa\\.gov/toxics-release-inventory-tri-program$",
+            "type": "string"
+          },
+          "fill_used_plant_years": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "financial": {
+            "additionalProperties": false,
+            "properties": {
+              "altman_covered": {
+                "type": "boolean"
+              },
+              "operating_income_derived": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "score_percentile_in_group": {
+                "maximum": 100,
+                "minimum": 0,
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "score_percentile_reason": {
+                "enum": [
+                  null,
+                  "missing_metric",
+                  "insufficient_scored_peers"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "shares_fallback": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "staleness_months": {
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "altman_covered",
+              "operating_income_derived",
+              "score_percentile_in_group",
+              "score_percentile_reason",
+              "shares_fallback",
+              "staleness_months"
+            ],
+            "type": "object"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "fill_used",
+                "ambiguous_held_out",
+                "derived_operating_income",
+                "shares_fallback",
+                "revenue_filing_date",
+                "very_small_reported_total"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "form_a_share": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "group_key": {
+            "pattern": "^[0-9]{2}$",
+            "type": "string"
+          },
+          "group_size": {
+            "minimum": 10,
+            "type": "integer"
+          },
+          "industry_label": {
+            "type": "string"
+          },
+          "intensity_percentile_in_group": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "lb_per_million_usd": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "name": {
+            "description": "Exact issuer name from the frozen SEC submissions cache.",
+            "type": "string"
+          },
+          "onsite_lb": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "plants": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "position_band": {
+            "enum": [
+              "highest third",
+              "lower half",
+              "lowest third",
+              "middle third",
+              "upper half"
+            ],
+            "type": "string"
+          },
+          "reporting_year": {
+            "const": 2024,
+            "type": "integer"
+          },
+          "revenue_usd": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "same_plant_change": {
+            "additionalProperties": false,
+            "properties": {
+              "direction": {
+                "enum": [
+                  "decrease",
+                  "increase",
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "log_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "qualifying_plants": {
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "direction",
+              "log_ratio",
+              "qualifying_plants"
+            ],
+            "type": "object"
+          },
+          "sec_filings_url": {
+            "pattern": "^https://www\\.sec\\.gov/edgar/browse/\\?CIK=[0-9]+$",
+            "type": "string"
+          },
+          "sic2": {
+            "pattern": "^[0-9]{2}$",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "Compatibility field. Contains the symbol only when exactly one is shown.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ticker_source": {
+            "description": "Origin of each symbol, in the same order as tickers.",
+            "items": {
+              "enum": [
+                "cached_submissions",
+                "snapshot",
+                "sec_company_tickers_exchange"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "ticker_status": {
+            "description": "A symbol conflict takes precedence when a national symbol was withheld.",
+            "enum": [
+              "one symbol",
+              "several symbols",
+              "none found",
+              "symbol conflict"
+            ],
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Up to four distinct national-exchange symbols from the cached security master in alphabetical order, excluding conflicts.",
+            "items": {
+              "pattern": "^.+$",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "ambiguous_plant_years_held_out",
+          "cases_prior_3y",
+          "cases_total",
+          "cik",
+          "display_name",
+          "display_name_changed",
+          "epa_tri_program_url",
+          "fill_used_plant_years",
+          "financial",
+          "flags",
+          "form_a_share",
+          "group_key",
+          "group_size",
+          "industry_label",
+          "intensity_percentile_in_group",
+          "lb_per_million_usd",
+          "name",
+          "onsite_lb",
+          "plants",
+          "position_band",
+          "reporting_year",
+          "revenue_usd",
+          "same_plant_change",
+          "sec_filings_url",
+          "sic2",
+          "ticker",
+          "ticker_source",
+          "ticker_status",
+          "tickers"
+        ],
+        "type": "object"
+      },
+      "maxItems": 382,
+      "minItems": 382,
+      "type": "array"
+    },
+    "reporting_year": {
+      "const": 2024,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "2.0.0",
+      "type": "string"
+    },
+    "sec_two_digit_sic_labels": {
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "fill_enabled",
+    "formation_date",
+    "industry_label_source",
+    "records",
+    "reporting_year",
+    "schema_version",
+    "sec_two_digit_sic_labels",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "cards_2025",
+  "type": "object"
+}

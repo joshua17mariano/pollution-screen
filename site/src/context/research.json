@@ -1,0 +1,15 @@
+{
+  "paper": {
+    "title": "The Pollution Premium",
+    "journal": "Journal of Finance",
+    "year": 2023,
+    "startYear": 1991,
+    "endYear": 2016,
+    "annualPremiumPct": 4.42,
+    "url": "https://doi.org/10.1111/jofi.13217"
+  },
+  "amendment": {
+    "shareOfHistoriesDroppedPct": 62,
+    "source": "docs/preregistration/amendment_A1.yaml"
+  }
+}

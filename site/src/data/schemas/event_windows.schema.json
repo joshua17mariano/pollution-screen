@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "measurement_note": {
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "assessed_threshold": {
+            "type": "integer"
+          },
+          "data_mode": {
+            "type": "string"
+          },
+          "enforcement_lag_days": {
+            "type": "integer"
+          },
+          "event_month_offset": {
+            "type": "integer"
+          },
+          "event_observations": {
+            "type": "integer"
+          },
+          "events_in_stratum": {
+            "type": "integer"
+          },
+          "ff5_last_modified": {
+            "type": "string"
+          },
+          "fill_enabled": {
+            "type": "boolean"
+          },
+          "first_formation_year": {
+            "type": "integer"
+          },
+          "first_month": {
+            "type": "string"
+          },
+          "grouping": {
+            "type": "string"
+          },
+          "last_month": {
+            "type": "string"
+          },
+          "last_return_year": {
+            "type": "integer"
+          },
+          "link_rule": {
+            "type": "string"
+          },
+          "m3_rule": {
+            "type": "string"
+          },
+          "maximum_form_a": {
+            "type": "number"
+          },
+          "mean_event_excess_pct": {
+            "type": "number"
+          },
+          "minimum_plants": {
+            "type": "integer"
+          },
+          "momentum_last_modified": {
+            "type": "string"
+          },
+          "months": {
+            "type": "integer"
+          },
+          "quintiles": {
+            "type": "boolean"
+          },
+          "release": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessed_threshold",
+          "data_mode",
+          "enforcement_lag_days",
+          "event_month_offset",
+          "event_observations",
+          "events_in_stratum",
+          "ff5_last_modified",
+          "fill_enabled",
+          "first_formation_year",
+          "first_month",
+          "grouping",
+          "last_month",
+          "last_return_year",
+          "link_rule",
+          "m3_rule",
+          "maximum_form_a",
+          "mean_event_excess_pct",
+          "minimum_plants",
+          "momentum_last_modified",
+          "months",
+          "quintiles",
+          "release",
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "maxItems": 42,
+      "minItems": 42,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "measurement_note",
+    "records",
+    "schema_version",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "event_windows",
+  "type": "object"
+}

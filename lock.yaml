@@ -1,0 +1,56 @@
+lock_date: '2026-11-27'
+status: locked
+headline: T1
+headline_definition: >-
+  Screened portfolio S (the comparison set minus the dirtiest third, or the
+  dirtiest half for groups of 10 or 11, of each used group on M2 intensity) versus
+  baseline U (the comparison set). Equal weight, formed on December 31 of year
+  t+1 for reporting year t, held January through December of year t+2.
+margin_annual_percent: -2.0
+reference_annual_percent: -0.9
+pass_rule: >-
+  The lower bound of the 95 percent confidence interval of the annual active
+  alpha (Fama-French 5 factors, Newey-West 6 lags) is above the margin.
+reference_rule: >-
+  Also report whether the interval excludes the reference value. The reference
+  is the cost implied by the Hsu, Li, and Tsou (2023) premium of 4.42 percent a
+  year under a linear rank assumption (investigator arithmetic, not a published number).
+secondary_tests:
+  - T2 improvers (same-plant change, relaxed rule)
+  - T3 dirty premium (the T1 regression viewed from the other side)
+  - T4 enforcement (portfolio sort on settlement-entered cases in the prior 3 years, and a descriptive event study)
+  - T5 survivorship check (filings only, no prices)
+secondary_adjustment: Holm
+comparison_set: eligible issuers in used groups
+grouping_primary: two-digit SIC, used if at least 10 eligible issuers, halves for 10 or 11, terciles for 12 or more
+grouping_robustness: division merge
+m2_definition: log of on-site pounds per USD revenue (Form R on-site total, grams converted at 453.59237, Form A excluded, USD revenue only)
+m3_primary: relaxed (3 or more plants reporting in each of RY t-5 to t and linked to the same CIK in each year)
+m3_robustness: strict (at least 10 reporting years)
+link_source: Type 4 submitted parent
+link_rule: first to last original 10-K calendar year, ambiguous plant-years held out
+blank_parent_fill: Type 1A reported parent for RY2021 and later, flagged, every result also reported without the fill
+availability: reporting year t usable from December 1 of year t+1
+returns: monthly adjusted total returns from Yahoo for issuers with a current ticker (personal use, not redistributed)
+factors: Fama-French 5 factors, momentum as a robustness control
+survivorship_primary: all formations from December 31, 2011 (about 177 months), survivors only, limit stated
+survivorship_sensitivity: formations from December 31, 2017 (about 105 months)
+survivorship_extra_if_approved: delisting-aware analysis (CRSP via WRDS), only if the Berkeley Library approves, run as an additional pre-registered analysis
+robustness:
+  - terciles versus quintiles
+  - total releases (M5)
+  - link rule B (first filing of any form)
+  - no blank-parent fill
+  - strict M3
+  - division merge grouping
+  - one-pound floor
+  - exclude gram records
+  - enforcement lag 90 days
+  - subperiods 2012 to 2018 and 2019 to 2026
+  - placebo with intensity shuffled within group 1000 times
+  - exclude issuers with fewer than 3 plants
+  - exclude issuers with more than 25 percent Form A
+power_statement: >-
+  Compute the smallest detectable active return at 80 percent power from residual
+  volatility and sample length. Report it beside every result. It cannot change the margin.
+changes_after_lock: dated amendments with a reason

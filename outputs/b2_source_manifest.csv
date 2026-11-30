@@ -1,0 +1,3 @@
+table_name,source_file,source_member,row_count,sha256
+financial_observations,data/raw_samples/phase1b/companyfacts.zip,,1458387,72bc1c52670fe57a3d701f13cbab55763c122388b314d1eaca921bb18ddfbacd
+sec_financial_filing_cache,data/raw_samples/phase1b/submissions.zip,,80316,938e364371098916106804a4e63c4e319c946c19259bf3ee3add7e02359a1632
