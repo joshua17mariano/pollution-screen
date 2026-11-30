@@ -125,17 +125,9 @@ No matches.
 
 ## Commit author metadata
 
-96 distinct commits reachable from local refs at scan time (`git log --all`). Names and emails are the author fields stored in Git. Counts are independent and omit committer fields.
+The original scan covered 96 commits reachable from local refs. It recorded two distinct author names and two distinct author email addresses. One author name appears on 93 commits and the other on 3. The two email addresses have the same count distribution.
 
-| Author name | Commits |
-| --- | --- |
-| `Joshua Alexander Gomez Mariano` | 93 |
-| `joshua17mariano` | 3 |
-
-| Author email | Commits |
-| --- | --- |
-| `joshua17.mariano@gmail.com` | 3 |
-| `joshua_mariano@berkeley.edu` | 93 |
+The investigator reviewed the commit metadata and accepted its publication.
 
 ## Scope and remaining review
 

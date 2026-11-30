@@ -5,7 +5,7 @@
 - The root README explains the locked headline in plain language and gives the exact values from the frozen export. A unit test compares every value in its headline table with the primary T1 record and locked thresholds.
 - The preregistration section records both tag commits and SHA-256 hashes. Git confirms that the original lock precedes the price loader and guarded market capture, and that A1 precedes the locked analysis checkpoints.
 - The site README covers local development, checks, builds, offline preview, the frozen export refresh, and the manual Pages workflow. It identifies `site/` as the active checkout location.
-- The MIT license carried an author placeholder in build 5l. Build 5m names Joshua Mariano. The data notice records source terms and links to the future issue form.
+- The MIT license carried an author placeholder in build 5l. Build 5m replaced it with the approved copyright name. The data notice records source terms and links to the future issue form.
 - The audit manifest has 447 sorted entries covering 971,832,377 bytes. Paths, sizes, modification times, and file hashes matched the build 5k fingerprint. The audit files remain ignored and untracked.
 - The public-readiness report inventories 313 tracked files totaling 18,627,145 bytes at the snapshot before the two reports. It records 81 files with CIK indicators outside the two excluded trees, two files over 1 MB, zero private-word paths, and two distinct author names and emails.
 
