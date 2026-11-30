@@ -1,10 +1,10 @@
 # Pollution Screen
 
-A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The site lives in the research repository and builds from a copy of the frozen research exports. The browser does not access the research repository or request external resources.
+A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The standalone site repository is retired. The site lives under `site/` in the research repository and builds from a copy of the frozen research exports. The browser does not access the research repository or request external resources.
 
 ## Run locally
 
-Use Node.js 24 and npm.
+Use Node.js 24 and npm. Run the commands in this guide from `site/`.
 
 ```sh
 npm ci
@@ -34,7 +34,9 @@ Supply the path to the research project's frozen site data directory. The refres
 
 ```sh
 npm run refresh-data -- ../exports/site_data
+npm run build
 npm run check
+npm run preview:build
 ```
 
 The build checks the manifest and validates every copied export with Ajv. It embeds compact figure inputs instead of shipping the full robustness export. Only the Companies page embeds card records. The production build uses `/pollution-screen/`. Use `SITE_BASE=/project-name/` to test another path.
