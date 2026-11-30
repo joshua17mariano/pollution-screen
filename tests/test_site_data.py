@@ -14,7 +14,7 @@ import duckdb
 import numpy as np
 
 from pollution_screener.site_cards import (
-    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, ticker_fields,
+    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, card_national_listing, ticker_fields,
 )
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
 from pollution_screener.site_names import (
@@ -56,6 +56,16 @@ class SiteDataTests(unittest.TestCase):
         ])
         self.assertEqual(listing, {"ticker": "BBB", "tickers": ["BBB"], "ticker_status": "symbol conflict"})
         self.assertEqual(ticker_fields([("AAA", True, True)])["ticker_status"], "symbol conflict")
+
+    def test_cards_use_submissions_exchange_only_when_snapshot_is_missing(self):
+        national_exchanges = {"NYSE", "Nasdaq"}
+        self.assertTrue(card_national_listing(None, "sec_submissions", "NYSE", national_exchanges))
+        self.assertFalse(card_national_listing(False, "sec_submissions", "NYSE", national_exchanges))
+        self.assertFalse(card_national_listing(None, "sec_submissions", "OTC", national_exchanges))
+        self.assertFalse(card_national_listing(None, "phase1b_exchange_snapshot", "NYSE", national_exchanges))
+        self.assertTrue(card_national_listing(True, "sec_submissions", "OTC", national_exchanges))
+        fallback = card_national_listing(None, "sec_submissions", "NYSE", national_exchanges)
+        self.assertEqual(ticker_fields([("AAA", fallback, True)])["tickers"], [])
 
     def test_non_ticker_card_fields_match_build_5a3(self):
         # Canonical projection of the 382 records at build 5a3 (58f7a4a).

@@ -9268,10 +9268,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=835011",
       "sic2": "51",
-      "ticker": "CASK",
-      "ticker_status": "one symbol",
+      "ticker": null,
+      "ticker_status": "several symbols",
       "tickers": [
-        "CASK"
+        "CASK",
+        "MGPI"
       ]
     },
     {
@@ -18342,9 +18343,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1739445",
       "sic2": "34",
-      "ticker": null,
-      "ticker_status": "none found",
-      "tickers": []
+      "ticker": "ACA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ACA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,

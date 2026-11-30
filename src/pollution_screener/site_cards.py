@@ -6,6 +6,7 @@ import re
 
 import duckdb
 
+from .rules import load_config
 from .site_data import FIXUP_TIMESTAMP, NOT_VERIFIED, ROOT, envelope
 from .site_names import company_display_name, require_unique_override_matches
 
@@ -88,6 +89,13 @@ ORDER BY m.cik
 """
 
 
+def card_national_listing(snapshot_national, source, exchange, national_exchanges):
+    """Prefer the snapshot, then use a cached submissions exchange if it is absent."""
+    if snapshot_national is not None:
+        return snapshot_national
+    return source == "sec_submissions" and exchange in national_exchanges
+
+
 def ticker_fields(candidates):
     """Project national listings and record any conflicted symbol withheld."""
     national = {ticker for ticker, listed, _ in candidates if ticker and listed}
@@ -158,13 +166,15 @@ def cards_export(run, expected_count):
     if any(set(penalties.get(row["cik"], {})) - set(PENALTY_BANDS) for row in rows):
         raise ValueError("A case belongs to a penalty band outside the card contract")
     require_unique_override_matches(rows)
+    national_exchanges = set(load_config(ROOT / "config/pollution.yaml")["raw"]["exchange_labels"])
     candidates = defaultdict(list)
     with duckdb.connect(str(SECURITY_DATABASE), read_only=True) as db:
-        for cik, ticker, listed, conflict in db.execute("""
-            SELECT cik, ticker, national_exchange, symbol_claimed_by_multiple_ciks
+        for cik, ticker, listed, conflict, source, exchange in db.execute("""
+            SELECT cik, ticker, national_exchange, symbol_claimed_by_multiple_ciks, source, exchange
             FROM security_master WHERE cik IN (SELECT unnest(?))
         """, [[row["cik"] for row in rows]]).fetchall():
-            candidates[cik].append((ticker, listed, conflict))
+            national = card_national_listing(listed, source, exchange, national_exchanges)
+            candidates[cik].append((ticker, national, conflict))
     if len(candidates) != len(rows):
         raise ValueError("Security master does not cover the frozen card population")
     return envelope(
