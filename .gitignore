@@ -169,8 +169,13 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# Static site build and local dependencies.
+/site/node_modules/
+/site/dist/
+/site/export/
+/site/.astro/
+
+/docs/audit/
 
 # mypy
 .mypy_cache/
@@ -222,7 +227,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .env
-data/
+/data/
 *.duckdb
 
 # Pollution screener build documents and generated databases.
