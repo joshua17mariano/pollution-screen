@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_timestamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha_p_value": {
+            "type": "number"
+          },
+          "annual_alpha_pct": {
+            "type": "number"
+          },
+          "beta_CMA": {
+            "type": "number"
+          },
+          "beta_HML": {
+            "type": "number"
+          },
+          "beta_Mkt-RF": {
+            "type": "number"
+          },
+          "beta_Mom": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "beta_RMW": {
+            "type": "number"
+          },
+          "beta_SMB": {
+            "type": "number"
+          },
+          "ci_lower_pct": {
+            "type": "number"
+          },
+          "ci_upper_pct": {
+            "type": "number"
+          },
+          "data_mode": {
+            "type": "string"
+          },
+          "enforcement_lag_days": {
+            "type": "integer"
+          },
+          "excludes_locked_reference": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "ff5_last_modified": {
+            "type": "string"
+          },
+          "fill_enabled": {
+            "type": "boolean"
+          },
+          "first_formation_year": {
+            "type": "integer"
+          },
+          "first_month": {
+            "type": "string"
+          },
+          "grouping": {
+            "type": "string"
+          },
+          "holm_p_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "identity_policy": {
+            "type": "string"
+          },
+          "last_month": {
+            "type": "string"
+          },
+          "last_return_year": {
+            "type": "integer"
+          },
+          "link_rule": {
+            "type": "string"
+          },
+          "m3_rule": {
+            "type": "string"
+          },
+          "margin_annual_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max_drawdown_difference_pct_points": {
+            "type": "number"
+          },
+          "maximum_form_a": {
+            "type": "number"
+          },
+          "minimum_detectable_annual_pct": {
+            "type": "number"
+          },
+          "minimum_plants": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "momentum_last_modified": {
+            "type": "string"
+          },
+          "months": {
+            "type": "integer"
+          },
+          "nw_lags": {
+            "type": "integer"
+          },
+          "passes_locked_margin": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "quintiles": {
+            "type": "boolean"
+          },
+          "reference_annual_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "release": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "scenario_family": {
+            "type": "string"
+          },
+          "series": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tracking_error_annual_pct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "alpha_p_value",
+          "annual_alpha_pct",
+          "beta_CMA",
+          "beta_HML",
+          "beta_Mkt-RF",
+          "beta_Mom",
+          "beta_RMW",
+          "beta_SMB",
+          "ci_lower_pct",
+          "ci_upper_pct",
+          "data_mode",
+          "enforcement_lag_days",
+          "excludes_locked_reference",
+          "ff5_last_modified",
+          "fill_enabled",
+          "first_formation_year",
+          "first_month",
+          "grouping",
+          "holm_p_value",
+          "identity_policy",
+          "last_month",
+          "last_return_year",
+          "link_rule",
+          "m3_rule",
+          "margin_annual_pct",
+          "max_drawdown_difference_pct_points",
+          "maximum_form_a",
+          "minimum_detectable_annual_pct",
+          "minimum_plants",
+          "model",
+          "momentum_last_modified",
+          "months",
+          "nw_lags",
+          "passes_locked_margin",
+          "quintiles",
+          "reference_annual_pct",
+          "release",
+          "scenario",
+          "scenario_family",
+          "series",
+          "status",
+          "tracking_error_annual_pct"
+        ],
+        "type": "object"
+      },
+      "maxItems": 429,
+      "minItems": 429,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "build_timestamp",
+    "records",
+    "schema_version",
+    "source_file",
+    "source_sha256"
+  ],
+  "title": "results_robustness",
+  "type": "object"
+}

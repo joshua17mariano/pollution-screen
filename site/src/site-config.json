@@ -1,0 +1,6 @@
+{
+  "_instructions": "Replace null placeholders before publishing. The build warns about unset values.",
+  "siteName": null,
+  "contactOrReportUrl": null,
+  "repositoryUrl": null
+}

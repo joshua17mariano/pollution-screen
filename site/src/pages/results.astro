@@ -1,0 +1,98 @@
+---
+import Site from '../layouts/Site.astro';
+import Chart from '../components/Chart.astro';
+import DataTable from '../components/DataTable.astro';
+import HeadlineFigure from '../components/HeadlineFigure.astro';
+import Value from '../components/Number.astro';
+import { coverageRows, draws, exitRows, families, headlineGuides, interval, labels, placeboDefault, rowMeasure, scenarioLabel, t1, t3, tests, variants } from '../lib/results';
+import { robustnessCaption } from '../lib/robustness.mjs';
+const testLabels = { T2:'Improvers', T3:'Dirtiest minus cleanest third', T4:'Enforcement' } as Record<string,string>;
+const holmLabels = { T3:'dirtiest minus cleanest third', T2:'improvers', T4:'enforcement' } as Record<string,string>;
+const holmOrder = ['T3','T2','T4'].map(series=>tests.find(r=>r.series===series)!);
+const nav = [['headline','Headline'],['secondary','Secondary tests'],['robustness','Robustness'],['placebo','Placebo'],['coverage','Coverage'],['exits','Exits']];
+const ciCells = (r: Pick<typeof t1, "file" | "index" | "annual_alpha_pct" | "ci_lower_pct" | "ci_upper_pct">) => [
+  rowMeasure(r,'annual_alpha_pct',r.annual_alpha_pct,'signed'),
+  rowMeasure(r,'ci_lower_pct',r.ci_lower_pct,'pct'),rowMeasure(r,'ci_upper_pct',r.ci_upper_pct,'pct')
+];
+const fillRows = variants.filter(r=>r.fill_enabled);
+const drawsShown = draws.records.filter(r=>r.fill_enabled);
+const latest = coverageRows.at(-1)!;
+const currentExit = exitRows.filter(r=>r.fill_enabled);
+const exitNames: Record<string,string> = {'missing metric':'Missing metric','no link in usable year':'No usable link','no qualifying XBRL facts':'No qualifying filings','outside comparison set':'Outside comparison set','scored':'Scored','no eligible M2 inputs':'No eligible inputs','no group of 10':'No eligible peer group'};
+const exitLabel = (r:typeof exitRows[number]) => exitNames[r.coverage_detail || r.coverage_reason || ''] || 'Not verified';
+const scored = currentExit.find(r=>r.coverage_reason === 'scored')!;
+---
+<Site title="Results" page="Results">
+  <header class="reading">
+    <p class="kicker">Research notebook</p>
+    <h1>Results</h1>
+    <p class="deck">The locked estimate, its uncertainty, and the checks that put it in context.</p>
+  </header>
+  <nav class="section-nav" aria-label="Results sections">
+    <ul>{nav.map(([id,label])=><li><a href={'#'+id}>{label}</a></li>)}</ul>
+  </nav>
+
+  <section id="headline"><h2>Headline</h2><HeadlineFigure /></section>
+
+  <section id="secondary">
+    <h2>Secondary tests</h2>
+    <figure class="figure-block">
+      <figcaption><span class="fig-num">Fig. 2</span><strong>Three additional comparisons.</strong> The dirtiest-minus-cleanest estimate was <Value {...rowMeasure(t3,'annual_alpha_pct',t3.annual_alpha_pct,'signed')} /> with Holm-adjusted p of <Value {...rowMeasure(t3,'holm_p_value',t3.holm_p_value,'decimal')} />.</figcaption>
+      <Chart kind="forest" label="Confidence intervals for dirtiest minus cleanest third, improvers and enforcement" data={{intervals:tests.map(r=>({...interval(r,testLabels[r.series]),holm:r.holm_p_value}))}} />
+      <p class="note fig-source">Source: locked secondary tests. Bars show 95% confidence intervals. Holm-adjusted p: {holmOrder.map((r,i)=><Fragment>{i>0 && '; '}{holmLabels[r.series]}{' '}<Value {...rowMeasure(r,'holm_p_value',r.holm_p_value,'decimal')} /></Fragment>)}.</p>
+      <details><summary>View data</summary><DataTable label="Secondary tests and adjusted p-values" headers={['Comparison','Annual alpha','Lower bound','Upper bound','Holm p','Months']} rows={tests.map(r=>[labels[r.series],...ciCells(r),rowMeasure(r,'holm_p_value',r.holm_p_value,'decimal'),rowMeasure(r,'months',r.months,'count')])} /></details>
+    </figure>
+  </section>
+
+  <section id="robustness">
+    <h2>Robustness</h2>
+    <figure class="figure-block">
+      <figcaption><span class="fig-num">Fig. 3</span><strong>Headline variants.</strong> <span id="variant-caption" aria-live="polite">{robustnessCaption(fillRows.map(row=>({passes:row.passes_locked_margin})), true)}</span></figcaption>
+      <div class="controls">
+        <label for="scenario-family">Scenario family
+          <select id="scenario-family"><option value="all">All families</option>{families.map(family=><option value={family}>{family[0].toUpperCase()+family.slice(1)}</option>)}</select>
+        </label>
+        <label class="check"><input type="checkbox" id="blank-parent-fill" checked /> Blank-parent fill</label>
+      </div>
+      <p class="note" id="variant-status" role="status">{fillRows.length} matching variants</p>
+      <Chart id="variants-chart" kind="forest" label="Headline robustness confidence intervals filtered by scenario family and fill setting" data={{intervals:variants.map(r=>({...interval(r,scenarioLabel(r.scenario)),family:r.scenario_family,fill:r.fill_enabled,passes:r.passes_locked_margin})),...headlineGuides}} />
+      <p class="note fig-source">Source: locked robustness export. The dashed line marks tolerance; the solid accent line marks the reference. The table includes sample months and both decisions.</p>
+      <details><summary>View data</summary><DataTable label="Headline variants and locked decisions" headers={['Variant','Family','Fill','Annual alpha','Lower bound','Upper bound','Months','Passes tolerance','Excludes reference']} attributes={variants.map(r=>({'data-variant-family':r.scenario_family,'data-variant-fill':String(r.fill_enabled)}))} rows={variants.map(r=>[scenarioLabel(r.scenario),r.scenario_family,rowMeasure(r,'fill_enabled',r.fill_enabled,'status'),...ciCells(r),rowMeasure(r,'months',r.months,'count'),rowMeasure(r,'passes_locked_margin',r.passes_locked_margin,'status'),rowMeasure(r,'excludes_locked_reference',r.excludes_locked_reference,'status')])} /></details>
+    </figure>
+  </section>
+
+  <section id="placebo">
+    <h2>Placebo</h2>
+    <figure class="figure-block">
+      <figcaption><span class="fig-num">Fig. 4</span><strong>Shuffled screens with blank-parent fill.</strong> In <Value {...rowMeasure(placeboDefault,'estimated_draws',placeboDefault.estimated_draws,'count')} /> draws, the middle 95% ran from <Value {...rowMeasure(placeboDefault,'percentile_2_5_pct',placeboDefault.percentile_2_5_pct,'pct')} /> to <Value {...rowMeasure(placeboDefault,'percentile_97_5_pct',placeboDefault.percentile_97_5_pct,'pct')} />.</figcaption>
+      <Chart kind="histogram" label="Histogram of placebo alphas with shaded central range and observed alpha" data={{values:drawsShown.map(r=>r.annual_alpha_pct),low:placeboDefault.percentile_2_5_pct,high:placeboDefault.percentile_97_5_pct,observed:t1.annual_alpha_pct}} />
+      <p class="note fig-source">Source: verified replay of the locked placebo. The accent line marks the observed headline; the shaded region shows the middle 95% of draws.</p>
+      <details><summary>View data</summary>
+        <DataTable label="Placebo summary" headers={['Sample','Draws','Mean','Middle 95% lower','Middle 95% upper']} rows={[[ 'Blank-parent fill',rowMeasure(placeboDefault,'estimated_draws',placeboDefault.estimated_draws,'count'),rowMeasure(placeboDefault,'mean_alpha_pct',placeboDefault.mean_alpha_pct,'signed'),rowMeasure(placeboDefault,'percentile_2_5_pct',placeboDefault.percentile_2_5_pct,'pct'),rowMeasure(placeboDefault,'percentile_97_5_pct',placeboDefault.percentile_97_5_pct,'pct') ]]}/>
+        <div id="placebo-draw-table" class="table-scroll" role="region" aria-label="Placebo alpha draws" tabindex="0">
+          <table aria-label="Placebo alpha draws"><thead><tr><th scope="col">Draw</th><th scope="col">Annual alpha</th></tr></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </figure>
+  </section>
+
+  <section id="coverage">
+    <h2>Coverage</h2>
+    <figure class="figure-block">
+      <figcaption><span class="fig-num">Fig. 5</span><strong>Priced share at formation.</strong> At the <Value {...rowMeasure(latest,'formation',latest.formation,'year')} /> formation, <Value {...rowMeasure(latest,'U_priced_at_formation',latest.U_priced_at_formation,'count')} /> of <Value {...rowMeasure(latest,'comparison_set',latest.comparison_set,'count')} /> eligible issuers had a usable formation price.</figcaption>
+      <Chart kind="coverage" label="Share of the comparison set priced at formation by year" data={{points:coverageRows.map(r=>({year:Number(r.formation.slice(0,4)),share:r.U_priced_at_formation/r.comparison_set*100}))}} />
+      <p class="note fig-source">Source: locked formation coverage. The plotted share divides priced baseline issuers by the comparison set.</p>
+      <details><summary>View data</summary><DataTable label="Coverage by formation" headers={['Formation year','Priced','Comparison set','Priced share']} rows={coverageRows.map(r=>[rowMeasure(r,'formation',r.formation,'year'),rowMeasure(r,'U_priced_at_formation',r.U_priced_at_formation,'count'),rowMeasure(r,'comparison_set',r.comparison_set,'count'),rowMeasure(r,'U_priced_at_formation|comparison_set',r.U_priced_at_formation/r.comparison_set,'share')])} /></details>
+    </figure>
+  </section>
+
+  <section id="exits">
+    <h2>Exits</h2>
+    <figure class="figure-block">
+      <figcaption><span class="fig-num">Fig. 6</span><strong>Exit coverage from filings.</strong> The fill-on summary included <Value {...rowMeasure(scored,'issuers',scored.issuers,'count')} /> exited issuers with a financial score.</figcaption>
+      <Chart kind="exits" label="Exit coverage counts by filing category, with blank-parent fill" data={{bars:currentExit.map(r=>({label:exitLabel(r),value:r.issuers,detail:r.coverage_reason}))}} />
+      <p class="note fig-source">Source: filings-only survivorship summary. Counts describe coverage for registrants classified as exited by filing history.</p>
+      <details><summary>View data</summary><DataTable label="Exit counts by filing coverage and fill setting" headers={['Filing coverage','Fill','Issuers','Item 1.03 issuers','Altman coverage']} rows={exitRows.map(r=>[exitLabel(r),rowMeasure(r,'fill_enabled',r.fill_enabled,'status'),rowMeasure(r,'issuers',r.issuers,'count'),rowMeasure(r,'item_1_03_issuers',r.item_1_03_issuers,'count'),rowMeasure(r,'altman_covered',r.altman_covered,'count')])} /></details>
+    </figure>
+  </section>
+</Site>

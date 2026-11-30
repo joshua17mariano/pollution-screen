@@ -1,0 +1,39 @@
+---
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/public-sans/latin-400.css';
+import '@fontsource/public-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/site.css';
+import { siteName } from '../lib/site';
+interface Props { title: string; page: 'Overview' | 'Results' | 'Companies' | 'Method and data'; }
+const { title, page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [['Overview',''],['Results','results/'],['Companies','companies/'],['Method and data','method/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="A study of reported industrial releases and a historical portfolio screen."/>
+    <title>{title} | {siteName}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell masthead">
+        <a class="wordmark" href={base}>{siteName}</a>
+        <nav aria-label="Main navigation">
+          <ul>{links.map(([label, path]) => <li><a href={base + path} aria-current={label === page ? 'page' : undefined}>{label}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1"><slot /></main>
+    <footer class="site-footer"><div class="shell">
+      <p>Not investment advice. Educational and analytical only. Results are historical simulation, not predictions.</p>
+      <p>Data credits: EPA TRI and ECHO, SEC EDGAR, Kenneth French Data Library. No price data appears on the site.</p>
+      <p>Code written with AI assistance and directed and reviewed by the author.</p>
+    </div></footer>
+  </body>
+</html>

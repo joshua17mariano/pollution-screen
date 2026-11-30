@@ -1,0 +1,135 @@
+---
+import Site from '../layouts/Site.astro';
+import Value from '../components/Number.astro';
+import cards from '../data/cards_2025.json';
+import schema from '../data/schemas/cards_2025.schema.json';
+import industries from '../data/industries.json';
+import glossary from '../data/glossary.json';
+import { samePlantWindows } from '../lib/company-format.mjs';
+import { contactOrReportUrl } from '../lib/site';
+const definition = glossary.records.find(row=>row.term==='same-plant change')?.definition ?? '';
+const windows = samePlantWindows(definition);
+const encoded = JSON.stringify(cards.records).replace(/</g, '\\u003c');
+---
+<Site title="Companies" page="Companies">
+  <header class="reading">
+    <p class="kicker">Reported releases / Company records</p>
+    <h1>Companies</h1>
+    <p class="deck">Explore how a company’s reported releases per dollar of revenue compare with its industry peers.</p>
+  </header>
+  <aside class="company-banner" aria-label="How to use this page">
+    <p><strong>Use this as a diligence aid.</strong> The table does not rank company quality. Release amounts are self-reported pounds with no weighting for toxicity. Only domestic 10-K filers in industries with at least <Value file="schemas/cards_2025.schema" key="properties.records.items.properties.group_size.minimum" value={schema.properties.records.items.properties.group_size.minimum} style="count" /> companies appear. Parent-name matching can be wrong.</p>
+  </aside>
+  <section aria-labelledby="company-records">
+    <header class="company-section-head">
+      <div><h2 id="company-records">Company records</h2>
+      <p class="note">Reporting year <Value file="cards_2025" key="reporting_year" value={cards.reporting_year} />. The percentile measures position within the listed industry.</p></div>
+    </header>
+    <script type="application/json" is:inline id="company-data" data-same-plant-definition={definition} set:html={encoded}></script>
+    <div class="controls company-controls">
+      <label for="company-search">Search name or ticker<input id="company-search" type="search" autocomplete="off" placeholder="Enter a name or ticker"/></label>
+      <label for="company-industry" class="industry-control">Industry
+        <span class="industry-picker">
+          <select id="company-industry"><option value="">All industries</option>{industries.records.map(r=><option value={r.code}>{r.code} · {r.name}</option>)}</select>
+          <span id="company-industry-value" class="industry-value" aria-hidden="true" hidden></span>
+        </span>
+      </label>
+      <label for="company-sort">Sort by
+        <select id="company-sort">
+          <option value="name">Name</option><option value="percentile">Intensity percentile</option><option value="cases">Case count</option><option value="financial">Financial percentile</option>
+        </select>
+      </label>
+      <label for="company-sort-direction">Sort direction
+        <button type="button" id="company-sort-direction" aria-label="Descending sort" aria-pressed="false">Ascending</button>
+      </label>
+    </div>
+    <p class="note" id="company-status" role="status"></p>
+    <div class="company-desk">
+      <aside class="company-detail" id="company-detail" hidden aria-labelledby="company-detail-title">
+        <div class="detail-head"><h3 id="company-detail-title" data-company-name tabindex="-1"></h3><button type="button" id="close-company">Close</button></div>
+        <div id="company-facts"></div>
+        <ul class="plain-links" id="company-links"></ul>
+      </aside>
+      <div class="company-list">
+        <div class="table-scroll" role="region" aria-label="Company results" tabindex="0">
+          <table aria-label="Company results" role="table"><thead><tr role="row">
+            <th scope="col" role="columnheader">Company</th><th scope="col" role="columnheader">Ticker</th><th scope="col" role="columnheader">Position band</th><th scope="col" role="columnheader" class="numeric">Percentile</th>
+            <th scope="col" role="columnheader"><span class="same-plant-heading">Same-plant</span> change</th><th scope="col" role="columnheader" class="numeric">Cases</th><th scope="col" role="columnheader" class="numeric">Financial percentile</th>
+          </tr></thead><tbody id="company-rows"></tbody></table>
+        </div>
+        <div class="controls pager" aria-label="Company pages"><button id="company-prev" type="button">Previous</button><button id="company-next" type="button">Next</button></div>
+      </div>
+    </div>
+    <noscript><p>JavaScript is needed to search and open the company records.</p></noscript>
+    <p class="note cases-note">Symbols come from SEC records. Some companies have several, and a few could not be matched.</p>
+    <p class="note">Same-plant change needs at least 3 plants reporting in all six window years.{windows && ` Change compares ${windows.later} with ${windows.earlier}.`} Large changes can reflect a small starting amount. Cases counts all cases in the prior lookback window, including cases with no penalty.</p>
+  </section>
+  <section id="flag-legend" class="reading">
+    <h2>Flag legend</h2>
+    <dl class="flag-legend">
+      <dt>Fill used</dt><dd>A reported parent name was used for an eligible blank submitted parent.</dd>
+      <dt>Ambiguous match held out</dt><dd>Plant-years with competing parent matches were excluded.</dd>
+      <dt>Operating income derived</dt><dd>Operating income was constructed from other items in the same filing.</dd>
+      <dt>Share-count fallback</dt><dd>A filing cover-page share count supplied an input.</dd>
+      <dt>Revenue filing date</dt><dd>The selected revenue differs from the latest qualifying annual revenue filing before formation.</dd>
+      <dt>Very small reported total</dt><dd>The reported on-site total was under one pound before rounding.</dd>
+    </dl>
+  </section>
+  <section id="report-data" class="reading">
+    <h2>Report a data problem</h2>
+    <p>Record the affected field, reporting year and a link to the relevant filing or EPA record so the match can be checked.</p>
+    {contactOrReportUrl && <p><a href={contactOrReportUrl}>Open the reporting channel</a></p>}
+  </section>
+</Site>
+<script>
+  import { connectCompanies } from '../lib/companies';
+  connectCompanies();
+</script>
+<style is:global>
+.company-banner { border-block:1px solid var(--rule); margin-block:32px 48px; padding:16px 0; }
+.company-banner p { margin:0; max-width:92ch; }
+.company-controls { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr) auto; align-items:start; }
+.company-controls label { min-width:0; }
+.company-controls input, .company-controls select, .company-controls button { width:100%; height:44px; }
+.company-controls button { min-width:126px; }
+.industry-picker { position:relative; display:block; min-width:0; }
+.industry-picker:has(.industry-value:not([hidden])) select { position:absolute; inset:0; opacity:0; height:100%; cursor:pointer; }
+.industry-picker:has(select:focus-visible) .industry-value { outline:3px solid var(--focus); outline-offset:3px; }
+.industry-value { display:flex; align-items:center; position:relative; min-height:44px; padding:6px 32px 6px 12px;
+  border:1px solid var(--ink); border-radius:2px; overflow-wrap:anywhere; pointer-events:none; }
+.industry-value::after { content:''; position:absolute; right:14px; top:calc(50% - 5px); width:7px; height:7px;
+  border:solid var(--ink); border-width:0 1px 1px 0; transform:rotate(45deg); }
+.company-desk:has(.company-detail:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,28vw,340px); gap:24px; }
+.company-detail { grid-column:2; grid-row:1; min-width:0; border-top:1px solid var(--ink); padding-top:12px;
+  align-self:start; }
+.company-list { grid-column:1; grid-row:1; min-width:0; }
+.company-list thead th { white-space:normal; }
+.same-plant-heading { white-space:nowrap; }
+.cases-note { margin-top:16px; }
+.flag-legend { display:grid; grid-template-columns:minmax(110px,1fr) 2fr; gap:8px 20px; }
+.flag-legend dd { margin:0; }
+#company-rows td[data-label="Ticker"] { white-space:normal; }
+@media(min-width:801px) {
+  .company-desk:has(.company-detail:not([hidden])) .company-list table { table-layout:fixed; min-width:676px; }
+  .company-desk:has(.company-detail:not([hidden])) .company-list :is(th,td) { padding-inline:6px; }
+  .company-list thead th:first-child { min-width:120px; }
+  .company-list thead th:nth-child(2) { width:80px; }
+  .company-list thead th:nth-child(3) { width:120px; }
+  .company-list thead th:nth-child(4) { width:94px; white-space:nowrap; }
+  .company-list thead th:nth-child(5) { width:100px; }
+  .company-list thead th:nth-child(6) { width:51px; }
+  .company-list thead th:nth-child(7) { width:111px; overflow-wrap:normal; }
+}
+@media(max-width:800px) {
+  .company-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .company-controls .industry-control { grid-column:1/-1; }
+  .company-desk:has(.company-detail:not([hidden])) { display:block; }
+  .company-list > .table-scroll > table > thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .company-list > .table-scroll > table, #company-rows { display:block; }
+  #company-rows > tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border-bottom:1px solid var(--rule); padding-block:6px; }
+  #company-rows > tr > th { grid-column:1/-1; }
+  #company-rows > tr > :is(th,td) { border:0; text-align:left; padding:3px 8px; }
+  #company-rows > tr > td[data-label]::before { content:attr(data-label); display:block; font:400 .8rem/1.4 var(--sans); color:var(--ink-2); white-space:normal; }
+  .company-list .mobile-company-detail > td { grid-column:1/-1; }
+}
+</style>

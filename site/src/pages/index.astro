@@ -1,0 +1,46 @@
+---
+import Site from '../layouts/Site.astro';
+import HeadlineFigure from '../components/HeadlineFigure.astro';
+import Value from '../components/Number.astro';
+import research from '../context/research.json';
+import { headline, rowMeasure, t1, t3 } from '../lib/results';
+const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Site title="Overview" page="Overview">
+  <article class="overview">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Replication and extension, 2012 to 2026</p>
+        <h1>Would avoiding the dirtiest third of companies in each industry have cost an investor anything?</h1>
+        <p class="deck">{t1.passes_locked_margin === true ? 'In this historical sample, the screen stayed within the cost tolerance set in advance.' : t1.passes_locked_margin === false ? 'In this historical sample, the screen did not meet the cost tolerance set in advance.' : 'The tolerance decision is not verified.'}</p>
+      </div>
+      <aside class="hero-aside" aria-label="Study window">
+        <dl>
+          <div><dt>Historical window</dt><dd><Value {...rowMeasure(t1,'first_month',t1.first_month,'month')} /> to <Value {...rowMeasure(t1,'last_month',t1.last_month,'month')} /></dd></div>
+          <div><dt>Monthly observations</dt><dd><Value {...rowMeasure(t1,'months',t1.months,'count')} /></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <HeadlineFigure />
+    <div class="stat-row" aria-label="Three numbers to keep separate">
+      <div class="stat"><strong><Value {...rowMeasure(t1,'annual_alpha_pct',t1.annual_alpha_pct,'signed')} /></strong><p>Screened minus baseline</p><p class="range"><Value {...rowMeasure(t1,'ci_lower_pct',t1.ci_lower_pct,'pct')} /> to <Value {...rowMeasure(t1,'ci_upper_pct',t1.ci_upper_pct,'pct')} /></p></div>
+      <div class="stat"><strong><Value {...rowMeasure(t3,'annual_alpha_pct',t3.annual_alpha_pct,'signed')} /></strong><p>Dirtiest third minus cleanest third</p><p class="range"><Value {...rowMeasure(t3,'ci_lower_pct',t3.ci_lower_pct,'pct')} /> to <Value {...rowMeasure(t3,'ci_upper_pct',t3.ci_upper_pct,'pct')} /></p></div>
+      <div class="stat stat-tolerance"><strong><Value file="results_headline" key="margin_annual_pct" value={headline.margin_annual_pct} style="pct" /></strong><p>Annual cost tolerance</p><p class="range">Threshold fixed in advance, not a result</p></div>
+    </div>
+    <div class="two-col">
+      <section class="callout"><h2>What this shows</h2><p>{t1.passes_locked_margin === true ? 'The screen cleared the preset tolerance in the measured sample.' : 'See the tolerance decision beside the estimate.'} {t1.ci_lower_pct <= 0 && t1.ci_upper_pct >= 0 && 'The confidence interval includes zero, leaving uncertainty about the direction of the effect.'}</p></section>
+      <section class="callout"><h2>What this does not show</h2><p>The estimate cannot establish a positive premium, explain why returns differed, or predict what investors would experience in a future sample.</p></section>
+    </div>
+    <section aria-labelledby="limits" style="margin-top:72px">
+      <h2 id="limits">Three limits on the result</h2>
+      <ul class="limits">
+        <li><strong>Survivors only</strong>Issuers without usable historical ticker data can drop out.</li>
+        <li><strong>Domestic filers only</strong>The study uses domestic annual filers in sufficiently large industries.</li>
+        <li><strong>Matching by name</strong>Reported facility parent names can be incomplete or match the wrong issuer.</li>
+      </ul>
+      <p class="reading">This study replicates and extends the approach of Hsu, Li, and Tsou ({research.paper.journal}, <Value file="context/research" key="paper.year" value={research.paper.year} />) and does not reproduce their premium. <a href={base+'method/#prior-work'}>Read the comparison in Method and data</a>.</p>
+    </section>
+  </article>
+</Site>
+<style>.two-col section { margin-top:0; }</style>
