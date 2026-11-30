@@ -1,6 +1,6 @@
 """Project the public regulatory cards from the existing, read-only database."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import file_digest
 import re
 
@@ -14,6 +14,7 @@ REPORTING_YEAR = 2024
 CARD_COUNT = 382
 CARD_SCHEMA_VERSION = "2.0.0"
 DATABASE = ROOT / "data/build/pollution.duckdb"
+SECURITY_DATABASE = ROOT / "data/build/security_master.duckdb"
 TRI_PROGRAM = "https://www.epa.gov/toxics-release-inventory-tri-program"
 SIC_SOURCE = "https://www.osha.gov/data/sic-manual"
 # Standard SIC major group titles. The SEC's exact two-digit wording is unverified.
@@ -61,11 +62,8 @@ WITH intensity AS (
     FROM sec_revenue_facts WHERE fiscal_year = ? AND cast(filed AS DATE) < ?
     QUALIFY row_number() OVER (PARTITION BY cik, fiscal_year
         ORDER BY cast(filed AS DATE) DESC, accession) = 1
-), tickers AS (
-    SELECT cik, CASE WHEN count(DISTINCT ticker) = 1 THEN min(ticker) END AS ticker
-    FROM sec_submission_tickers GROUP BY cik
 )
-SELECT m.cik, i.issuer AS name, t.ticker, m.sic2, m.group_size, m.ry AS reporting_year,
+SELECT m.cik, i.issuer AS name, m.sic2, m.group_size, m.ry AS reporting_year,
        m.group_partition, m.group_bucket, m.intensity_percentile_in_group, m.fill_used,
        p.onsite_lb::DOUBLE AS onsite_lb, p.revenue AS revenue_usd, 1000000 * p.intensity AS lb_per_million_usd,
        p.plant_count AS plants, p.form_a_share,
@@ -81,7 +79,6 @@ SELECT m.cik, i.issuer AS name, t.ticker, m.sic2, m.group_size, m.ry AS reportin
 FROM intensity m
 JOIN issuer_master i USING (cik)
 JOIN issuer_year p USING (cik, ry, formation_date)
-LEFT JOIN tickers t USING (cik)
 LEFT JOIN latest_revenue r ON r.cik = m.cik AND r.fiscal_year = m.ry
 LEFT JOIN signal_m3 s USING (cik, ry, formation_date)
 LEFT JOIN scores f ON f.cik = m.cik AND f.group_key = 'SIC:' || m.sic2
@@ -91,7 +88,23 @@ ORDER BY m.cik
 """
 
 
-def card_record(row, penalty_counts):
+def ticker_fields(candidates):
+    """Project national listings and record any conflicted symbol withheld."""
+    national = {ticker for ticker, listed, _ in candidates if ticker and listed}
+    conflicts = {ticker for ticker, _, collision in candidates if collision}
+    tickers = sorted(national - conflicts)[:4]
+    if national & conflicts:
+        status = "symbol conflict"
+    elif not tickers:
+        status = "none found"
+    elif len(tickers) == 1:
+        status = "one symbol"
+    else:
+        status = "several symbols"
+    return dict(tickers=tickers, ticker=tickers[0] if len(tickers) == 1 else None, ticker_status=status)
+
+
+def card_record(row, penalty_counts, ticker_candidates):
     log_ratio = row.pop("log_ratio")
     qualifying_plants = row.pop("qualifying_plants")
     direction = None
@@ -108,15 +121,13 @@ def card_record(row, penalty_counts):
         ("very_small_reported_total", row["onsite_lb"] < 1),
         ("revenue_filing_date", row.pop("revenue_filing_date_flag")),
     ) if value]
-    if row["ticker"] and EVALUATIVE.search(row["ticker"]):
-        row["ticker"] = None
     display_name = company_display_name(row["name"])
     cases = {("no penalty assessed" if band == "zero" else band): penalty_counts[band]
              for band in PENALTY_BANDS}
     bands = POSITION_BANDS[row.pop("group_partition")]
     position_band = bands[row.pop("group_bucket") - 1]
     return dict(
-        row, group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
+        row, **ticker_fields(ticker_candidates), group_key=row["sic2"], industry_label=SIC_TITLES[row["sic2"]],
         position_band=position_band, display_name=display_name,
         display_name_changed=display_name != row["name"],
         same_plant_change=dict(qualifying_plants=qualifying_plants, direction=direction, log_ratio=log_ratio),
@@ -147,9 +158,21 @@ def cards_export(run, expected_count):
     if any(set(penalties.get(row["cik"], {})) - set(PENALTY_BANDS) for row in rows):
         raise ValueError("A case belongs to a penalty band outside the card contract")
     require_unique_override_matches(rows)
+    candidates = defaultdict(list)
+    with duckdb.connect(str(SECURITY_DATABASE), read_only=True) as db:
+        for cik, ticker, listed, conflict in db.execute("""
+            SELECT cik, ticker, national_exchange, symbol_claimed_by_multiple_ciks
+            FROM security_master WHERE cik IN (SELECT unnest(?))
+        """, [[row["cik"] for row in rows]]).fetchall():
+            candidates[cik].append((ticker, listed, conflict))
+    if len(candidates) != len(rows):
+        raise ValueError("Security master does not cover the frozen card population")
     return envelope(
         DATABASE.name, db_sha, formation_date=FORMATION, reporting_year=REPORTING_YEAR,
         fill_enabled=True, schema_version=CARD_SCHEMA_VERSION, build_timestamp=FIXUP_TIMESTAMP,
         industry_label_source=SIC_SOURCE, sec_two_digit_sic_labels=NOT_VERIFIED,
-        records=[card_record(row, penalties.get(row["cik"], Counter())) for row in rows],
+        records=[
+            card_record(row, penalties.get(row["cik"], Counter()), candidates[row["cik"]])
+            for row in rows
+        ],
     )

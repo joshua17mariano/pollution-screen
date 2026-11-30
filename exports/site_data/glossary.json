@@ -54,6 +54,10 @@
       "term": "survivors-only"
     },
     {
+      "definition": "Up to four current national-exchange symbols per issuer, listed alphabetically from cached SEC submissions and the exchange snapshot. A symbol claimed by more than one issuer is omitted and recorded as a symbol conflict.",
+      "term": "ticker symbols"
+    },
+    {
       "definition": "The company name shown on its card. Formatting removes filing qualifiers and slashes, normalizes Inc, Corp and Co, and uses title case for uppercase words outside the approved acronym list. The source spelling of plc or PLC is preserved. Exact name overrides supply brand spelling, capitalization and punctuation. The source name is retained.",
       "term": "display name"
     },

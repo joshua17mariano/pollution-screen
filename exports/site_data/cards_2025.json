@@ -47,7 +47,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1750",
       "sic2": "37",
-      "ticker": "AIR"
+      "ticker": "AIR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AIR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -94,7 +98,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1800",
       "sic2": "28",
-      "ticker": "ABT"
+      "ticker": "ABT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ABT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -139,7 +147,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=2969",
       "sic2": "28",
-      "ticker": "APD"
+      "ticker": "APD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "APD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -186,7 +198,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4127",
       "sic2": "36",
-      "ticker": "SWKS"
+      "ticker": "SWKS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SWKS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 5,
@@ -234,7 +250,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4281",
       "sic2": "33",
-      "ticker": "HWM"
+      "ticker": "HWM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HWM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -281,7 +301,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=4904",
       "sic2": "49",
-      "ticker": "AEP"
+      "ticker": "AEP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AEP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -328,7 +352,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=5981",
       "sic2": "28",
-      "ticker": "AVD"
+      "ticker": "AVD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AVD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -373,7 +401,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=6176",
       "sic2": "35",
-      "ticker": "AP"
+      "ticker": "AP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -418,7 +450,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=6281",
       "sic2": "36",
-      "ticker": "ADI"
+      "ticker": "ADI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ADI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -466,7 +502,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=7084",
       "sic2": "20",
-      "ticker": "ADM"
+      "ticker": "ADM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ADM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -511,7 +551,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8063",
       "sic2": "37",
-      "ticker": null
+      "ticker": "ATRO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ATRO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -558,7 +602,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8818",
       "sic2": "26",
-      "ticker": "AVY"
+      "ticker": "AVY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AVY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -605,7 +653,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=8947",
       "sic2": "34",
-      "ticker": "AZZ"
+      "ticker": "AZZ",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AZZ"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -652,7 +704,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9092",
       "sic2": "38",
-      "ticker": "BMI"
+      "ticker": "BMI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BMI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -697,7 +753,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9326",
       "sic2": "28",
-      "ticker": "BCPC"
+      "ticker": "BCPC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BCPC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -742,7 +802,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=9389",
       "sic2": "34",
-      "ticker": "BALL"
+      "ticker": "BALL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BALL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -787,7 +851,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=10456",
       "sic2": "38",
-      "ticker": "BAX"
+      "ticker": "BAX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BAX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -832,7 +900,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=10795",
       "sic2": "38",
-      "ticker": "BDX"
+      "ticker": "BDX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BDX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -877,7 +949,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=12208",
       "sic2": "38",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "BIO",
+        "BIO-B"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -924,7 +1001,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=12927",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "BA",
+        "BA-PA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -971,7 +1053,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=14272",
       "sic2": "28",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "BMY",
+        "CELG-RI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1018,7 +1105,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=14930",
       "sic2": "35",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "BC",
+        "BC-PC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1063,7 +1155,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=16040",
       "sic2": "28",
-      "ticker": "CBT"
+      "ticker": "CBT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CBT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1108,7 +1204,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=16732",
       "sic2": "20",
-      "ticker": "CPB"
+      "ticker": "CPB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CPB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1153,7 +1253,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=17843",
       "sic2": "33",
-      "ticker": "CRS"
+      "ticker": "CRS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CRS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1200,7 +1304,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=18230",
       "sic2": "35",
-      "ticker": "CAT"
+      "ticker": "CAT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CAT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1248,7 +1356,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21076",
       "sic2": "28",
-      "ticker": "CLX"
+      "ticker": "CLX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CLX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1295,7 +1407,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21344",
       "sic2": "20",
-      "ticker": "KO"
+      "ticker": "KO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1340,7 +1456,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=21665",
       "sic2": "28",
-      "ticker": "CL"
+      "ticker": "CL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1388,7 +1508,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=22444",
       "sic2": "33",
-      "ticker": "CMC"
+      "ticker": "CMC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CMC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1435,7 +1559,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=23217",
       "sic2": "20",
-      "ticker": "CAG"
+      "ticker": "CAG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CAG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1482,7 +1610,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=24545",
       "sic2": "20",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "TAP",
+        "TAP-A"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1529,7 +1662,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=24741",
       "sic2": "33",
-      "ticker": "GLW"
+      "ticker": "GLW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GLW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1574,7 +1711,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26058",
       "sic2": "36",
-      "ticker": "CTS"
+      "ticker": "CTS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CTS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1621,7 +1762,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26172",
       "sic2": "35",
-      "ticker": "CMI"
+      "ticker": "CMI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CMI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1666,7 +1811,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26324",
       "sic2": "35",
-      "ticker": "CW"
+      "ticker": "CW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1713,7 +1862,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=26780",
       "sic2": "37",
-      "ticker": "DAN"
+      "ticker": "DAN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DAN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1758,7 +1911,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29002",
       "sic2": "36",
-      "ticker": "DIOD"
+      "ticker": "DIOD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DIOD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1803,7 +1960,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29644",
       "sic2": "35",
-      "ticker": "DCI"
+      "ticker": "DCI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DCI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1850,7 +2011,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=29905",
       "sic2": "35",
-      "ticker": "DOV"
+      "ticker": "DOV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DOV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1897,7 +2062,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=30305",
       "sic2": "37",
-      "ticker": "DCO"
+      "ticker": "DCO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DCO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1944,7 +2113,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=30625",
       "sic2": "35",
-      "ticker": "FLS"
+      "ticker": "FLS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FLS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -1989,7 +2162,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31235",
       "sic2": "38",
-      "ticker": "KODK"
+      "ticker": "KODK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KODK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2034,7 +2211,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31462",
       "sic2": "28",
-      "ticker": "ECL"
+      "ticker": "ECL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ECL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2079,7 +2260,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=31791",
       "sic2": "38",
-      "ticker": "RVTY"
+      "ticker": "RVTY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RVTY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2126,7 +2311,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=32604",
       "sic2": "36",
-      "ticker": "EMR"
+      "ticker": "EMR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EMR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2175,7 +2364,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=34088",
       "sic2": "29",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2220,7 +2411,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=37785",
       "sic2": "28",
-      "ticker": "FMC"
+      "ticker": "FMC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FMC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2267,7 +2462,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=37996",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "F",
+        "F-PB",
+        "F-PC",
+        "F-PD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2314,7 +2516,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=38725",
       "sic2": "36",
-      "ticker": "FELE"
+      "ticker": "FELE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FELE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2361,7 +2567,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=40533",
       "sic2": "37",
-      "ticker": "GD"
+      "ticker": "GD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2408,7 +2618,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=40704",
       "sic2": "20",
-      "ticker": "GIS"
+      "ticker": "GIS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GIS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2453,7 +2667,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=41719",
       "sic2": "26",
-      "ticker": "MAGN"
+      "ticker": "MAGN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MAGN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2500,7 +2718,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=42682",
       "sic2": "35",
-      "ticker": "GRC"
+      "ticker": "GRC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GRC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2545,7 +2767,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=42888",
       "sic2": "35",
-      "ticker": "GGG"
+      "ticker": "GGG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GGG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2592,7 +2818,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=43920",
       "sic2": "34",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "GEF",
+        "GEF-B"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2637,7 +2868,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=46250",
       "sic2": "51",
-      "ticker": "HWKN"
+      "ticker": "HWKN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HWKN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2682,7 +2917,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=46619",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "HEI",
+        "HEI-A"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2729,7 +2969,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=48465",
       "sic2": "20",
-      "ticker": "HRL"
+      "ticker": "HRL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HRL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2776,7 +3020,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=48898",
       "sic2": "36",
-      "ticker": "HUBB"
+      "ticker": "HUBB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HUBB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2823,7 +3071,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=49826",
       "sic2": "35",
-      "ticker": "ITW"
+      "ticker": "ITW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ITW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2868,7 +3120,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=50725",
       "sic2": "34",
-      "ticker": "GFF"
+      "ticker": "GFF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GFF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2913,7 +3169,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=50863",
       "sic2": "36",
-      "ticker": "INTC"
+      "ticker": "INTC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "INTC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -2960,7 +3220,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=51253",
       "sic2": "28",
-      "ticker": "IFF"
+      "ticker": "IFF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "IFF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3008,7 +3272,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=51434",
       "sic2": "26",
-      "ticker": null
+      "ticker": "IP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "IP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3055,7 +3323,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55067",
       "sic2": "20",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3102,7 +3372,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55242",
       "sic2": "35",
-      "ticker": "KMT"
+      "ticker": "KMT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KMT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3149,7 +3423,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=55785",
       "sic2": "26",
-      "ticker": "KMB"
+      "ticker": "KMB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KMB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3194,7 +3472,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=59478",
       "sic2": "28",
-      "ticker": "LLY"
+      "ticker": "LLY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LLY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3241,7 +3523,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=59527",
       "sic2": "35",
-      "ticker": "LECO"
+      "ticker": "LECO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LECO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3286,7 +3572,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=60714",
       "sic2": "28",
-      "ticker": "LXU"
+      "ticker": "LXU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LXU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3331,7 +3621,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=61986",
       "sic2": "35",
-      "ticker": "MTW"
+      "ticker": "MTW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MTW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3378,7 +3672,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=62996",
       "sic2": "34",
-      "ticker": "MAS"
+      "ticker": "MAS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MAS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3425,7 +3723,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=63296",
       "sic2": "33",
-      "ticker": "MATW"
+      "ticker": "MATW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MATW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3470,7 +3772,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=65984",
       "sic2": "49",
-      "ticker": "ETR"
+      "ticker": "ETR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ETR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3517,7 +3823,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=66740",
       "sic2": "38",
-      "ticker": "MMM"
+      "ticker": "MMM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MMM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3562,7 +3872,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=66756",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3607,7 +3919,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67347",
       "sic2": "35",
-      "ticker": "MOD"
+      "ticker": "MOD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MOD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3654,7 +3970,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67716",
       "sic2": "49",
-      "ticker": "MDU"
+      "ticker": "MDU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MDU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3701,7 +4021,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=67887",
       "sic2": "35",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "MOG-A",
+        "MOG-B"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3748,7 +4073,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=72903",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "XEL",
+        "XELLL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3796,7 +4126,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=73309",
       "sic2": "33",
-      "ticker": "NUE"
+      "ticker": "NUE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NUE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3843,7 +4177,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=74303",
       "sic2": "28",
-      "ticker": "OLN"
+      "ticker": "OLN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OLN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3890,7 +4228,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=75362",
       "sic2": "37",
-      "ticker": "PCAR"
+      "ticker": "PCAR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PCAR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3937,7 +4279,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=75677",
       "sic2": "26",
-      "ticker": "PKG"
+      "ticker": "PKG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PKG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -3984,7 +4330,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76267",
       "sic2": "37",
-      "ticker": "PKE"
+      "ticker": "PKE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PKE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4029,7 +4379,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76282",
       "sic2": "34",
-      "ticker": "PKOH"
+      "ticker": "PKOH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PKOH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4076,7 +4430,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76334",
       "sic2": "34",
-      "ticker": "PH"
+      "ticker": "PH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4123,7 +4481,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=76605",
       "sic2": "37",
-      "ticker": "PATK"
+      "ticker": "PATK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PATK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4168,7 +4530,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=77360",
       "sic2": "35",
-      "ticker": "PNR"
+      "ticker": "PNR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PNR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4215,7 +4581,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=77476",
       "sic2": "20",
-      "ticker": "PEP"
+      "ticker": "PEP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PEP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4262,7 +4632,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=78003",
       "sic2": "28",
-      "ticker": "PFE"
+      "ticker": "PFE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PFE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4309,7 +4683,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=79879",
       "sic2": "28",
-      "ticker": "PPG"
+      "ticker": "PPG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PPG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4357,7 +4735,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=80172",
       "sic2": "34",
-      "ticker": "NPK"
+      "ticker": "NPK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NPK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4404,7 +4786,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=80424",
       "sic2": "28",
-      "ticker": "PG"
+      "ticker": "PG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4449,7 +4835,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=81362",
       "sic2": "29",
-      "ticker": "KWR"
+      "ticker": "KWR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KWR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4494,7 +4884,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=82811",
       "sic2": "35",
-      "ticker": "RRX"
+      "ticker": "RRX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RRX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4539,7 +4933,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=84748",
       "sic2": "28",
-      "ticker": "ROG"
+      "ticker": "ROG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ROG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4587,7 +4985,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88121",
       "sic2": "51",
-      "ticker": "SEB"
+      "ticker": "SEB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SEB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4634,7 +5036,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88205",
       "sic2": "35",
-      "ticker": "SPXC"
+      "ticker": "SPXC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SPXC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4679,7 +5085,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=88948",
       "sic2": "20",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "SENEA",
+        "SENEB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4726,7 +5137,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=89439",
       "sic2": "33",
-      "ticker": "MLI"
+      "ticker": "MLI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MLI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4771,7 +5186,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=90168",
       "sic2": "37",
-      "ticker": "SIF"
+      "ticker": "SIF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SIF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4819,7 +5238,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91419",
       "sic2": "20",
-      "ticker": "SJM"
+      "ticker": "SJM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SJM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4866,7 +5289,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91440",
       "sic2": "34",
-      "ticker": "SNA"
+      "ticker": "SNA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SNA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4913,7 +5340,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=91767",
       "sic2": "26",
-      "ticker": "SON"
+      "ticker": "SON",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SON"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -4960,7 +5391,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=92122",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "SO",
+        "SOJC",
+        "SOJD",
+        "SOJE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5005,7 +5443,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93389",
       "sic2": "37",
-      "ticker": "SMP"
+      "ticker": "SMP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SMP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5053,7 +5495,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93410",
       "sic2": "29",
-      "ticker": "CVX"
+      "ticker": "CVX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CVX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5101,7 +5547,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=93556",
       "sic2": "34",
-      "ticker": "SWK"
+      "ticker": "SWK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SWK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5148,7 +5598,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=94049",
       "sic2": "28",
-      "ticker": "SCL"
+      "ticker": "SCL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SCL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5193,7 +5647,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=95029",
       "sic2": "34",
-      "ticker": "RGR"
+      "ticker": "RGR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RGR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5238,7 +5696,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=95953",
       "sic2": "28",
-      "ticker": "ACNT"
+      "ticker": "ACNT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ACNT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5285,7 +5747,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97216",
       "sic2": "35",
-      "ticker": "TEX"
+      "ticker": "TEX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TEX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5330,7 +5796,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97476",
       "sic2": "36",
-      "ticker": "TXN"
+      "ticker": "TXN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TXN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5377,7 +5847,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=97745",
       "sic2": "38",
-      "ticker": "TMO"
+      "ticker": "TMO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TMO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5424,7 +5898,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=98362",
       "sic2": "35",
-      "ticker": "TKR"
+      "ticker": "TKR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TKR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5471,7 +5949,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=99780",
       "sic2": "37",
-      "ticker": "TRN"
+      "ticker": "TRN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TRN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5518,7 +6000,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=100493",
       "sic2": "20",
-      "ticker": "TSN"
+      "ticker": "TSN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TSN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5565,7 +6051,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=101829",
       "sic2": "37",
-      "ticker": "RTX"
+      "ticker": "RTX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RTX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5610,7 +6100,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=102037",
       "sic2": "51",
-      "ticker": "UVV"
+      "ticker": "UVV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "UVV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5657,7 +6151,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=102729",
       "sic2": "34",
-      "ticker": "VMI"
+      "ticker": "VMI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VMI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5702,7 +6200,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=103145",
       "sic2": "35",
-      "ticker": "VECO"
+      "ticker": "VECO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VECO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5749,7 +6251,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=103730",
       "sic2": "36",
-      "ticker": "VSH"
+      "ticker": "VSH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VSH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5794,7 +6300,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=106040",
       "sic2": "35",
-      "ticker": "WDC"
+      "ticker": "WDC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WDC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5839,7 +6349,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=106640",
       "sic2": "36",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "WHR",
+        "WHR-PA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5886,7 +6401,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=107263",
       "sic2": "49",
-      "ticker": "WMB"
+      "ticker": "WMB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WMB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5933,7 +6452,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=107687",
       "sic2": "37",
-      "ticker": "WGO"
+      "ticker": "WGO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WGO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -5978,7 +6501,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=108516",
       "sic2": "33",
-      "ticker": "WOR"
+      "ticker": "WOR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WOR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6026,7 +6553,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=110621",
       "sic2": "28",
-      "ticker": "RPM"
+      "ticker": "RPM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RPM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6073,7 +6604,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=200406",
       "sic2": "28",
-      "ticker": "JNJ"
+      "ticker": "JNJ",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "JNJ"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6120,7 +6655,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=216228",
       "sic2": "35",
-      "ticker": "ITT"
+      "ticker": "ITT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ITT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6167,7 +6706,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=217346",
       "sic2": "37",
-      "ticker": "TXT"
+      "ticker": "TXT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TXT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6214,7 +6757,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=277509",
       "sic2": "37",
-      "ticker": "FSS"
+      "ticker": "FSS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FSS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6259,7 +6806,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310142",
       "sic2": "28",
-      "ticker": "SXT"
+      "ticker": "SXT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SXT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6306,7 +6857,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310158",
       "sic2": "28",
-      "ticker": "MRK"
+      "ticker": "MRK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MRK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6351,7 +6906,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310354",
       "sic2": "35",
-      "ticker": "SXI"
+      "ticker": "SXI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SXI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6396,7 +6955,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=310764",
       "sic2": "38",
-      "ticker": "SYK"
+      "ticker": "SYK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SYK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6443,7 +7006,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=313616",
       "sic2": "38",
-      "ticker": "DHR"
+      "ticker": "DHR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DHR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6488,7 +7055,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=313927",
       "sic2": "28",
-      "ticker": "CHD"
+      "ticker": "CHD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CHD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6535,7 +7106,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=315189",
       "sic2": "35",
-      "ticker": "DE"
+      "ticker": "DE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6582,7 +7157,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=318154",
       "sic2": "28",
-      "ticker": "AMGN"
+      "ticker": "AMGN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AMGN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6627,7 +7206,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=352541",
       "sic2": "49",
-      "ticker": "LNT"
+      "ticker": "LNT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LNT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6672,7 +7255,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=354707",
       "sic2": "49",
-      "ticker": "HE"
+      "ticker": "HE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6719,7 +7306,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=355811",
       "sic2": "37",
-      "ticker": "GNTX"
+      "ticker": "GNTX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GNTX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6766,7 +7357,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=707549",
       "sic2": "35",
-      "ticker": "LRCX"
+      "ticker": "LRCX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LRCX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6811,7 +7406,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=711377",
       "sic2": "28",
-      "ticker": "NEOG"
+      "ticker": "NEOG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NEOG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6856,7 +7455,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=711404",
       "sic2": "38",
-      "ticker": "COO"
+      "ticker": "COO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "COO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6903,7 +7506,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=715957",
       "sic2": "49",
-      "ticker": "D"
+      "ticker": "D",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "D"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6948,7 +7555,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=717605",
       "sic2": "28",
-      "ticker": "HXL"
+      "ticker": "HXL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HXL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -6993,7 +7604,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=721371",
       "sic2": "51",
-      "ticker": "CAH"
+      "ticker": "CAH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CAH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7038,7 +7653,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=722313",
       "sic2": "36",
-      "ticker": "NSYS"
+      "ticker": "NSYS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NSYS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7083,7 +7702,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=723125",
       "sic2": "36",
-      "ticker": "MU"
+      "ticker": "MU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7130,7 +7753,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=730263",
       "sic2": "37",
-      "ticker": "THO"
+      "ticker": "THO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "THO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7177,7 +7804,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=737758",
       "sic2": "35",
-      "ticker": "TTC"
+      "ticker": "TTC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TTC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7224,7 +7855,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=753308",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "NEE",
+        "NEE-PN",
+        "NEE-PS",
+        "NEE-PT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7271,7 +7909,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=763744",
       "sic2": "37",
-      "ticker": "LCII"
+      "ticker": "LCII",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LCII"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7319,7 +7961,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=764401",
       "sic2": "33",
-      "ticker": "IIIN"
+      "ticker": "IIIN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "IIIN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7364,7 +8010,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=764622",
       "sic2": "49",
-      "ticker": "PNW"
+      "ticker": "PNW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PNW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7411,7 +8061,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=769520",
       "sic2": "35",
-      "ticker": "MIDD"
+      "ticker": "MIDD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MIDD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7458,7 +8112,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=773840",
       "sic2": "37",
-      "ticker": "HON"
+      "ticker": "HON",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HON"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7503,7 +8161,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=775158",
       "sic2": "37",
-      "ticker": "OSK"
+      "ticker": "OSK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OSK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7548,7 +8210,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=778164",
       "sic2": "28",
-      "ticker": "ALTO"
+      "ticker": "ALTO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ALTO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7595,7 +8261,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=783325",
       "sic2": "49",
-      "ticker": "WEC"
+      "ticker": "WEC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WEC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7640,7 +8310,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=784977",
       "sic2": "49",
-      "ticker": "POR"
+      "ticker": "POR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "POR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7685,7 +8359,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=785786",
       "sic2": "36",
-      "ticker": "PLXS"
+      "ticker": "PLXS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PLXS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7730,7 +8408,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=789460",
       "sic2": "51",
-      "ticker": "WKC"
+      "ticker": "WKC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WKC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7777,7 +8459,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=792987",
       "sic2": "35",
-      "ticker": "ASTE"
+      "ticker": "ASTE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ASTE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7822,7 +8508,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=795403",
       "sic2": "34",
-      "ticker": "WTS"
+      "ticker": "WTS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WTS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7869,7 +8559,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=802481",
       "sic2": "20",
-      "ticker": "PPC"
+      "ticker": "PPC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PPC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7914,7 +8608,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=811156",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "CMS",
+        "CMS-PC",
+        "CMSA",
+        "CMSC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -7961,7 +8662,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=814586",
       "sic2": "20",
-      "ticker": "LWAY"
+      "ticker": "LWAY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LWAY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8006,7 +8711,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=818479",
       "sic2": "38",
-      "ticker": "XRAY"
+      "ticker": "XRAY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "XRAY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8053,7 +8762,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=820313",
       "sic2": "36",
-      "ticker": "APH"
+      "ticker": "APH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "APH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8100,7 +8813,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=820318",
       "sic2": "38",
-      "ticker": "COHR"
+      "ticker": "COHR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "COHR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8147,7 +8864,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=821026",
       "sic2": "51",
-      "ticker": "ANDE"
+      "ticker": "ANDE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ANDE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8194,7 +8915,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=822818",
       "sic2": "49",
-      "ticker": "CLH"
+      "ticker": "CLH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CLH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8241,7 +8966,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=823277",
       "sic2": "51",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "CHSCL",
+        "CHSCM",
+        "CHSCN",
+        "CHSCO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8286,7 +9018,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=823768",
       "sic2": "49",
-      "ticker": "WM"
+      "ticker": "WM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8331,7 +9067,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=825542",
       "sic2": "28",
-      "ticker": "SMG"
+      "ticker": "SMG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SMG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8378,7 +9118,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=827052",
       "sic2": "49",
-      "ticker": "EIX"
+      "ticker": "EIX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EIX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8423,7 +9167,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=827054",
       "sic2": "36",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "MCHP",
+        "MCHPP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8470,7 +9219,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=832101",
       "sic2": "35",
-      "ticker": "IEX"
+      "ticker": "IEX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "IEX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8515,7 +9268,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=835011",
       "sic2": "51",
-      "ticker": null
+      "ticker": "CASK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CASK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8560,7 +9317,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=842162",
       "sic2": "37",
-      "ticker": "LEA"
+      "ticker": "LEA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LEA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8605,7 +9366,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=842633",
       "sic2": "34",
-      "ticker": "TRS"
+      "ticker": "TRS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TRS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8653,7 +9418,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=849869",
       "sic2": "34",
-      "ticker": "SLGN"
+      "ticker": "SLGN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SLGN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8700,7 +9469,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=863436",
       "sic2": "36",
-      "ticker": "BHE"
+      "ticker": "BHE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BHE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8745,7 +9518,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=864240",
       "sic2": "38",
-      "ticker": "SYPR"
+      "ticker": "SYPR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SYPR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8792,7 +9569,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=866706",
       "sic2": "36",
-      "ticker": "ESE"
+      "ticker": "ESE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ESE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8839,7 +9620,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=868780",
       "sic2": "37",
-      "ticker": "DORM"
+      "ticker": "DORM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DORM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8887,7 +9672,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=874761",
       "sic2": "49",
-      "ticker": "AES"
+      "ticker": "AES",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AES"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8934,7 +9723,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=875045",
       "sic2": "28",
-      "ticker": "BIIB"
+      "ticker": "BIIB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BIIB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -8981,7 +9774,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=879526",
       "sic2": "37",
-      "ticker": "WNC"
+      "ticker": "WNC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WNC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9026,7 +9823,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=880266",
       "sic2": "35",
-      "ticker": "AGCO"
+      "ticker": "AGCO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AGCO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9071,7 +9872,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=883902",
       "sic2": "34",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9116,7 +9919,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=883984",
       "sic2": "38",
-      "ticker": "ICUI"
+      "ticker": "ICUI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ICUI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9161,7 +9968,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=885725",
       "sic2": "38",
-      "ticker": "BSX"
+      "ticker": "BSX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BSX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9208,7 +10019,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=886346",
       "sic2": "35",
-      "ticker": "KAI"
+      "ticker": "KAI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KAI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9253,7 +10068,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=889331",
       "sic2": "36",
-      "ticker": "LFUS"
+      "ticker": "LFUS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LFUS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9298,7 +10117,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=891014",
       "sic2": "28",
-      "ticker": "MTX"
+      "ticker": "MTX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MTX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9345,7 +10168,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=891532",
       "sic2": "49",
-      "ticker": "PESI"
+      "ticker": "PESI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PESI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9392,7 +10219,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=892553",
       "sic2": "34",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9437,7 +10266,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=895419",
       "sic2": "36",
-      "ticker": "WOLF"
+      "ticker": "WOLF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WOLF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9484,7 +10317,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=897077",
       "sic2": "35",
-      "ticker": "ALG"
+      "ticker": "ALG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ALG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9532,7 +10369,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=897723",
       "sic2": "36",
-      "ticker": "SANM"
+      "ticker": "SANM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SANM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9579,7 +10420,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=898293",
       "sic2": "36",
-      "ticker": "JBL"
+      "ticker": "JBL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "JBL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9626,7 +10471,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=899751",
       "sic2": "33",
-      "ticker": "TWI"
+      "ticker": "TWI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TWI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9673,7 +10522,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=908255",
       "sic2": "37",
-      "ticker": "BWA"
+      "ticker": "BWA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BWA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9720,7 +10573,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=913142",
       "sic2": "33",
-      "ticker": "BDC"
+      "ticker": "BDC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BDC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9765,7 +10622,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=914122",
       "sic2": "35",
-      "ticker": "PPIH"
+      "ticker": "PPIH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PPIH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9812,7 +10673,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=915389",
       "sic2": "28",
-      "ticker": "EMN"
+      "ticker": "EMN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EMN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9859,7 +10724,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=915913",
       "sic2": "28",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "ALB",
+        "ALB-PA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9906,7 +10776,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=916540",
       "sic2": "20",
-      "ticker": "DAR"
+      "ticker": "DAR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DAR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9953,7 +10827,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=918541",
       "sic2": "35",
-      "ticker": "NNBR"
+      "ticker": "NNBR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NNBR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -9998,7 +10876,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=922224",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "PPL",
+        "PPLC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10043,7 +10926,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=923120",
       "sic2": "37",
-      "ticker": "GBX"
+      "ticker": "GBX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GBX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10090,7 +10977,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=924822",
       "sic2": "37",
-      "ticker": "MLR"
+      "ticker": "MLR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MLR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10137,7 +11028,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=931015",
       "sic2": "37",
-      "ticker": "PII"
+      "ticker": "PII",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PII"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10182,7 +11077,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=931148",
       "sic2": "36",
-      "ticker": "EAF"
+      "ticker": "EAF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EAF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10229,7 +11128,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=936340",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "DTB",
+        "DTE",
+        "DTG",
+        "DTK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10276,7 +11182,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=936468",
       "sic2": "37",
-      "ticker": "LMT"
+      "ticker": "LMT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LMT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10321,7 +11231,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=939930",
       "sic2": "51",
-      "ticker": "PYYX"
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10368,7 +11280,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=943452",
       "sic2": "37",
-      "ticker": "WAB"
+      "ticker": "WAB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WAB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10413,7 +11329,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=949157",
       "sic2": "33",
-      "ticker": "CENX"
+      "ticker": "CENX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CENX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10458,7 +11378,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=949870",
       "sic2": "20",
-      "ticker": "SAM"
+      "ticker": "SAM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SAM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10505,7 +11429,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1000623",
       "sic2": "26",
-      "ticker": "MATV"
+      "ticker": "MATV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MATV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10550,7 +11478,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1000697",
       "sic2": "38",
-      "ticker": "WAT"
+      "ticker": "WAT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WAT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10597,7 +11529,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1001250",
       "sic2": "28",
-      "ticker": "EL"
+      "ticker": "EL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10642,7 +11578,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1001385",
       "sic2": "33",
-      "ticker": "NWPX"
+      "ticker": "NWPX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NWPX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10687,7 +11627,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1002910",
       "sic2": "49",
-      "ticker": "AEE"
+      "ticker": "AEE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AEE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10732,7 +11676,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1012100",
       "sic2": "28",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10777,7 +11723,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1013871",
       "sic2": "49",
-      "ticker": "NRG"
+      "ticker": "NRG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NRG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10822,7 +11772,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1018963",
       "sic2": "33",
-      "ticker": "ATI"
+      "ticker": "ATI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ATI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10869,7 +11823,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021162",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10914,7 +11870,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021635",
       "sic2": "49",
-      "ticker": "OGE"
+      "ticker": "OGE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OGE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -10961,7 +11921,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1021860",
       "sic2": "35",
-      "ticker": "NOV"
+      "ticker": "NOV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NOV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11008,7 +11972,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1022671",
       "sic2": "33",
-      "ticker": "STLD"
+      "ticker": "STLD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "STLD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11055,7 +12023,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1024795",
       "sic2": "34",
-      "ticker": "HLIO"
+      "ticker": "HLIO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HLIO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11100,7 +12072,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1031296",
       "sic2": "49",
-      "ticker": "FE"
+      "ticker": "FE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11145,7 +12121,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1031623",
       "sic2": "34",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11190,7 +12168,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1034670",
       "sic2": "37",
-      "ticker": "ALV"
+      "ticker": "ALV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ALV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11237,7 +12219,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1035002",
       "sic2": "29",
-      "ticker": "VLO"
+      "ticker": "VLO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VLO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11284,7 +12270,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1037868",
       "sic2": "38",
-      "ticker": "AME"
+      "ticker": "AME",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AME"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11331,7 +12321,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1039065",
       "sic2": "36",
-      "ticker": "OSIS"
+      "ticker": "OSIS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OSIS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11378,7 +12372,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1039684",
       "sic2": "49",
-      "ticker": "OKE"
+      "ticker": "OKE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OKE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11425,7 +12423,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1046257",
       "sic2": "20",
-      "ticker": "INGR"
+      "ticker": "INGR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "INGR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11470,7 +12472,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1049606",
       "sic2": "34",
-      "ticker": "CIX"
+      "ticker": "CIX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CIX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11517,7 +12523,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1054905",
       "sic2": "28",
-      "ticker": "IOSP"
+      "ticker": "IOSP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "IOSP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11564,7 +12574,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1060391",
       "sic2": "49",
-      "ticker": "RSG"
+      "ticker": "RSG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RSG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11609,7 +12623,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1062231",
       "sic2": "37",
-      "ticker": "DCH"
+      "ticker": "DCH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DCH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11656,7 +12674,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069202",
       "sic2": "35",
-      "ticker": "LII"
+      "ticker": "LII",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LII"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11701,7 +12723,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069258",
       "sic2": "37",
-      "ticker": "KTOS"
+      "ticker": "KTOS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KTOS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11748,7 +12774,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1069899",
       "sic2": "28",
-      "ticker": "PAHC"
+      "ticker": "PAHC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PAHC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11793,7 +12823,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1076930",
       "sic2": "36",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "NOVT",
+        "NOVTU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11838,7 +12873,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1089819",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11885,7 +12922,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1090872",
       "sic2": "38",
-      "ticker": "A"
+      "ticker": "A",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "A"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11932,7 +12973,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1092796",
       "sic2": "34",
-      "ticker": "SWBI"
+      "ticker": "SWBI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SWBI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -11977,7 +13022,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1093691",
       "sic2": "36",
-      "ticker": "PLUG"
+      "ticker": "PLUG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PLUG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12024,7 +13073,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1094285",
       "sic2": "38",
-      "ticker": "TDY"
+      "ticker": "TDY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TDY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 5,
@@ -12072,7 +13125,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1096752",
       "sic2": "28",
-      "ticker": "EPC"
+      "ticker": "EPC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EPC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12119,7 +13176,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1097864",
       "sic2": "36",
-      "ticker": "ON"
+      "ticker": "ON",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ON"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12164,7 +13225,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1099800",
       "sic2": "38",
-      "ticker": "EW"
+      "ticker": "EW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12209,7 +13274,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1103982",
       "sic2": "20",
-      "ticker": "MDLZ"
+      "ticker": "MDLZ",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MDLZ"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12256,7 +13325,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1104657",
       "sic2": "34",
-      "ticker": "MTRN"
+      "ticker": "MTRN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MTRN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12301,7 +13374,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1111711",
       "sic2": "49",
-      "ticker": "NI"
+      "ticker": "NI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12348,7 +13425,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1114483",
       "sic2": "38",
-      "ticker": "ITGR"
+      "ticker": "ITGR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ITGR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12395,7 +13476,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1116942",
       "sic2": "36",
-      "ticker": "TTMI"
+      "ticker": "TTMI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TTMI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12440,7 +13525,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1120370",
       "sic2": "33",
-      "ticker": "BWEN"
+      "ticker": "BWEN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BWEN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12487,7 +13576,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1122976",
       "sic2": "28",
-      "ticker": "AVNT"
+      "ticker": "AVNT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AVNT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12532,7 +13625,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1130310",
       "sic2": "49",
-      "ticker": "CNP"
+      "ticker": "CNP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CNP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12577,7 +13674,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1130464",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "BKH",
+        "HZN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12624,7 +13726,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1133421",
       "sic2": "38",
-      "ticker": "NOC"
+      "ticker": "NOC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NOC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12671,7 +13777,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1136869",
       "sic2": "38",
-      "ticker": "ZBH"
+      "ticker": "ZBH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ZBH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12716,7 +13826,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1161728",
       "sic2": "49",
-      "ticker": "MGEE"
+      "ticker": "MGEE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MGEE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12763,7 +13877,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1173514",
       "sic2": "35",
-      "ticker": "HY"
+      "ticker": "HY",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HY"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12810,7 +13928,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1219601",
       "sic2": "34",
-      "ticker": "CCK"
+      "ticker": "CCK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CCK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12857,7 +13979,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1262823",
       "sic2": "28",
-      "ticker": "WLK"
+      "ticker": "WLK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WLK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12904,7 +14030,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1274494",
       "sic2": "36",
-      "ticker": "FSLR"
+      "ticker": "FSLR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FSLR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12952,7 +14082,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1276187",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "ET",
+        "ET-PI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -12999,7 +14134,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1282637",
       "sic2": "28",
-      "ticker": "NEU"
+      "ticker": "NEU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NEU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13046,7 +14185,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1285785",
       "sic2": "28",
-      "ticker": "MOS"
+      "ticker": "MOS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MOS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13091,7 +14234,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1287213",
       "sic2": "35",
-      "ticker": "PLOW"
+      "ticker": "PLOW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PLOW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13136,7 +14283,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1289308",
       "sic2": "36",
-      "ticker": "ENS"
+      "ticker": "ENS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ENS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13181,7 +14332,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1290900",
       "sic2": "37",
-      "ticker": "CVGI"
+      "ticker": "CVGI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CVGI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13229,7 +14384,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1304280",
       "sic2": "33",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13276,7 +14433,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1306830",
       "sic2": "28",
-      "ticker": "CE"
+      "ticker": "CE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13323,7 +14484,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1307954",
       "sic2": "28",
-      "ticker": "HUN"
+      "ticker": "HUN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HUN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13368,7 +14533,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1309402",
       "sic2": "28",
-      "ticker": "GPRE"
+      "ticker": "GPRE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GPRE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13415,7 +14584,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1318605",
       "sic2": "37",
-      "ticker": "TSLA"
+      "ticker": "TSLA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TSLA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13460,7 +14633,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1320461",
       "sic2": "37",
-      "ticker": "CPS"
+      "ticker": "CPS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CPS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13508,7 +14685,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1323468",
       "sic2": "51",
-      "ticker": "GLP"
+      "ticker": "GLP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GLP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13555,7 +14736,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1324404",
       "sic2": "28",
-      "ticker": "CF"
+      "ticker": "CF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13602,7 +14787,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1324948",
       "sic2": "35",
-      "ticker": "RBC"
+      "ticker": "RBC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RBC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13647,7 +14836,14 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1326160",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "DUK",
+        "DUK-PA",
+        "DUKB",
+        "DUKU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13692,7 +14888,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1337298",
       "sic2": "28",
-      "ticker": "FF"
+      "ticker": "FF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13739,7 +14939,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1350593",
       "sic2": "34",
-      "ticker": "MWA"
+      "ticker": "MWA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MWA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13784,7 +14988,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1364885",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13829,7 +15035,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1376139",
       "sic2": "29",
-      "ticker": "CVI"
+      "ticker": "CVI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CVI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13876,7 +15086,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1381531",
       "sic2": "26",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13921,7 +15133,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1387467",
       "sic2": "36",
-      "ticker": "AOSL"
+      "ticker": "AOSL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AOSL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -13966,7 +15182,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1389170",
       "sic2": "49",
-      "ticker": "TRGP"
+      "ticker": "TRGP",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TRGP"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14013,7 +15233,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1401257",
       "sic2": "35",
-      "ticker": "FET"
+      "ticker": "FET",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FET"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14060,7 +15284,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1408075",
       "sic2": "26",
-      "ticker": "GPK"
+      "ticker": "GPK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GPK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14105,7 +15333,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1411207",
       "sic2": "37",
-      "ticker": "ALSN"
+      "ticker": "ALSN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ALSN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14152,7 +15384,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1423902",
       "sic2": "49",
-      "ticker": "WES"
+      "ticker": "WES",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WES"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14197,7 +15433,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1439288",
       "sic2": "35",
-      "ticker": "ZWS"
+      "ticker": "ZWS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ZWS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14244,7 +15484,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1441236",
       "sic2": "26",
-      "ticker": "CLW"
+      "ticker": "CLW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CLW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 6,
@@ -14292,7 +15536,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1466258",
       "sic2": "38",
-      "ticker": "TT"
+      "ticker": "TT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14339,7 +15587,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1466593",
       "sic2": "49",
-      "ticker": "OTTR"
+      "ticker": "OTTR",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OTTR"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14386,7 +15638,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1467858",
       "sic2": "37",
-      "ticker": "GM"
+      "ticker": "GM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14431,7 +15687,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1474735",
       "sic2": "36",
-      "ticker": "GNRC"
+      "ticker": "GNRC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GNRC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14478,7 +15738,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1486957",
       "sic2": "35",
-      "ticker": "BWXT"
+      "ticker": "BWXT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "BWXT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14525,7 +15789,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1493594",
       "sic2": "36",
-      "ticker": "MTSI"
+      "ticker": "MTSI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MTSI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14570,7 +15838,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1501585",
       "sic2": "37",
-      "ticker": "HII"
+      "ticker": "HII",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HII"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14617,7 +15889,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1506307",
       "sic2": "49",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "EP-PC",
+        "KMI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14664,7 +15941,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1510295",
       "sic2": "29",
-      "ticker": "MPC"
+      "ticker": "MPC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MPC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14709,7 +15990,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1514705",
       "sic2": "33",
-      "ticker": "SXC"
+      "ticker": "SXC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SXC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14756,7 +16041,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1519061",
       "sic2": "28",
-      "ticker": "TSEOQ"
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14801,7 +16088,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1524472",
       "sic2": "35",
-      "ticker": "XYL"
+      "ticker": "XYL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "XYL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14848,7 +16139,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1530804",
       "sic2": "28",
-      "ticker": "TROX"
+      "ticker": "TROX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TROX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14895,7 +16190,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1530950",
       "sic2": "20",
-      "ticker": "POST"
+      "ticker": "POST",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "POST"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14942,7 +16241,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1534504",
       "sic2": "29",
-      "ticker": "PBF"
+      "ticker": "PBF",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PBF"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -14989,7 +16292,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1534701",
       "sic2": "29",
-      "ticker": "PSX"
+      "ticker": "PSX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PSX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15034,7 +16341,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1551152",
       "sic2": "28",
-      "ticker": "ABBV"
+      "ticker": "ABBV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ABBV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15081,7 +16392,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1551182",
       "sic2": "35",
-      "ticker": "ETN"
+      "ticker": "ETN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ETN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15126,7 +16441,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1552275",
       "sic2": "29",
-      "ticker": "SUN"
+      "ticker": "SUN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "SUN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15174,7 +16493,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1555280",
       "sic2": "28",
-      "ticker": "ZTS"
+      "ticker": "ZTS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ZTS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15219,7 +16542,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1585364",
       "sic2": "28",
-      "ticker": "PRGO"
+      "ticker": "PRGO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "PRGO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15264,7 +16591,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1587523",
       "sic2": "36",
-      "ticker": "KN"
+      "ticker": "KN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15311,7 +16642,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1590714",
       "sic2": "28",
-      "ticker": "ESI"
+      "ticker": "ESI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ESI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15358,7 +16693,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1590976",
       "sic2": "37",
-      "ticker": "MBUU"
+      "ticker": "MBUU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MBUU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15403,7 +16742,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1597672",
       "sic2": "26",
-      "ticker": "RYAM"
+      "ticker": "RYAM",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "RYAM"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15450,7 +16793,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1598428",
       "sic2": "33",
-      "ticker": "MTUS"
+      "ticker": "MTUS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MTUS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15495,7 +16842,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1601046",
       "sic2": "38",
-      "ticker": "KEYS"
+      "ticker": "KEYS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KEYS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15542,7 +16893,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1603923",
       "sic2": "35",
-      "ticker": "WFRD"
+      "ticker": "WFRD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WFRD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15589,7 +16944,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1604778",
       "sic2": "36",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15634,7 +16991,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1606757",
       "sic2": "36",
-      "ticker": "KE"
+      "ticker": "KE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15679,7 +17040,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1611647",
       "sic2": "20",
-      "ticker": "FRPT"
+      "ticker": "FRPT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FRPT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15726,7 +17091,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1613103",
       "sic2": "38",
-      "ticker": "MDT"
+      "ticker": "MDT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MDT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15773,7 +17142,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1616318",
       "sic2": "34",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15818,7 +17189,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1616862",
       "sic2": "28",
-      "ticker": "AXTA"
+      "ticker": "AXTA",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AXTA"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15863,7 +17238,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1622536",
       "sic2": "49",
-      "ticker": "TLN"
+      "ticker": "TLN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "TLN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15910,7 +17289,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1627223",
       "sic2": "28",
-      "ticker": "CC"
+      "ticker": "CC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "CC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -15955,7 +17338,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1637459",
       "sic2": "20",
-      "ticker": "KHC"
+      "ticker": "KHC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KHC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16000,7 +17387,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1638290",
       "sic2": "37",
-      "ticker": "MCFT"
+      "ticker": "MCFT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MCFT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16047,7 +17438,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1653477",
       "sic2": "28",
-      "ticker": "NGVT"
+      "ticker": "NGVT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NGVT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16092,7 +17487,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1659166",
       "sic2": "38",
-      "ticker": "FTV"
+      "ticker": "FTV",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FTV"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16139,7 +17538,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1666700",
       "sic2": "28",
-      "ticker": "DD"
+      "ticker": "DD",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DD"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16186,7 +17589,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1673985",
       "sic2": "28",
-      "ticker": "ASIX"
+      "ticker": "ASIX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ASIX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16233,7 +17640,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1674862",
       "sic2": "51",
-      "ticker": "ASH"
+      "ticker": "ASH",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ASH"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16280,7 +17691,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1681459",
       "sic2": "35",
-      "ticker": "FTI"
+      "ticker": "FTI",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "FTI"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16327,7 +17742,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1681622",
       "sic2": "36",
-      "ticker": "VREX"
+      "ticker": "VREX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VREX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16374,7 +17793,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1687221",
       "sic2": "37",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16419,7 +17840,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1692787",
       "sic2": "49",
-      "ticker": "KNTK"
+      "ticker": "KNTK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "KNTK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16466,7 +17891,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1692819",
       "sic2": "49",
-      "ticker": "VST"
+      "ticker": "VST",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VST"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16511,7 +17940,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1694426",
       "sic2": "29",
-      "ticker": "DK"
+      "ticker": "DK",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DK"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16558,7 +17991,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1707925",
       "sic2": "28",
-      "ticker": "LIN"
+      "ticker": "LIN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "LIN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16603,7 +18040,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1708035",
       "sic2": "28",
-      "ticker": "ECVT"
+      "ticker": "ECVT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ECVT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16648,7 +18089,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1711269",
       "sic2": "49",
-      "ticker": "EVRG"
+      "ticker": "EVRG",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EVRG"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16695,7 +18140,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1720635",
       "sic2": "35",
-      "ticker": "NVT"
+      "ticker": "NVT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NVT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16742,7 +18191,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1723089",
       "sic2": "35",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16789,7 +18240,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1723128",
       "sic2": "28",
-      "ticker": "AMRX"
+      "ticker": "AMRX",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AMRX"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16836,7 +18291,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1730168",
       "sic2": "36",
-      "ticker": "AVGO"
+      "ticker": "AVGO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "AVGO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16883,7 +18342,9 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1739445",
       "sic2": "34",
-      "ticker": "ACA"
+      "ticker": null,
+      "ticker_status": "none found",
+      "tickers": []
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16930,7 +18391,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1751788",
       "sic2": "28",
-      "ticker": "DOW"
+      "ticker": "DOW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "DOW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -16975,7 +18440,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1757073",
       "sic2": "38",
-      "ticker": "NVST"
+      "ticker": "NVST",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "NVST"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17022,7 +18491,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1757898",
       "sic2": "38",
-      "ticker": "STE"
+      "ticker": "STE",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "STE"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17067,7 +18540,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1766368",
       "sic2": "34",
-      "ticker": "MEC"
+      "ticker": "MEC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "MEC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17116,7 +18593,12 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1770450",
       "sic2": "35",
-      "ticker": null
+      "ticker": null,
+      "ticker_status": "several symbols",
+      "tickers": [
+        "XRX",
+        "XRXDW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17161,7 +18643,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1781335",
       "sic2": "36",
-      "ticker": "OTIS"
+      "ticker": "OTIS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "OTIS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17208,7 +18694,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1786431",
       "sic2": "26",
-      "ticker": "REYN"
+      "ticker": "REYN",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "REYN"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17253,7 +18743,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1786842",
       "sic2": "38",
-      "ticker": "VNT"
+      "ticker": "VNT",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VNT"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17300,7 +18794,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1792044",
       "sic2": "28",
-      "ticker": "VTRS"
+      "ticker": "VTRS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VTRS"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17348,7 +18846,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1834622",
       "sic2": "35",
-      "ticker": "HAYW"
+      "ticker": "HAYW",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "HAYW"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17395,7 +18897,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1872789",
       "sic2": "38",
-      "ticker": "EMBC"
+      "ticker": "EMBC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "EMBC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17440,7 +18946,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1877322",
       "sic2": "35",
-      "ticker": "ESAB"
+      "ticker": "ESAB",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ESAB"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17485,7 +18995,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1906324",
       "sic2": "28",
-      "ticker": "QDEL"
+      "ticker": "QDEL",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "QDEL"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17530,7 +19044,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1921963",
       "sic2": "37",
-      "ticker": "ATMU"
+      "ticker": "ATMU",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "ATMU"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17575,7 +19093,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1932393",
       "sic2": "38",
-      "ticker": "GEHC"
+      "ticker": "GEHC",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "GEHC"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17620,7 +19142,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1967680",
       "sic2": "38",
-      "ticker": "VLTO"
+      "ticker": "VLTO",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "VLTO"
+      ]
     },
     {
       "ambiguous_plant_years_held_out": 0,
@@ -17667,7 +19193,11 @@
       },
       "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1968487",
       "sic2": "33",
-      "ticker": "WS"
+      "ticker": "WS",
+      "ticker_status": "one symbol",
+      "tickers": [
+        "WS"
+      ]
     }
   ],
   "reporting_year": 2024,

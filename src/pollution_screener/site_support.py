@@ -66,6 +66,9 @@ GLOSSARY = {
                       "that meet the minimum size for the formation.",
     "survivors-only": "The locked market sample uses histories tied to issuers with available "
                       "current ticker mappings. Companies lacking usable histories may be absent.",
+    "ticker symbols": "Up to four current national-exchange symbols per issuer, listed alphabetically "
+                      "from cached SEC submissions and the exchange snapshot. A symbol claimed by more "
+                      "than one issuer is omitted and recorded as a symbol conflict.",
     "display name": "The company name shown on its card. Formatting removes filing qualifiers and slashes, "
                     "normalizes Inc, Corp and Co, and uses title case for uppercase words outside the "
                     "approved acronym list. The source spelling of plc or PLC is preserved. Exact "

@@ -4,6 +4,7 @@ from collections import Counter
 import copy
 import csv
 from decimal import Decimal
+from hashlib import sha256
 import json
 import tempfile
 from pathlib import Path
@@ -13,7 +14,7 @@ import duckdb
 import numpy as np
 
 from pollution_screener.site_cards import (
-    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS,
+    CARD_COUNT, DATABASE, FORMATION, POSITION_BANDS, ticker_fields,
 )
 from pollution_screener.site_data import ANALYSIS, DESTINATION, NUMBER_COLUMNS, build_exports, write_exports
 from pollution_screener.site_names import (
@@ -35,6 +36,35 @@ class SiteDataTests(unittest.TestCase):
         size = validate_directory()
         self.assertGreater(size, 0)
         self.assertEqual(size, sum(path.stat().st_size for path in DESTINATION.rglob("*.json")))
+
+    def test_card_symbols_are_sorted_unique_and_bounded(self):
+        for row in self.exports["cards_2025"]["records"]:
+            symbols = row["tickers"]
+            self.assertTrue(symbols == sorted(set(symbols)))
+            self.assertLessEqual(len(symbols), 4)
+            self.assertTrue(row["ticker"] == (symbols[0] if len(symbols) == 1 else None))
+        self.assertEqual(ticker_fields([
+            ("FFF", True, False), ("CCC", True, False), ("EEE", True, False),
+            ("CCC", True, False), ("AAA", True, False), ("DDD", True, False),
+            ("BBB", True, False), ("AA", None, False), ("A", False, False),
+        ]), {"ticker": None, "tickers": ["AAA", "BBB", "CCC", "DDD"], "ticker_status": "several symbols"})
+
+    def test_card_conflicts_drop_the_symbol_and_keep_uncontested_listings(self):
+        listing = ticker_fields([
+            ("AAA", True, False), ("AAA", True, True), ("BBB", True, False),
+            ("CCC", False, False), ("DDD", None, False),
+        ])
+        self.assertEqual(listing, {"ticker": "BBB", "tickers": ["BBB"], "ticker_status": "symbol conflict"})
+        self.assertEqual(ticker_fields([("AAA", True, True)])["ticker_status"], "symbol conflict")
+
+    def test_non_ticker_card_fields_match_build_5a3(self):
+        # Canonical projection of the 382 records at build 5a3 (58f7a4a).
+        excluded = {"ticker", "tickers", "ticker_status", "display_name", "display_name_changed"}
+        records = self.exports["cards_2025"]["records"]
+        projection = [{key: value for key, value in row.items() if key not in excluded} for row in records]
+        digest = sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(len(records), 382)
+        self.assertEqual(digest, "3483fa3da3cfb6aefe4521632752bf1561c8938eac1c39c6e5437e84a8aaf022")
 
     def test_identifier_injection_in_any_non_card_export_is_rejected(self):
         example = self.exports["cards_2025"]["records"][0]

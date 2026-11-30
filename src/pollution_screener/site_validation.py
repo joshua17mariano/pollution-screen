@@ -24,7 +24,7 @@ JSON_TYPES = {
     "array": lambda value: isinstance(value, list),
 }
 FORBIDDEN_FIELDS = {"price", "return", "ret"}
-IDENTIFIER_FIELDS = {"cik", "ticker", "issuer", "company_name", "issuer_name"}
+IDENTIFIER_FIELDS = {"cik", "ticker", "tickers", "ticker_status", "issuer", "company_name", "issuer_name"}
 FIXED_RECORD_COUNTS = {
     "results_headline": 3, "results_secondary": 10, "results_robustness": 429,
     "coverage_by_formation": 15, "event_windows": 42, "placebo_summary": 2,
@@ -75,11 +75,11 @@ def validate_content(value, export_name, path=()):
         for index, item in enumerate(value):
             validate_content(item, export_name, (*path, index))
     elif isinstance(value, str):
-        company_name = (
-            export_name == "cards_2025" and len(path) == 3 and path[0] == "records"
-            and isinstance(path[1], int) and path[2] in {"name", "display_name"}
+        card_identity = (
+            export_name == "cards_2025" and len(path) >= 3 and path[0] == "records"
+            and isinstance(path[1], int) and path[2] in {"name", "display_name", "ticker", "tickers"}
         )
-        if "\u2014" in value or (not company_name and EVALUATIVE.search(value)):
+        if "\u2014" in value or (not card_identity and EVALUATIVE.search(value)):
             raise ValueError(f"{export_name}: prohibited wording")
         if export_name != "cards_2025" and re.fullmatch(r"[0-9]{10}", value):
             raise ValueError(f"{export_name}: issuer identifier value")
@@ -103,6 +103,12 @@ def validate_exports(exports, schemas, run=None):
         raise ValueError("Duplicate or missing card identifier")
     require_unique_override_matches(rows)
     for row in rows:
+        tickers = row["tickers"]
+        if tickers != sorted(set(tickers)) or row["ticker"] != (tickers[0] if len(tickers) == 1 else None):
+            raise ValueError("Card ticker projection differs from the sorted symbol list")
+        status = "none found" if not tickers else "one symbol" if len(tickers) == 1 else "several symbols"
+        if row["ticker_status"] not in {status, "symbol conflict"}:
+            raise ValueError("Ticker status differs from the symbol count")
         display_name = company_display_name(row["name"])
         if row["display_name"] != display_name or row["display_name_changed"] != (display_name != row["name"]):
             raise ValueError("Display name differs from the formatting rules")

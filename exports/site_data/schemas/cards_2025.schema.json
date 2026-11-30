@@ -252,10 +252,31 @@
             "type": "string"
           },
           "ticker": {
+            "description": "Compatibility field. Contains the symbol only when exactly one is shown.",
             "type": [
               "string",
               "null"
             ]
+          },
+          "ticker_status": {
+            "description": "A symbol conflict takes precedence when a national symbol was withheld.",
+            "enum": [
+              "one symbol",
+              "several symbols",
+              "none found",
+              "symbol conflict"
+            ],
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Up to four distinct national-exchange symbols from the cached security master in alphabetical order, excluding conflicts.",
+            "items": {
+              "pattern": "^.+$",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array",
+            "uniqueItems": true
           }
         },
         "required": [
@@ -284,7 +305,9 @@
           "same_plant_change",
           "sec_filings_url",
           "sic2",
-          "ticker"
+          "ticker",
+          "ticker_status",
+          "tickers"
         ],
         "type": "object"
       },
