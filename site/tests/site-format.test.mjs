@@ -68,7 +68,7 @@ test('robustness caption reports the current rows and fill setting', () => {
 
 
 test('ticker formatting agrees for zero, one, and several symbols', () => {
-  assert.equal(formatTickers([]), 'not shown');
+  assert.equal(formatTickers([]), 'Not shown');
   assert.equal(formatTickers(['AX']), 'AX');
   assert.equal(formatTickers(['AX', 'AX.B']), 'AX, AX.B');
 });

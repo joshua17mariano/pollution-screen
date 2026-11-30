@@ -11,7 +11,7 @@ const definition = glossary.records.find(row=>row.term==='same-plant change')?.d
 const windows = samePlantWindows(definition);
 const encoded = JSON.stringify(cards.records).replace(/</g, '\\u003c');
 ---
-<Site title="Companies" page="Companies">
+<Site title="Companies" description="Explore reported industrial releases, industry position, and data limitations for individual companies." page="Companies">
   <header class="reading">
     <p class="kicker">Reported releases / Company records</p>
     <h1>Companies</h1>
@@ -61,7 +61,7 @@ const encoded = JSON.stringify(cards.records).replace(/</g, '\\u003c');
       </div>
     </div>
     <noscript><p>JavaScript is needed to search and open the company records.</p></noscript>
-    <p class="note cases-note">Symbols come from SEC records. Some companies have several, and a few could not be matched.</p>
+    <p class="note cases-note">Symbols come from SEC records. Some companies have several, and a few could not be matched. A missing symbol does not mean a company is unlisted.</p>
     <p class="note">Same-plant change needs at least 3 plants reporting in all six window years.{windows && ` Change compares ${windows.later} with ${windows.earlier}.`} Large changes can reflect a small starting amount. Cases counts all cases in the prior lookback window, including cases with no penalty.</p>
   </section>
   <section id="flag-legend" class="reading">
@@ -77,8 +77,8 @@ const encoded = JSON.stringify(cards.records).replace(/</g, '\\u003c');
   </section>
   <section id="report-data" class="reading">
     <h2>Report a data problem</h2>
-    <p>Record the affected field, reporting year and a link to the relevant filing or EPA record so the match can be checked.</p>
-    {contactOrReportUrl && <p><a href={contactOrReportUrl}>Open the reporting channel</a></p>}
+    <p>Include the company, the field, the reporting year, and a link to the filing or EPA record. Do not post private information.</p>
+    <p><a href={contactOrReportUrl} id="report-data-link">Report a data problem</a></p>
   </section>
 </Site>
 <script>

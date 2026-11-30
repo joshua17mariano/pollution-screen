@@ -52,9 +52,11 @@ export const penaltyBands = Object.freeze({
   'over 1000000':'Over $1,000,000',
 });
 
+export const missingTickerNote = 'Not found in SEC ticker data. The company may still be listed.';
+
 /** @param {string[]} symbols */
 export function formatTickers(symbols) {
-  return symbols.length ? symbols.join(', ') : 'not shown';
+  return symbols.length ? symbols.join(', ') : 'Not shown';
 }
 
 /**

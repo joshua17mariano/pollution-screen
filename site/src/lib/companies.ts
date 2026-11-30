@@ -1,5 +1,5 @@
 import { format } from './format.mjs';
-import { companyMatchesSearch, formAShare, formatTickers, intensity, penaltyBands, percentile, pounds, revenue, samePlantChange, samePlantWindows } from './company-format.mjs';
+import { companyMatchesSearch, formAShare, formatTickers, intensity, missingTickerNote, penaltyBands, percentile, pounds, revenue, samePlantChange, samePlantWindows } from './company-format.mjs';
 
 type Card = (typeof import('../data/cards_2025.json'))['records'][number];
 const labels:Record<string,string> = {
@@ -87,9 +87,10 @@ export function connectCompanies() {
   const title=document.getElementById('company-detail-title');
   const facts=document.getElementById('company-facts');
   const links=document.getElementById('company-links');
+  const reportLink=document.querySelector<HTMLAnchorElement>('#report-data-link');
   const close=document.getElementById('close-company');
   const data=document.getElementById('company-data');
-  if (!input||!industry||!industryValue||!sort||!direction||!body||!prev||!next||!status||!panel||!title||!facts||!links||!close||!data) return;
+  if (!input||!industry||!industryValue||!sort||!direction||!body||!prev||!next||!status||!panel||!title||!facts||!links||!reportLink||!close||!data) return;
 
   const source:Card[]=JSON.parse(data.textContent||'[]');
   const size=25;
@@ -138,8 +139,13 @@ export function connectCompanies() {
     title!.textContent=row.display_name;
     const sourceName=node('span',row.name);
     sourceName.setAttribute('data-company-name','');
+    const ticker=node('span',formatTickers(row.tickers));
+    if (!row.tickers.length) {
+      ticker.title=missingTickerNote;
+      ticker.append(node('br'),node('span',missingTickerNote,'note'));
+    }
     const identity=detailGroup('Identity',[
-      ['SEC name',sourceName], ['Ticker',formatTickers(row.tickers)], ['CIK',row.cik],
+      ['SEC name',sourceName], ['Ticker',ticker], ['CIK',row.cik],
       ['Industry',row.industry_label], ['SIC group',row.group_key], ['Group size',format(row.group_size,'count')],
       ['Reporting year',format(row.reporting_year)],
     ]);
@@ -170,7 +176,7 @@ export function connectCompanies() {
       ['Ambiguous plant-years held out',format(row.ambiguous_plant_years_held_out,'count')],
     ]);
     facts!.replaceChildren(identity,pollution,samePlants,enforcement,financial,flagGroup);
-    links!.replaceChildren(link('SEC filings',row.sec_filings_url),link('EPA TRI program',row.epa_tri_program_url),link('Report a data problem','#report-data'));
+    links!.replaceChildren(link('SEC filings',row.sec_filings_url),link('EPA TRI program',row.epa_tri_program_url),link(reportLink!.textContent!,reportLink!.href));
     panel!.hidden=false;
     placePanel();
     if (viaKeyboard) title!.focus();
@@ -213,7 +219,9 @@ export function connectCompanies() {
       const ratio = row.same_plant_change.log_ratio;
       const change = cell('Same-plant change',ratio === null ? 'n/a' : samePlantChange(ratio,windows));
       if (ratio === null) change.title='Same-plant change is not available';
-      tr.append(name,cell('Ticker',formatTickers(row.tickers)),band,
+      const ticker=cell('Ticker',formatTickers(row.tickers));
+      if (!row.tickers.length) ticker.title=missingTickerNote;
+      tr.append(name,ticker,band,
         cell('Percentile',percentile(row.intensity_percentile_in_group),true),
         change,
         cell('Cases',format(row.cases_total,'count'),true),finance);

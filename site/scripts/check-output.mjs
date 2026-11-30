@@ -6,7 +6,7 @@ import { load } from 'cheerio';
 const root = resolve('dist');
 const files = readdirSync(root, {recursive:true}).filter(path=>/\.(html|css|js)$/.test(path));
 const text = path => readFileSync(resolve(root,path),'utf8');
-const pages = ['index.html','results/index.html','companies/index.html','method/index.html'];
+const pages = ['index.html','results/index.html','companies/index.html','method/index.html','404.html'];
 const externalDomains = ['sec.gov','epa.gov','mba.tuck.dartmouth.edu','doi.org','onlinelibrary.wiley.com','github.com'];
 const url = /https?:\/\/[^\s"'\x60<>()\\]+/g;
 const namespace = /^http:\/\/www\.w3\.org\/(?:1999\/(?:xhtml|xlink)|2000\/svg|XML\/1998\/namespace|2000\/xmlns\/)$/;
@@ -46,11 +46,23 @@ console.log('External URL scan passed. Link targets and standard XML namespaces 
 const blocked = /\b(?:polluter|offender|dirty|clean|good|bad|best|worst)\b/i;
 const extremes = /\b(?:dirtiest third|cleanest third|dirtiest-minus-cleanest)\b/gi;
 const weights = [];
+const titles = new Set();
+const descriptions = new Set();
 for (const file of pages) {
   const $ = load(text(file));
   if ($('html').attr('lang')!=='en'||$('h1').length!==1||!$('a.skip[href="#main"]').length||!$('footer').length) {
     throw new Error(`Landmarks or heading count differ in ${file}`);
   }
+  const title = $('title').text();
+  const description = $('meta[name="description"]').attr('content');
+  if (!title || !description || titles.has(title) || descriptions.has(description)
+      || $('meta[property="og:title"]').attr('content') !== title
+      || $('meta[property="og:description"]').attr('content') !== description
+      || !$('link[rel="icon"]').length || $('meta[property="og:image"]').length) {
+    throw new Error(`Missing or duplicate page metadata in ${file}`);
+  }
+  titles.add(title);
+  descriptions.add(description);
   if (!$('footer').text().includes('Not investment advice. Educational and analytical only. Results are historical simulation, not predictions.')) {
     throw new Error(`Required footer copy missing in ${file}`);
   }
@@ -94,5 +106,5 @@ for (const file of pages) {
   if (file.startsWith('companies')!==Boolean($('#company-data').length)) throw new Error(`Company data loaded on wrong page: ${file}`);
   weights.push(weight);
 }
-console.log('Built wording, heading order, skip links and data isolation passed.');
+console.log('Built wording, heading order, skip links, metadata and data isolation passed.');
 for (const {page,js,css,fonts,data} of weights) console.log(`${page}: JS ${js}, CSS ${css}, fonts ${fonts} gzip; inline data ${data} raw`);

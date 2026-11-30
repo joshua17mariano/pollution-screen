@@ -4,32 +4,53 @@ import { spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { extname, resolve } from 'node:path';
+import siteConfig from '../src/site-config.json' with { type: 'json' };
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
-const loopback = process.argv.includes('--loopback');
+const production = process.argv.includes('--production');
+const loopback = production || process.argv.includes('--loopback');
 const fiveF = process.argv.includes('--5f');
 const fiveG = process.argv.includes('--5g');
 const fiveH = process.argv.includes('--5h');
 const fiveJ = process.argv.includes('--5j');
-const origin = 'http://localhost:31460';
-const allowedFiles = /^\/(?:index|results|companies|method)\.html$/;
+const fiveK = process.argv.includes('--5k');
+const base = siteConfig.basePath;
+const routes = { index: '', results: 'results/', companies: 'companies/', method: 'method/', '404': '404.html' };
+const mimeTypes = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain',
+};
 const server = loopback ? createServer(async (request, response) => {
-  if (request.method !== 'GET' || !allowedFiles.test(request.url)) {
-    response.writeHead(404).end();
+  if (request.method !== 'GET') {
+    response.writeHead(405).end();
     return;
   }
+  let file, status = 200;
+  if (production && request.url.startsWith(base)) {
+    const path = request.url.slice(base.length);
+    if (Object.values(routes).includes(path)) file = path.endsWith('.html') ? path : path + 'index.html';
+    else if (/^(?:_astro\/[\w.-]+\.(?:css|js|woff2?)|favicon\.svg|robots\.txt)$/.test(path)) file = path;
+    else {
+      file = '404.html';
+      status = 404;
+    }
+  } else if (!production && /^\/(?:index|results|companies|method|404)\.html$/.test(request.url)) {
+    file = request.url.slice(1);
+  }
   try {
-    const html = await readFile(resolve('preview', request.url.slice(1)));
-    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+    if (!file) throw new Error('Unexpected capture path.');
+    const bytes = await readFile(resolve(production ? 'dist' : 'preview', file));
+    response.writeHead(status, { 'Content-Type': mimeTypes[extname(file)] }).end(bytes);
   } catch {
     response.writeHead(404).end();
   }
 }) : null;
 if (server) {
-  await new Promise((resolve, reject) => server.once('error', reject).listen(31460, 'localhost', resolve));
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, 'localhost', resolve));
 }
+const origin = server && `http://localhost:${server.address().port}`;
 
 const profile = await mkdtemp(resolve(tmpdir(), 'pollution-preview-chromium-'));
 const browser = spawn('chromium', [
@@ -60,7 +81,7 @@ browser.stdio[4].setEncoding('utf8').on('data', chunk => {
     buffer = buffer.slice(end + 1);
     if (message.method === 'Fetch.requestPaused') {
       const { requestId, request } = message.params;
-      const permitted = ['index','results','companies','method'].some(page => request.url === `${origin}/${page}.html`);
+      const permitted = request.url.startsWith(origin + (production ? base : '/'));
       const action = permitted ? command('Fetch.continueRequest', { requestId })
         : command('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
       action.catch(error => stop(error));
@@ -98,11 +119,12 @@ async function waitFor(expression, label) {
   }
   throw new Error(`Preview did not reach the expected state: ${label}.`);
 }
-async function open(page, width, color, hash = '') {
+async function open(page, width, color, hash = '', route = routes[page]) {
   exceptions.length = 0;
   await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
   await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: color }] });
-  const url = (loopback ? `${origin}/${page}.html` : pathToFileURL(resolve('preview', page + '.html')).href) + hash;
+  const path = production ? base + route : '/' + page + '.html';
+  const url = (loopback ? origin + path : pathToFileURL(resolve('preview', page + '.html')).href) + hash;
   const navigation = await command('Page.navigate', { url });
   if (navigation.errorText) throw new Error(navigation.errorText);
   await waitFor(`location.href === ${JSON.stringify(url)} && document.readyState === 'complete'`, page);
@@ -233,7 +255,7 @@ async function captureFiveF() {
   await open('companies', 390, 'light');
   await findCompany('row.same_plant_change.log_ratio === null && row.tickers.length === 0');
   await waitFor(`!!document.querySelector('.selected-company + .mobile-company-detail #company-detail')
-    && document.querySelector('.selected-company [data-label="Ticker"]').textContent === 'not shown'
+    && document.querySelector('.selected-company [data-label="Ticker"]').textContent === 'Not shown'
     && document.querySelector('.selected-company [data-label="Same-plant change"]').textContent === 'n/a'`, 'all detail groups below the selected mobile row with missing data');
   await captureDetail('companies-390-inline-detail', 390);
 
@@ -265,7 +287,7 @@ async function captureFiveG() {
       && visible.some(row => row.querySelector('[data-label="Ticker"]').textContent.includes(', '))
       && visible.every(row => {
         const card = food.find(card => card.display_name === row.querySelector('button').textContent);
-        return card && row.querySelector('[data-label="Ticker"]').textContent === (card.tickers.join(', ') || 'not shown');
+        return card && row.querySelector('[data-label="Ticker"]').textContent === (card.tickers.join(', ') || 'Not shown');
       });
   })()`, 'Food industry listing and comma-separated symbols');
   await capture('companies-1280-food-tickers', 1280);
@@ -290,8 +312,8 @@ async function captureFiveG() {
   await waitFor(`(() => {
     const ticker = [...document.querySelectorAll('#company-facts dt')].find(term => term.textContent === 'Ticker');
     return !!document.querySelector('.selected-company + .mobile-company-detail #company-detail')
-      && ticker?.nextElementSibling.textContent === 'not shown'
-      && document.querySelector('.selected-company [data-label="Ticker"]').textContent === 'not shown';
+      && ticker?.nextElementSibling.firstElementChild.firstChild.textContent === 'Not shown'
+      && document.querySelector('.selected-company [data-label="Ticker"]').textContent === 'Not shown';
   })()`, 'matching mobile ticker text with no symbol');
   await captureDetail('companies-390-symbol-not-shown', 390);
   console.log('5g browser ticker checks passed.');
@@ -348,6 +370,41 @@ async function captureFiveJ() {
   console.log('5j browser checks passed.');
 }
 
+async function captureFiveK() {
+  await open('index', 1280, 'light');
+  await open('results', 1280, 'light');
+  const initial = await evaluate("document.querySelector('#variant-status').textContent");
+  await evaluate("document.querySelector('#blank-parent-fill').click()");
+  await waitFor(`document.querySelector('#variant-status').textContent !== ${JSON.stringify(initial)}`, 'robustness toggle');
+  await open('companies', 1280, 'light');
+  await selectIndustry('Petroleum Refining and Related Industries');
+  await evaluate(`[...document.querySelectorAll('#company-rows > tr')].find(row =>
+    row.querySelector('[data-label="Ticker"]')?.textContent === 'Not shown').querySelector('button').focus()`);
+  await press('Enter', 'Enter', 13);
+  await verifyPanel();
+  await waitFor(`(() => {
+    const expected = 'Not found in SEC ticker data. The company may still be listed.';
+    const ticker = document.querySelector('.selected-company [data-label="Ticker"]');
+    const identity = document.querySelector('#company-facts section:first-child');
+    const reports = ['#report-data-link', '#company-links li:last-child a', 'footer a:last-child']
+      .map(selector => document.querySelector(selector)?.href);
+    return ticker.title === expected && identity.textContent.includes(expected)
+      && reports.every(href => href === ${JSON.stringify(siteConfig.contactOrReportUrl)});
+  })()`, 'missing-symbol wording and report links');
+  if (production) await captureDetail('companies-1280-petroleum-no-symbol-5k', 1280);
+
+  await open('method', 1280, 'light', '#data-vintages');
+  await waitFor("document.querySelectorAll('#data-vintages tbody tr').length === 12", 'rendered data vintages');
+  if (production) await capture('method-1280-data-vintages-5k', 1280, false);
+
+  await open('404', 390, 'light', '', 'missing-preview-page/');
+  await waitFor("document.querySelector('h1').textContent === 'Page not found'", '404 heading');
+  if (production) await capture('404-390-5k', 390);
+  await evaluate("document.querySelector('main a').click()");
+  await waitFor("document.querySelectorAll('.chart-output svg').length === 1", '404 return link and Overview chart');
+  console.log(`5k ${production ? 'production subpath' : 'offline preview'} browser checks passed.`);
+}
+
 try {
   const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
   ({ sessionId: session } = await command('Target.attachToTarget', { targetId, flatten: true }));
@@ -357,7 +414,8 @@ try {
   if (loopback) await command('Fetch.enable', { patterns: [{ urlPattern: 'http*://*' }] });
   else await command('Network.setBlockedURLs', { urls: ['http://*', 'https://*'] });
   await mkdir('docs/screens', { recursive: true });
-  if (fiveJ) await captureFiveJ();
+  if (fiveK) await captureFiveK();
+  else if (fiveJ) await captureFiveJ();
   else if (fiveH) await captureFiveH();
   else if (fiveG) await captureFiveG();
   else if (fiveF) await captureFiveF();

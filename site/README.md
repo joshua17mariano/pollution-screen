@@ -1,6 +1,6 @@
 # Pollution Screen
 
-A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The site is a separate repository and uses copied research exports. The browser does not access the research repository or request external resources.
+A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The site lives in the research repository and builds from a copy of the frozen research exports. The browser does not access the research repository or request external resources.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ If npm's default cache directory is unwritable, pass `--cache /tmp/pollution-sit
 
 ## Open the offline preview
 
-Open `preview/index.html` in a desktop browser using its Open File command. Keep the four HTML files in the same folder so the navigation links work. Each file includes its own styles, fonts, scripts, and page data.
+Open `preview/index.html` in a desktop browser using its Open File command. Keep the five HTML files in the same folder so the navigation links work. Each file includes its own styles, fonts, scripts, and page data.
 
 To regenerate from the current static output, run:
 
@@ -26,21 +26,23 @@ npm run build
 npm run preview:build
 ```
 
-The preview script reads `dist/` and writes only to `preview/`. Browsers that block local HTML navigation need a permitted local viewer. To reproduce the screenshots with an installed Chromium, use `node scripts/capture-preview.mjs`. The `--loopback` option serves only the four preview files on localhost and blocks other browser requests during capture.
+The preview script reads `dist/` and writes only to `preview/`. Browsers that block local HTML navigation need a permitted local viewer. To reproduce the screenshots with an installed Chromium, use `node scripts/capture-preview.mjs`. The `--loopback` option serves only the preview HTML files on localhost and blocks other browser requests during capture.
 
 ## Refresh the data
 
 Supply the path to the research project's frozen site data directory. The refresh script copies each JSON file and schema into `src/data/` and updates their SHA-256 entries in `src/data/MANIFEST.json`. It reads the research files without editing them.
 
 ```sh
-npm run refresh-data -- ../energy-screener/exports/site_data
+npm run refresh-data -- ../exports/site_data
 npm run check
 ```
 
-The build checks the manifest and validates every copied export with Ajv. It embeds compact figure inputs instead of shipping the full robustness export. Only the Companies page embeds card records. The profile path `SITE_BASE=/project-name/` is available for subdirectory hosting.
+The build checks the manifest and validates every copied export with Ajv. It embeds compact figure inputs instead of shipping the full robustness export. Only the Companies page embeds card records. The production build uses `/pollution-screen/`. Use `SITE_BASE=/project-name/` to test another path.
 
 ## Configuration
 
-Set the site name, contact or report URL, and research repository URL in `src/site-config.json`. The build prints one warning per unset field. Unset links do not render and the site uses the project name from its design brief until a name is configured.
+Set the site name, report URL, research repository URL, and production address in `src/site-config.json`. Use `SITE_URL` and `SITE_BASE` to override the production origin and path.
 
-The workflow in `.github/workflows/pages.yml` is manual. No remote or deployment is configured in this checkout.
+From `site/`, run `npm run check`, `npm test`, `npm run preview:build`, and `node scripts/check-links.mjs` to verify the production output and offline pages. With Chromium installed, run `node scripts/capture-preview.mjs --5k --production` to reproduce the launch screenshots locally.
+
+The Pages workflow at the repository root is manual. It builds from `site/` and publishes the static output when Pages is configured and the workflow is dispatched.

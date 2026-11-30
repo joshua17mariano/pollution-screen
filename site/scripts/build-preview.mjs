@@ -10,6 +10,7 @@ const pages = [
   ['companies/index.html', 'companies.html', 'Companies'],
   ['method/index.html', 'method.html', 'Method and data'],
 ];
+const standalonePages = [...pages, ['404.html', '404.html']];
 const read = (path) => readFile(resolve(dist, path), 'utf8');
 const urlPattern = /https?:\/\/[^\s"'\x60<>()\\]+/gi;
 const namespace = /^http:\/\/www\.w3\.org\/(?:1999\/(?:xhtml|xlink)|2000\/svg|XML\/1998\/namespace|2000\/xmlns\/)$/;
@@ -50,7 +51,7 @@ function verify($, output) {
   inspection('a[href]').each((_, link) => {
     const href = inspection(link).attr('href');
     if (/^https?:\/\//i.test(href)) inspection(link).removeAttr('href');
-    else if (!/^(?:#|\.\/(?:index|results|companies|method)\.html(?:#|$)|mailto:)/.test(href)) {
+    else if (!/^(?:#|\.\/(?:index|results|companies|method|404)\.html(?:#|$)|mailto:)/.test(href)) {
       throw new Error(`Unexpected navigation target in ${output}.`);
     }
   });
@@ -63,7 +64,7 @@ function verify($, output) {
 }
 
 const rendered = [];
-for (const [input, output] of pages) {
+for (const [input, output] of standalonePages) {
   const $ = load(await read(input));
   const navigation = $('header nav a');
   if (navigation.length !== pages.length) throw new Error('Unexpected main navigation.');
@@ -80,6 +81,12 @@ for (const [input, output] of pages) {
   for (const link of $('link[rel="stylesheet"]').toArray()) {
     const css = await inlineCss(asset($(link).attr('href')));
     $(link).replaceWith($('<style>').text(css));
+  }
+  for (const link of $('link[rel="icon"]').toArray()) {
+    const href = $(link).attr('href');
+    if (href?.split('/').at(-1) !== 'favicon.svg') throw new Error('Unexpected preview favicon.');
+    const svg = await read('favicon.svg');
+    $(link).attr('href', `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
   }
   $('link[rel="modulepreload"]').remove();
   for (const script of $('script[type="module"][src]').toArray()) {

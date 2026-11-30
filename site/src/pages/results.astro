@@ -22,7 +22,7 @@ const exitNames: Record<string,string> = {'missing metric':'Missing metric','no 
 const exitLabel = (r:typeof exitRows[number]) => exitNames[r.coverage_detail || r.coverage_reason || ''] || 'Not verified';
 const scored = currentExit.find(r=>r.coverage_reason === 'scored')!;
 ---
-<Site title="Results" page="Results">
+<Site title="Results" description="Review the historical portfolio estimates, confidence intervals, and checks across alternative screening rules." page="Results">
   <header class="reading">
     <p class="kicker">Research notebook</p>
     <h1>Results</h1>

@@ -19,12 +19,28 @@ const allowed = (url:string) => {
   const host=new URL(url).hostname;
   return ['sec.gov','epa.gov','mba.tuck.dartmouth.edu'].some(domain=>host===domain||host.endsWith('.'+domain));
 };
+const vintages = provenance.data_vintages;
+const secTickerList = vintages.sec_company_tickers_exchange;
+const vintageRows = [
+  ['TRI reporting year', vintages.tri_file_vintage.reporting_year],
+  ['TRI Basic Plus update', vintages.tri_file_vintage.basic_plus_update_date],
+  ['TRI forms processed through', vintages.tri_file_vintage.forms_processed_through],
+  ['ECHO snapshot', vintages.echo_snapshot_date],
+  ['FRS snapshot', vintages.frs_snapshot_date],
+  ['SEC ticker list retrieval (UTC)', secTickerList.retrieved_at],
+  [`SEC ticker list ${secTickerList.header}`, secTickerList.header_value],
+  ['Five-factor file Last-Modified', vintages.ff5_last_modified],
+  ['Momentum file Last-Modified', vintages.momentum_last_modified],
+  ['Pipeline commit', provenance.pipeline_commit],
+  ['Research export build (UTC)', provenance.build_timestamp],
+  ['Site build date (UTC)', new Date().toISOString().slice(0, 10)],
+];
 const locks = [
   {label:'Original lock', tag:'lock_tag' as const, commit:'lock_commit' as const, hash:'lock_sha256' as const},
   {label:'Amendment A1', tag:'amendment_tag' as const, commit:'amendment_commit' as const, hash:'amendment_sha256' as const},
 ];
 ---
-<Site title="Method and data" page="Method and data">
+<Site title="Method and data" description="Follow the research method, source vintages, and limitations behind the industrial releases screen." page="Method and data">
   <header class="reading">
     <p class="kicker">Research design / Data provenance</p>
     <h1>Method and data</h1>
@@ -56,8 +72,18 @@ const locks = [
     <p>Our dirtiest third minus cleanest third estimate was <Value {...rowMeasure(t3,'annual_alpha_pct',t3.annual_alpha_pct,'pct')} />, with a 95% confidence interval of <Value {...rowMeasure(t3,'ci_lower_pct',t3.ci_lower_pct,'pct')} /> to <Value {...rowMeasure(t3,'ci_upper_pct',t3.ci_upper_pct,'pct')} />. It is a factor-adjusted alpha from <Value {...rowMeasure(t3,'first_month',t3.first_month,'month')} /> to <Value {...rowMeasure(t3,'last_month',t3.last_month,'month')} />.</p>
     <p>The periods, portfolio construction, emissions measure, and coverage differ. This sample uses on-site pounds, public filing links, and issuers with usable current ticker mappings. These differences limit any direct test of the prior finding.</p>
   </section>
+  <section id="data-vintages">
+    <h2>Data vintages</h2>
+    <div class="table-scroll vintages-table" role="region" aria-label="Data vintages" tabindex="0">
+      <table aria-label="Data vintages">
+        <thead><tr><th scope="col">Record</th><th scope="col">Date or revision</th></tr></thead>
+        <tbody>{vintageRows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
   <section>
     <h2>Sources and terms</h2>
+    <p class="reading">A small number of company cards show no symbol because the SEC ticker list used has no entry for them, including at least one very large listed company. This gap reflects the source's coverage and says nothing about the company.</p>
     <div class="table-scroll source-table" role="region" aria-label="Data sources and terms" tabindex="0">
       <table aria-label="Data sources and terms"><thead><tr><th scope="col">Source</th><th scope="col">Supplies</th><th scope="col">Terms note</th></tr></thead>
         <tbody>{sources.records.map(row=><tr>
@@ -98,7 +124,8 @@ const locks = [
 .method-glossary dd { margin:0 0 12px; }
 .method-list { padding-left:20px; }
 .method-list li { margin-bottom:8px; }
-.source-table { max-height:none; }
+.source-table, .vintages-table { max-height:none; }
+.vintages-table td { font-family:var(--mono); overflow-wrap:anywhere; }
 .source-table td { min-width:170px; }
 code { font-family:var(--mono); }
 @media(max-width:720px) { .pipeline { grid-template-columns:repeat(2,minmax(0,1fr)); } }
