@@ -60,9 +60,10 @@ make test
 With the regulatory cache in `data/raw_samples/`, run the following commands.
 The rebuild writes `data/build/pollution.duckdb` and summary tables under
 `outputs/`. A fresh clone can run the regular tests and build the site from
-frozen exports. The database rebuild and its integration checks require the
-missing cache, and rebuilding the historical results separately requires the
-private market inputs. [Build guide](docs/build/README_build.md) ·
+frozen exports. Tests that need the private database or caches skip under
+`make test` when inputs are unavailable. Run the database rebuild and integration
+checks only with the regulatory cache. Rebuilding the historical results also
+requires the private market inputs. [Build guide](docs/build/README_build.md) ·
 [Reconciliation](docs/build/reconciliation.md) · [Site guide](site/README.md)
 
 ```sh

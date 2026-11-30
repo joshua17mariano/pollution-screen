@@ -1,10 +1,10 @@
 # Pollution Screen
 
-A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The standalone site repository is retired. The site lives under `site/` in the research repository and builds from a copy of the frozen research exports. The browser does not access the research repository or request external resources.
+A static Astro site presenting a locked study of reported industrial releases and a historical portfolio screen. The standalone site repository is retired. The site lives under [site/](./) in the research repository and builds from a copy of the frozen research exports. The browser does not access the research repository or request external resources.
 
 ## Run locally
 
-Use Node.js 24 and npm. Run the commands in this guide from `site/`.
+Use Node.js 24 and npm. Run the commands in this guide from the [site directory](./).
 
 ```sh
 npm ci
@@ -26,7 +26,7 @@ npm run build
 npm run preview:build
 ```
 
-The preview script reads `dist/` and writes only to `preview/`. Browsers that block local HTML navigation need a permitted local viewer. To reproduce the screenshots with an installed Chromium, use `node scripts/capture-preview.mjs`. The `--loopback` option serves only the preview HTML files on localhost and blocks other browser requests during capture.
+The preview script reads `dist/` and writes only to `preview/`. Browsers that block local HTML navigation need a permitted local viewer. With Chromium installed, run `node scripts/capture-preview.mjs --5k --loopback` to check the preview through a local server. This mode blocks external browser requests.
 
 ## Refresh the data
 
@@ -45,6 +45,6 @@ The build checks the manifest and validates every copied export with Ajv. It emb
 
 Set the site name, report URL, research repository URL, and production address in `src/site-config.json`. Use `SITE_URL` and `SITE_BASE` to override the production origin and path.
 
-From `site/`, run `npm run check`, `npm test`, `npm run preview:build`, and `node scripts/check-links.mjs` to verify the production output and offline pages. With Chromium installed, run `node scripts/capture-preview.mjs --5k --production` to reproduce the launch screenshots locally.
+Run `npm run check`, `npm test`, `npm run preview:build`, and `node scripts/check-links.mjs` to verify the production output and offline pages. With Chromium installed, run `node scripts/capture-preview.mjs --5k --production` to reproduce the launch screenshots locally.
 
-The Pages workflow at the repository root is manual. It builds from `site/` and publishes the static output when Pages is configured and the workflow is dispatched.
+The [Pages workflow](../.github/workflows/pages.yml) at the repository root is manual. It builds from this directory and publishes the static output when Pages is configured and the workflow is dispatched.
